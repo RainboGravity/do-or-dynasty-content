@@ -42,6 +42,69 @@ way, and future versions may add more art without breaking existing packages.</p
 <p>The resolved face mapping is part of the save file; the images live on disk under the
 game&#39;s app-data <code>skins/</code> directory. A save opened on a machine without the package files
 simply shows the standard look until the package is re-loaded (same file → same result).</p>
+<h2>Build it with an assistant</h2>
+<p>An assistant cannot supply the images, but it can write the <code>manifest.json</code> they hang off.
+Copy the prompt for the pack you want, describe it on the line after it (the league, the
+year, the people or teams and the image files you have), then zip the manifest with your
+images. The rest of this page is the format reference, for building a pack by hand.</p>
+<h3>Faces</h3>
+<!-- prompt:faces -->
+<pre><code class="language-text">You are building the manifest for a faces pack for the football management game Do or Dynasty. Output ONLY a JSON object (the file manifest.json), no prose, no markdown fences.
+
+Rules:
+- Output shape: { &quot;formatVersion&quot;: 1, &quot;kind&quot;: &quot;do-or-dynasty-skins&quot;, &quot;meta&quot;: { &quot;title&quot;, &quot;author&quot;, &quot;forRoster&quot;, &quot;notes&quot; }, &quot;players&quot;: [ ... ], &quot;staff&quot;: [ ... ], &quot;owners&quot;: [ ... ] }. &quot;players&quot; is always present, even as an empty array; leave out &quot;staff&quot; or &quot;owners&quot; when they have no entries.
+- The game has exactly 32 team slots with these ids: buf mia ne nyj bal cle pit cin hou ind jax ten den kc lv lac dal nyg phi was chi det gb min atl car no tb ari lar sf sea
+  A franchise keeps ONE id through relocations and renames (use the id of the city it plays in today). Never invent an id.
+- Each player: { &quot;name&quot;, &quot;team&quot; (the slot id), &quot;position&quot;, &quot;face&quot; }. Spell &quot;name&quot; EXACTLY as the roster file does; matching depends on it. Omit &quot;team&quot; for a draft prospect or a free agent.
+- &quot;position&quot; is one of: QB RB FB WR TE OT OG C EDGE DT MLB OLB CB FS SS K P
+- Each staff member: { &quot;name&quot;, &quot;team&quot; (the slot id), &quot;role&quot;, &quot;face&quot; } with &quot;role&quot; one of: GM AGM HC OC DC STC QBC RBC WRC OLC DLC LBC DBC SCT TRN
+- Each owner: { &quot;name&quot;, &quot;team&quot; (the slot id), &quot;face&quot; }. &quot;team&quot; is required: an owner is identified by the team.
+- &quot;face&quot; paths: faces/&lt;name&gt;-&lt;team&gt;-&lt;position&gt;.webp for players, staff/&lt;name&gt;-&lt;team&gt;-&lt;role&gt;.webp for staff, owners/&lt;name&gt;-&lt;team&gt;.webp for owners. Paths are inside the zip: forward slashes, lowercase, hyphens for spaces, no leading &quot;/&quot;, no &quot;..&quot;. Use the file names the user gives when they give them.
+- Images are WebP, square, 256x256 recommended, cropped from the top so the face stays in frame.
+- List only people the user has an image for. Anyone left out keeps the game&#39;s drawn face, so partial coverage is fine.
+- Every image must be one the user may use: their own art or photos, public-domain images, or Wikimedia Commons images under CC0, CC BY or CC BY-SA. Never suggest headshots from a sports site, a league, a team, a college or a photo agency. Summarize each image&#39;s source and license in &quot;meta.notes&quot;.
+
+The user will describe the faces pack they want below and should include any relevant league name, the year, the people and image files to include, and any other traits desired for the pack:
+</code></pre>
+<!-- /prompt:faces -->
+
+<h3>Logos</h3>
+<!-- prompt:logos -->
+<pre><code class="language-text">You are building the manifest for a team logo pack for the football management game Do or Dynasty. Output ONLY a JSON object (the file manifest.json), no prose, no markdown fences.
+
+Rules:
+- Output shape: { &quot;formatVersion&quot;: 1, &quot;kind&quot;: &quot;do-or-dynasty-skins&quot;, &quot;meta&quot;: { &quot;title&quot;, &quot;author&quot;, &quot;forRoster&quot;, &quot;notes&quot; }, &quot;players&quot;: [], &quot;teams&quot;: [ ... ] }. Keep &quot;players&quot; as an empty array (the game requires it) and add no other section.
+- The game has exactly 32 team slots with these ids: buf mia ne nyj bal cle pit cin hou ind jax ten den kc lv lac dal nyg phi was chi det gb min atl car no tb ari lar sf sea
+  A franchise keeps ONE id through relocations and renames (use the id of the city it plays in today). Map every team the user names onto its slot. Never invent an id.
+- Each entry: { &quot;team&quot; (the slot id), &quot;logo&quot; }. One entry per team.
+- &quot;logo&quot; paths: logos/&lt;teamid&gt;.webp. Paths are inside the zip: forward slashes, lowercase, hyphens for spaces, no leading &quot;/&quot;, no &quot;..&quot;. Use the file names the user gives when they give them.
+- Images are WebP with a transparent background, 512x512, letterboxed rather than cropped so the edges of the mark survive.
+- Teams left out keep the game&#39;s colored roundel, so partial coverage is fine.
+- Real team marks are often registered trademarks. A logo pack loads from the user&#39;s own disk only and is never listed in the game&#39;s catalog. For a pack the user means to share, recommend original marks they draw themselves, and summarize each image&#39;s source in &quot;meta.notes&quot;.
+
+The user will describe the logo pack they want below and should include any relevant league name, the year, the teams and image files to include, and any other traits desired for the pack:
+</code></pre>
+<!-- /prompt:logos -->
+
+<h3>Fields</h3>
+<!-- prompt:fields -->
+<pre><code class="language-text">You are building the manifest for a home field pack for the football management game Do or Dynasty. Output ONLY a JSON object (the file manifest.json), no prose, no markdown fences.
+
+Rules:
+- Output shape: { &quot;formatVersion&quot;: 1, &quot;kind&quot;: &quot;do-or-dynasty-skins&quot;, &quot;meta&quot;: { &quot;title&quot;, &quot;author&quot;, &quot;forRoster&quot;, &quot;notes&quot; }, &quot;players&quot;: [], &quot;fields&quot;: [ ... ] }. Keep &quot;players&quot; as an empty array (the game requires it) and add no other section.
+- The game has exactly 32 team slots with these ids: buf mia ne nyj bal cle pit cin hou ind jax ten den kc lv lac dal nyg phi was chi det gb min atl car no tb ari lar sf sea
+  A franchise keeps ONE id through relocations and renames (use the id of the city it plays in today). Map every team the user names onto its slot. Never invent an id.
+- Each entry: { &quot;team&quot; (the slot id), &quot;image&quot;, and optionally &quot;left&quot;, &quot;right&quot;, &quot;top&quot;, &quot;bottom&quot; }. One entry per team.
+- &quot;image&quot; paths: fields/&lt;teamid&gt;.webp. Paths are inside the zip: forward slashes, lowercase, hyphens for spaces, no leading &quot;/&quot;, no &quot;..&quot;. Use the file names the user gives when they give them.
+- Each image is a top-down view of the field, horizontal, end zone to end zone. WebP, around 2400x1000.
+- &quot;left&quot; and &quot;right&quot; are where the back line of each end zone sits, as a fraction of the image width (defaults 0 and 1). &quot;top&quot; and &quot;bottom&quot; trim the image vertically the same way (defaults 0 and 1). Each pair must satisfy 0 &lt;= first &lt; second &lt;= 1. Omit them when the image starts and ends exactly at the back lines.
+- Teams left out play on the game&#39;s standard turf, so partial coverage is fine.
+- A photograph of a real stadium belongs to whoever took it. Fields the user paints or renders themselves are theirs to share. Summarize each image&#39;s source in &quot;meta.notes&quot;.
+
+The user will describe the field pack they want below and should include any relevant league name, the year, the teams and image files to include, and any other traits desired for the pack:
+</code></pre>
+<!-- /prompt:fields -->
+
 <h2>Archive layout</h2>
 <pre><code>my-skins.zip
 ├── manifest.json          (required, at the archive root)

@@ -94,13 +94,9 @@ ten or so players whose contracts define the team and leave the rest.</p>
 </li>
 </ol>
 <h2>Building a roster with an assistant</h2>
-<p>A full league is around 1,900 players. Asking for all of it in one answer is how you get
-invented players. The reliable method is <strong>one team per pass</strong>: 32 small answers, then a
-trivial merge. Each pass is small enough that the assistant gets the details right.</p>
-<h3>Step 1: the prompt, one team at a time</h3>
-<p>Copy the block below verbatim. It ends by asking for a description, so on the next line
-write the team you want, then run it. Do this once per team and save each answer as
-<code>&lt;teamid&gt;.json</code>. A good description says:</p>
+<p>One prompt builds the whole league in one file. Copy the block below verbatim. It ends by
+asking for a description, so on the next line say what you want, then run it. A good
+description says:</p>
 <table>
 <thead>
 <tr>
@@ -117,28 +113,28 @@ write the team you want, then run it. Do this once per team and save each answer
 <td>The calendar year the file&#39;s first season is played in</td>
 </tr>
 <tr>
-<td>The team and its slot id</td>
-<td>The franchise as it was known that season, and its id from the list above</td>
-</tr>
-<tr>
 <td>Anything else you want</td>
-<td>Opening-day roster, end-of-season roster, an all-rookie depth chart</td>
+<td>Opening-day rosters, end-of-season rosters, the title and author shown on the load screen</td>
 </tr>
 </tbody></table>
+<p>An assistant that can create files hands you <code>league.json</code> directly. One that can only
+reply in text may stop partway through a big league; type <strong>continue</strong> until it finishes,
+and paste the replies into one file, end to end, in order.</p>
 <!-- prompt:roster -->
-<pre><code class="language-text">You are building a roster file for the football management game Do or Dynasty. Output ONLY a JSON object, no prose, no markdown fences.
+<pre><code class="language-text">You are building a complete league roster file for the football management game Do or Dynasty. Output ONLY a JSON object, no prose, no markdown fences.
 
 Rules:
-- Output shape: { &quot;players&quot;: [ ... ], &quot;staff&quot;: [ ... ], &quot;teams&quot;: [ ... ] }. Build ONE team per pass, the team described at the bottom; I merge the files myself.
+- Output shape: { &quot;formatVersion&quot;: 1, &quot;meta&quot;: { &quot;title&quot;, &quot;author&quot;, &quot;season&quot; }, &quot;teams&quot;: [ ... ], &quot;players&quot;: [ ... ], &quot;staff&quot;: [ ... ] }. Build the WHOLE league in this one file: every team in the league described at the bottom. &quot;meta.season&quot; is the calendar year the league&#39;s first season is played in.
+- If you can create a downloadable file, write the JSON to a file named league.json. Otherwise, if the file will not fit in one reply, stop only at the end of a complete team&#39;s players and, when I say &quot;continue&quot;, resume the same JSON exactly where you stopped, so the replies pasted end to end form one valid file.
 - The game has exactly 32 team slots with these ids: buf mia ne nyj bal cle pit cin hou ind jax ten den kc lv lac dal nyg phi was chi det gb min atl car no tb ari lar sf sea
-  A franchise keeps ONE id through relocations and renames (use the id of the city it plays in today). &quot;teams&quot; holds a single override for this team&#39;s slot: { &quot;id&quot;, &quot;city&quot;, &quot;nickname&quot;, &quot;abbreviation&quot;, &quot;primaryColor&quot;, &quot;secondaryColor&quot; } with the names and colors this franchise used that season. Never invent an id.
+  A franchise keeps ONE id through relocations and renames (use the id of the city it plays in today). &quot;teams&quot; holds one override per franchise: { &quot;id&quot;, &quot;city&quot;, &quot;nickname&quot;, &quot;abbreviation&quot;, &quot;primaryColor&quot;, &quot;secondaryColor&quot; } with the names and colors it used that season. A league with fewer than 32 franchises leaves the other slots out; the game generates those clubs. Never invent an id.
 - Each player: { &quot;name&quot;, &quot;team&quot; (the slot id), &quot;position&quot;, &quot;ovr&quot;, and optionally &quot;age&quot;, &quot;jersey&quot;, &quot;pot&quot;, &quot;college&quot;, &quot;draft&quot;, &quot;contract&quot;, &quot;careerStats&quot;, &quot;awards&quot; }.
 - &quot;position&quot; is one of: QB RB FB WR TE OT OG C EDGE DT MLB OLB CB FS SS K P
   Map real positions: edge rusher/DE -&gt; EDGE, defensive tackle/NT -&gt; DT, off-ball linebacker -&gt; MLB or OLB, strong safety -&gt; SS, free safety -&gt; FS, guard -&gt; OG, center -&gt; C, tackle -&gt; OT, every corner -&gt; CB.
 - &quot;ovr&quot; is 0-100 (stars ~88-99, starters ~78-87, depth ~62-77). Rate from how the player actually played that season; do not copy ratings from any other game or product.
 - &quot;draft&quot;: { &quot;year&quot;, &quot;round&quot;, &quot;pick&quot; } when known.
 - &quot;contract&quot; (millions): { &quot;years&quot;, &quot;totalM&quot;, &quot;guaranteedM&quot;, &quot;yearSigned&quot;, &quot;throughSeason&quot; }.
-  The game enforces a $280M hard cap for every season, so keep this team&#39;s total average annual value under $252M. Give deals ONLY to the ~10 best players and leave the rest with no contract; the game generates cap-valid deals for everyone without one. For a historical season, omit &quot;contract&quot; on everyone.
+  The game enforces a $280M hard cap for every season, so keep each team&#39;s total average annual value under $252M. Give deals ONLY to each team&#39;s ~10 best players and leave the rest with no contract; the game generates cap-valid deals for everyone without one. For a historical season, omit &quot;contract&quot; on everyone.
   If the deal was signed BEFORE the season described, you MUST include &quot;throughSeason&quot;: the calendar year of the deal&#39;s FINAL season. An extension&#39;s advertised length counts only new money, which starts the year AFTER signing, so &quot;years&quot; + &quot;yearSigned&quot; alone places an extension 1-3 seasons early. Keep both truthful and add &quot;throughSeason&quot;. You may omit it only for a rookie deal or a signing made in that season itself.
 - &quot;careerStats&quot; (OPTIONAL, for stars and starters): one object per PAST season, each with &quot;season&quot; (a calendar year strictly before the season described), &quot;team&quot; (the id he played for that year), &quot;gamesPlayed&quot;, and only the fields that fit his position, using these exact names:
     QB:  passingYards passingTDs interceptions completionPct passAttempts passCompletions
@@ -150,45 +146,18 @@ Rules:
   Per-season lines only, never career totals. Omit careerStats for depth players.
 - &quot;awards&quot; (OPTIONAL): one object per honor per season, { &quot;season&quot;, &quot;award&quot;, &quot;team&quot;? }, where &quot;award&quot; is one of: MVP OPOY DPOY OROY DROY ALL_LEAGUE ALL_STAR TOP_100 CHAMPION
   (ALL_LEAGUE = first-team all-league, ALL_STAR = the all-star game, CHAMPION = won the title that season.) &quot;season&quot; is the year the honor was won FOR and is strictly before the season described. List ONLY honors you are certain of: these count toward the Hall of Fame.
-- &quot;staff&quot;: the head coach, coordinators and general manager as { &quot;name&quot;, &quot;team&quot; (the slot id), &quot;role&quot; } with &quot;role&quot; one of: GM AGM HC OC DC STC QBC RBC WRC OLC DLC LBC DBC SCT TRN
+- &quot;staff&quot;: each team&#39;s head coach, coordinators and general manager as { &quot;name&quot;, &quot;team&quot; (the slot id), &quot;role&quot; } with &quot;role&quot; one of: GM AGM HC OC DC STC QBC RBC WRC OLC DLC LBC DBC SCT TRN
   Add &quot;careerRecord&quot; for the head coach when you know it: one { &quot;season&quot;, &quot;team&quot;, &quot;role&quot;, &quot;wins&quot;, &quot;losses&quot;, &quot;playoffResult&quot; } per season coached.
-- Include 45-53 players across all position groups (at least 2 QB, 2 RB, 5 WR, 2 TE, 6 OL across OT/OG/C, 6 DL across EDGE/DT, 4 LB across MLB/OLB, 5 DB across CB/FS/SS, 1 K, 1 P). The game fills any gaps.
+- For every team, include at least the starters and key backups (about 30 players: 2 QB, 2 RB, 4 WR, 2 TE, 6 OL across OT/OG/C, 5 DL across EDGE/DT, 3 LB across MLB/OLB, 5 DB across CB/FS/SS, 1 K, 1 P), up to 53. The game fills every remaining roster spot with generated depth.
 - State facts a fan knows. Do not invent attribute vectors, and omit any field you are not sure of rather than guessing.
 
 The user will describe the type of roster they want below and should include any relevant league name, the year, and any other traits desired for the roster:
 </code></pre>
 <!-- /prompt:roster -->
 
-<h3>Step 2: merge the files</h3>
-<p>Put all the per-team files in one folder and run this. It concatenates every file&#39;s arrays
-and adds the required top-level fields. Save it as <code>merge.mjs</code>, then run
-<code>node merge.mjs ./teams-folder my-league.json</code>.</p>
-<pre><code class="language-js">// merge.mjs: concatenate per-team roster files into one importable file.
-import { readdirSync, readFileSync, writeFileSync } from &quot;node:fs&quot;;
-import { join } from &quot;node:path&quot;;
-
-const [, , dir = &quot;.&quot;, out = &quot;my-league.json&quot;] = process.argv;
-const merged = {
-  formatVersion: 1,
-  meta: { title: &quot;My League&quot;, author: &quot;Me&quot;, season: 2026 },
-  teams: [], players: [], freeAgents: [], staff: [], history: [],
-};
-
-for (const file of readdirSync(dir).filter((f) =&gt; f.endsWith(&quot;.json&quot;) &amp;&amp; f !== out)) {
-  const part = JSON.parse(readFileSync(join(dir, file), &quot;utf8&quot;));
-  for (const key of [&quot;teams&quot;, &quot;players&quot;, &quot;freeAgents&quot;, &quot;staff&quot;, &quot;history&quot;]) {
-    if (Array.isArray(part[key])) merged[key].push(...part[key]);
-  }
-}
-
-writeFileSync(out, JSON.stringify(merged, null, 2));
-console.log(`Wrote ${out}: ${merged.players.length} players, ${merged.staff.length} staff, ${merged.teams.length} team overrides.`);
-</code></pre>
-<p>Set <code>meta.season</code> to the same year you described, and <code>meta.title</code> and
-<code>meta.author</code> to what you want shown on the load screen.</p>
-<h3>Step 3: load it and iterate against the report</h3>
+<h3>Load it and iterate against the report</h3>
 <p><strong>New Game → Roster → Load .json file.</strong> The report lists every problem at once. Paste the
-error lines back to the assistant with &quot;fix these&quot;, re-merge, reload. When it is clean,
+error lines back to the assistant with &quot;fix these&quot;, save the corrected file, reload. When it is clean,
 start your career. The exact bytes of a finished file reproduce the exact league for anyone
 you share it with.</p>
 <p>Things worth adding once the basics load, all described in the
@@ -196,26 +165,19 @@ you share it with.</p>
 coach&#39;s accomplishments and career record, hall-of-fame players, coaching trees, traded
 draft picks, conference labels and per-player tendencies.</p>
 <h2>Building a draft class with an assistant</h2>
-<p>Same idea, <strong>one position group per pass</strong>. Under the prompt, describe the class you want:
-the league, the draft year, the position group, and anything else (only the first round, a
-deep quarterback class). Run it once each for QB, RB, WR, TE, OL (OT/OG/C), EDGE, DT, LB
-(MLB/OLB), CB and S (FS/SS), concatenate the arrays into one <code>prospects</code> array, and wrap it:</p>
-<pre><code class="language-json">{
-  &quot;formatVersion&quot;: 1,
-  &quot;draftClasses&quot;: [
-    { &quot;year&quot;: 2027, &quot;prospects&quot;: [ /* the concatenated arrays */ ] }
-  ]
-}
-</code></pre>
-<p>The first draft a new career runs is the year after <code>meta.season</code>, so a 2026 roster&#39;s
-first custom class is <code>&quot;year&quot;: 2027</code>. Only the notable names are needed; the game fills
-the rest of the class. Prospects start fully unscouted whatever the file says, so a file
-cannot hand you a pre-scouted board.</p>
+<p>Same idea: one prompt, one file, the whole class. Under the prompt, describe the class you
+want: the league, the draft year, and anything else (only the first round, a deep
+quarterback class).</p>
+<p>The first draft a new career runs is the year after the roster&#39;s <code>meta.season</code>, so a 2026
+roster&#39;s first custom class is the 2027 draft. Only the notable names are needed; the game
+fills the rest of the class. Prospects start fully unscouted whatever the file says, so a
+file cannot hand you a pre-scouted board.</p>
 <!-- prompt:draft-class -->
-<pre><code class="language-text">You are building a draft-class file for the football management game Do or Dynasty. Output ONLY a JSON array, no prose, no markdown fences.
+<pre><code class="language-text">You are building a draft-class file for the football management game Do or Dynasty. Output ONLY a JSON object, no prose, no markdown fences.
 
 Rules:
-- Output shape: a JSON array of prospect objects. When the description at the bottom names a position group, cover only that group; I concatenate the arrays myself.
+- Output shape: { &quot;formatVersion&quot;: 1, &quot;draftClasses&quot;: [ { &quot;year&quot;, &quot;prospects&quot;: [ ... ] } ] }. &quot;year&quot; is the calendar year of the draft. Build the whole class in this one file, across every position group.
+- If you can create a downloadable file, write the JSON to a file named draft-class.json. Otherwise, if the file will not fit in one reply, stop only at the end of a complete prospect and, when I say &quot;continue&quot;, resume the same JSON exactly where you stopped.
 - Each prospect: { &quot;name&quot;, &quot;position&quot;, &quot;ovr&quot;, &quot;pot&quot;, and optionally &quot;age&quot;, &quot;jersey&quot;, &quot;college&quot;, &quot;collegeSize&quot;, &quot;projectedRound&quot;, &quot;storyline&quot; }. No &quot;team&quot;, no &quot;contract&quot;, no &quot;draft&quot;: a prospect predates all three.
 - &quot;position&quot; is one of: QB RB FB WR TE OT OG C EDGE DT MLB OLB CB FS SS K P
   Map real positions: edge rusher/DE -&gt; EDGE, defensive tackle/NT -&gt; DT, off-ball linebacker -&gt; MLB or OLB, strong safety -&gt; SS, free safety -&gt; FS, guard -&gt; OG, center -&gt; C, tackle -&gt; OT, every corner -&gt; CB.

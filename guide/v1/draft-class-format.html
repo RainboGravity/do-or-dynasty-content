@@ -42,6 +42,34 @@ wins on a year collision).</li>
 </ol>
 <p>All three use the same schema below. A standalone class file needs nothing but
 <code>formatVersion</code> + <code>draftClasses</code>.</p>
+<h2>Build it with an assistant</h2>
+<p>Copy this prompt into any assistant, describe the class you want on the line after it (the
+league, the draft year, anything else), and load the file it gives back. It builds the
+whole class in one file. The rest of this page is the field reference, for editing a file
+by hand.</p>
+<!-- prompt:draft-class -->
+<pre><code class="language-text">You are building a draft-class file for the football management game Do or Dynasty. Output ONLY a JSON object, no prose, no markdown fences.
+
+Rules:
+- Output shape: { &quot;formatVersion&quot;: 1, &quot;draftClasses&quot;: [ { &quot;year&quot;, &quot;prospects&quot;: [ ... ] } ] }. &quot;year&quot; is the calendar year of the draft. Build the whole class in this one file, across every position group.
+- If you can create a downloadable file, write the JSON to a file named draft-class.json. Otherwise, if the file will not fit in one reply, stop only at the end of a complete prospect and, when I say &quot;continue&quot;, resume the same JSON exactly where you stopped.
+- Each prospect: { &quot;name&quot;, &quot;position&quot;, &quot;ovr&quot;, &quot;pot&quot;, and optionally &quot;age&quot;, &quot;jersey&quot;, &quot;college&quot;, &quot;collegeSize&quot;, &quot;projectedRound&quot;, &quot;storyline&quot; }. No &quot;team&quot;, no &quot;contract&quot;, no &quot;draft&quot;: a prospect predates all three.
+- &quot;position&quot; is one of: QB RB FB WR TE OT OG C EDGE DT MLB OLB CB FS SS K P
+  Map real positions: edge rusher/DE -&gt; EDGE, defensive tackle/NT -&gt; DT, off-ball linebacker -&gt; MLB or OLB, strong safety -&gt; SS, free safety -&gt; FS, guard -&gt; OG, center -&gt; C, tackle -&gt; OT, every corner -&gt; CB.
+- &quot;ovr&quot; is the prospect&#39;s ability NOW, as a rookie, and &quot;pot&quot; is his ceiling; &quot;pot&quot; must be &gt;= &quot;ovr&quot;. Use these bands:
+    generational top-5 talent: ovr 74-79, pot 92-97
+    first round:               ovr 70-76, pot 85-92
+    day two:                   ovr 66-72, pot 78-86
+    day three:                 ovr 60-68, pot 70-80
+  Rate from the prospect&#39;s own college play and scouting consensus; do not copy ratings from any other game or product.
+- &quot;age&quot; is draft-day age (20-24). &quot;collegeSize&quot; is &quot;Large&quot;, &quot;Medium&quot; or &quot;Small&quot;. &quot;projectedRound&quot; is 1-7 and only helps me organize; the game hides it.
+- &quot;storyline&quot; (OPTIONAL, for the notable ones): { &quot;blurb&quot;: one sentence of backstory, &quot;headline&quot;: a short ticker line, &quot;tags&quot;: [free-form strings], &quot;weight&quot;: 1-5 }.
+- Only the notable names are needed; the game fills the rest of the class with generated prospects. Omit any field you are not sure of rather than guessing.
+
+The user will describe the type of draft class they want below and should include any relevant league name, the year, and any other traits desired for the draft class:
+</code></pre>
+<!-- /prompt:draft-class -->
+
 <h2>Shape</h2>
 <p>Add a <code>draftClasses</code> array to the top-level import file. Each entry is one draft <strong>year</strong>:</p>
 <pre><code class="language-jsonc">{
@@ -218,13 +246,9 @@ his storyline stays with him.</p>
 </ul>
 <p>See <strong>validation-glossary.md</strong> for every code.</p>
 <h2>Authoring at scale</h2>
-<p>You don&#39;t have to hand-write 150 prospects. The reliable method mirrors the roster guide&#39;s
-one-team-per-pass approach — here, <strong>one position group per pass</strong> — and the
-<a href="authoring-guide.html">authoring guide</a> has the exact prompt to hand an assistant for it.
-Run one pass per position group, concatenate the arrays into one <code>prospects</code> array inside
-a single <code>draftClasses</code> entry, and load it. You only need the notable names — the game
-fills the rest of the class, and the <strong>report screen tells you</strong> how many it filled and
-flags any problems.</p>
+<p>You don&#39;t have to hand-write 150 prospects. The prompt at the top of this page builds the
+whole class in one file. You only need the notable names: the game fills the rest of the
+class, and the <strong>report screen tells you</strong> how many it filled and flags any problems.</p>
 
 </main>
 <footer class="site">Source: <a href="draft-class-format.md">draft-class-format.md</a> (plain Markdown, the version to hand to an assistant). Do or Dynasty is not affiliated with, endorsed by, or licensed by any league, team or player.</footer>

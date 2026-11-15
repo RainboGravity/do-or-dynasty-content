@@ -16,6 +16,37 @@ the real 2027 class, a fantasy class, a themed pack. A class can be loaded three
 All three use the same schema below. A standalone class file needs nothing but
 `formatVersion` + `draftClasses`.
 
+## Build it with an assistant
+
+Copy this prompt into any assistant, describe the class you want on the line after it (the
+league, the draft year, anything else), and load the file it gives back. It builds the
+whole class in one file. The rest of this page is the field reference, for editing a file
+by hand.
+
+<!-- prompt:draft-class -->
+```text
+You are building a draft-class file for the football management game Do or Dynasty. Output ONLY a JSON object, no prose, no markdown fences.
+
+Rules:
+- Output shape: { "formatVersion": 1, "draftClasses": [ { "year", "prospects": [ ... ] } ] }. "year" is the calendar year of the draft. Build the whole class in this one file, across every position group.
+- If you can create a downloadable file, write the JSON to a file named draft-class.json. Otherwise, if the file will not fit in one reply, stop only at the end of a complete prospect and, when I say "continue", resume the same JSON exactly where you stopped.
+- Each prospect: { "name", "position", "ovr", "pot", and optionally "age", "jersey", "college", "collegeSize", "projectedRound", "storyline" }. No "team", no "contract", no "draft": a prospect predates all three.
+- "position" is one of: QB RB FB WR TE OT OG C EDGE DT MLB OLB CB FS SS K P
+  Map real positions: edge rusher/DE -> EDGE, defensive tackle/NT -> DT, off-ball linebacker -> MLB or OLB, strong safety -> SS, free safety -> FS, guard -> OG, center -> C, tackle -> OT, every corner -> CB.
+- "ovr" is the prospect's ability NOW, as a rookie, and "pot" is his ceiling; "pot" must be >= "ovr". Use these bands:
+    generational top-5 talent: ovr 74-79, pot 92-97
+    first round:               ovr 70-76, pot 85-92
+    day two:                   ovr 66-72, pot 78-86
+    day three:                 ovr 60-68, pot 70-80
+  Rate from the prospect's own college play and scouting consensus; do not copy ratings from any other game or product.
+- "age" is draft-day age (20-24). "collegeSize" is "Large", "Medium" or "Small". "projectedRound" is 1-7 and only helps me organize; the game hides it.
+- "storyline" (OPTIONAL, for the notable ones): { "blurb": one sentence of backstory, "headline": a short ticker line, "tags": [free-form strings], "weight": 1-5 }.
+- Only the notable names are needed; the game fills the rest of the class with generated prospects. Omit any field you are not sure of rather than guessing.
+
+The user will describe the type of draft class they want below and should include any relevant league name, the year, and any other traits desired for the draft class:
+```
+<!-- /prompt:draft-class -->
+
 ## Shape
 
 Add a `draftClasses` array to the top-level import file. Each entry is one draft **year**:
@@ -132,11 +163,6 @@ See **validation-glossary.md** for every code.
 
 ## Authoring at scale
 
-You don't have to hand-write 150 prospects. The reliable method mirrors the roster guide's
-one-team-per-pass approach — here, **one position group per pass** — and the
-[authoring guide](authoring-guide.md) has the exact prompt to hand an assistant for it.
-Run one pass per position group, concatenate the arrays into one `prospects` array inside
-a single `draftClasses` entry, and load it. You only need the notable names — the game
-fills the rest of the class, and the **report screen tells you** how many it filled and
-flags any problems.
-
+You don't have to hand-write 150 prospects. The prompt at the top of this page builds the
+whole class in one file. You only need the notable names: the game fills the rest of the
+class, and the **report screen tells you** how many it filled and flags any problems.

@@ -7,14 +7,14 @@ optional files on top of it. Share the file and you share the exact world: ident
 produce the identical league on every machine.
 
 **Start with the [Make Your Own guide](authoring-guide.md).** It has the prompts to hand
-an assistant for rosters, draft classes, faces, logos and fields, the merge step, and the three rules that let any league fit the game's 32
+an assistant for rosters, draft classes, faces, logos and fields, and the three rules that let any league fit the game's 32
 slots.
 
 ## Reference
 
 | Page | For |
 |---|---|
-| [Make Your Own](authoring-guide.md) | The short road: prompts, merge, load, iterate |
+| [Make Your Own](authoring-guide.md) | The short road: prompts, load, iterate |
 | [Roster format](roster-format.md) | Every field and tier of a roster file |
 | [Draft-class format](draft-class-format.md) | Prospects, rating bands, storylines |
 | [Skins format](skins-format.md) | Faces, logos and fields: manifest, matching, sources and rights |

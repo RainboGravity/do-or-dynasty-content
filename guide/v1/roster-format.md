@@ -3,6 +3,49 @@
 The complete field reference. This is a **frozen public contract** — field names and tier
 definitions won't change without a `formatVersion` bump.
 
+## Build it with an assistant
+
+Copy this prompt into any assistant, describe the league you want on the line after it
+(the league, the year, anything else), and load the file it gives back at **New Game →
+Roster → Load .json file**. It builds the whole league in one file. The rest of this page
+is the field reference, for editing a file by hand.
+
+<!-- prompt:roster -->
+```text
+You are building a complete league roster file for the football management game Do or Dynasty. Output ONLY a JSON object, no prose, no markdown fences.
+
+Rules:
+- Output shape: { "formatVersion": 1, "meta": { "title", "author", "season" }, "teams": [ ... ], "players": [ ... ], "staff": [ ... ] }. Build the WHOLE league in this one file: every team in the league described at the bottom. "meta.season" is the calendar year the league's first season is played in.
+- If you can create a downloadable file, write the JSON to a file named league.json. Otherwise, if the file will not fit in one reply, stop only at the end of a complete team's players and, when I say "continue", resume the same JSON exactly where you stopped, so the replies pasted end to end form one valid file.
+- The game has exactly 32 team slots with these ids: buf mia ne nyj bal cle pit cin hou ind jax ten den kc lv lac dal nyg phi was chi det gb min atl car no tb ari lar sf sea
+  A franchise keeps ONE id through relocations and renames (use the id of the city it plays in today). "teams" holds one override per franchise: { "id", "city", "nickname", "abbreviation", "primaryColor", "secondaryColor" } with the names and colors it used that season. A league with fewer than 32 franchises leaves the other slots out; the game generates those clubs. Never invent an id.
+- Each player: { "name", "team" (the slot id), "position", "ovr", and optionally "age", "jersey", "pot", "college", "draft", "contract", "careerStats", "awards" }.
+- "position" is one of: QB RB FB WR TE OT OG C EDGE DT MLB OLB CB FS SS K P
+  Map real positions: edge rusher/DE -> EDGE, defensive tackle/NT -> DT, off-ball linebacker -> MLB or OLB, strong safety -> SS, free safety -> FS, guard -> OG, center -> C, tackle -> OT, every corner -> CB.
+- "ovr" is 0-100 (stars ~88-99, starters ~78-87, depth ~62-77). Rate from how the player actually played that season; do not copy ratings from any other game or product.
+- "draft": { "year", "round", "pick" } when known.
+- "contract" (millions): { "years", "totalM", "guaranteedM", "yearSigned", "throughSeason" }.
+  The game enforces a $280M hard cap for every season, so keep each team's total average annual value under $252M. Give deals ONLY to each team's ~10 best players and leave the rest with no contract; the game generates cap-valid deals for everyone without one. For a historical season, omit "contract" on everyone.
+  If the deal was signed BEFORE the season described, you MUST include "throughSeason": the calendar year of the deal's FINAL season. An extension's advertised length counts only new money, which starts the year AFTER signing, so "years" + "yearSigned" alone places an extension 1-3 seasons early. Keep both truthful and add "throughSeason". You may omit it only for a rookie deal or a signing made in that season itself.
+- "careerStats" (OPTIONAL, for stars and starters): one object per PAST season, each with "season" (a calendar year strictly before the season described), "team" (the id he played for that year), "gamesPlayed", and only the fields that fit his position, using these exact names:
+    QB:  passingYards passingTDs interceptions completionPct passAttempts passCompletions
+    run: rushingYards rushingTDs
+    rec: receivingYards receivingTDs receptions
+    def: tackles sacks forcedFumbles interceptionsDef passDeflections
+    K:   fgMade fgAttempted fgPct
+    P:   punts puntYards puntsAvg
+  Per-season lines only, never career totals. Omit careerStats for depth players.
+- "awards" (OPTIONAL): one object per honor per season, { "season", "award", "team"? }, where "award" is one of: MVP OPOY DPOY OROY DROY ALL_LEAGUE ALL_STAR TOP_100 CHAMPION
+  (ALL_LEAGUE = first-team all-league, ALL_STAR = the all-star game, CHAMPION = won the title that season.) "season" is the year the honor was won FOR and is strictly before the season described. List ONLY honors you are certain of: these count toward the Hall of Fame.
+- "staff": each team's head coach, coordinators and general manager as { "name", "team" (the slot id), "role" } with "role" one of: GM AGM HC OC DC STC QBC RBC WRC OLC DLC LBC DBC SCT TRN
+  Add "careerRecord" for the head coach when you know it: one { "season", "team", "role", "wins", "losses", "playoffResult" } per season coached.
+- For every team, include at least the starters and key backups (about 30 players: 2 QB, 2 RB, 4 WR, 2 TE, 6 OL across OT/OG/C, 5 DL across EDGE/DT, 3 LB across MLB/OLB, 5 DB across CB/FS/SS, 1 K, 1 P), up to 53. The game fills every remaining roster spot with generated depth.
+- State facts a fan knows. Do not invent attribute vectors, and omit any field you are not sure of rather than guessing.
+
+The user will describe the type of roster they want below and should include any relevant league name, the year, and any other traits desired for the roster:
+```
+<!-- /prompt:roster -->
+
 ## Top-level shape
 
 A single `.json` object. Only `formatVersion` is required; everything else is optional.
