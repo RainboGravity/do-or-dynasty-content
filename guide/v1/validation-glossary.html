@@ -3,35 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Validation Glossary · Do or Dynasty</title>
+<title>Validation Glossary · Do or Dynasty Guides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root { color-scheme: light dark; --fg: #1b1b1b; --bg: #fbfaf7; --muted: #666; --line: #ddd; --code: #f1efe9; --link: #0b57d0; }
-@media (prefers-color-scheme: dark) { :root { --fg: #e6e2da; --bg: #15161a; --muted: #9a9a9a; --line: #333; --code: #22242a; --link: #8ab4f8; } }
-html { background: var(--bg); color: var(--fg); }
-body { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
-a { color: var(--link); }
-h1, h2, h3 { line-height: 1.25; margin-top: 1.6em; }
-code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+:root { color-scheme: dark; --fg: #e6e2da; --fg2: #b9b5ad; --bg: #121317; --panel: #17181d; --muted: #8b8b8b; --line: #2a2c33; --code: #1e2026; --link: #8ab4f8; --hi: #23252c; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+header.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 28px; height: 56px; padding: 0 24px; background: #0d0e11; border-bottom: 1px solid var(--line); }
+header.top .brand { font-weight: 700; letter-spacing: 0.12em; color: var(--fg); white-space: nowrap; }
+header.top nav { display: flex; gap: 4px; height: 100%; }
+header.top nav a { display: flex; align-items: center; padding: 0 14px; color: var(--fg2); font-size: 0.82em; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; border-bottom: 2px solid transparent; }
+header.top nav a:hover { color: var(--fg); text-decoration: none; }
+header.top nav a.on { color: var(--fg); border-bottom-color: var(--fg); }
+.wrap { display: grid; grid-template-columns: 280px minmax(0, 1fr); }
+aside.toc { position: sticky; top: 56px; height: calc(100vh - 56px); overflow-y: auto; padding: 18px 0 40px; background: var(--panel); border-right: 1px solid var(--line); font-size: 0.9em; }
+aside.toc ul { list-style: none; margin: 0; padding: 0; }
+aside.toc a { display: block; padding: 4px 20px; color: var(--fg2); }
+aside.toc a:hover { background: var(--hi); color: var(--fg); text-decoration: none; }
+aside.toc a.on { color: var(--fg); background: var(--hi); }
+aside.toc .l1 > a { font-weight: 600; color: var(--fg); margin-top: 8px; }
+aside.toc .l2 > a { padding-left: 34px; }
+aside.toc .l3 > a { padding-left: 48px; font-size: 0.95em; }
+main { max-width: 900px; padding: 24px 40px 80px; }
+main h1, main h2, main h3 { line-height: 1.25; scroll-margin-top: 72px; }
+main h1 { margin-top: 1.8em; padding-top: 0.6em; border-top: 1px solid var(--line); }
+main h1:first-child { margin-top: 0.4em; padding-top: 0; border-top: none; }
+code, pre { font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
 pre { background: var(--code); padding: 12px 14px; overflow-x: auto; border-radius: 6px; border: 1px solid var(--line); white-space: pre-wrap; word-break: break-word; }
 code { background: var(--code); padding: 1px 4px; border-radius: 3px; }
 pre code { background: none; padding: 0; }
 table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 0.95em; }
 th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
 blockquote { border-left: 3px solid var(--line); margin: 1em 0; padding: 0 1em; color: var(--muted); }
-nav.site { font-size: 0.9em; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 8px; }
-nav.site a { margin-right: 12px; }
-footer.site { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 0.85em; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 24px; }
+.cards a { display: block; padding: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; color: var(--fg2); }
+.cards a:hover { border-color: var(--fg2); text-decoration: none; }
+.cards b { display: block; color: var(--fg); letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.85em; margin-bottom: 6px; }
+footer.site { margin-top: 56px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 0.85em; color: var(--muted); }
+@media (max-width: 800px) { .wrap { grid-template-columns: 1fr; } aside.toc { position: static; height: auto; max-height: 40vh; } main { padding: 20px 16px 64px; } header.top { gap: 12px; padding: 0 12px; } header.top .brand { display: none; } }
 </style>
 </head>
 <body>
-<nav class="site"><a href="index.html">Overview</a><a href="authoring-guide.html">Make Your Own</a><a href="roster-format.html">Roster format</a><a href="draft-class-format.html">Draft-class format</a><a href="skins-format.html">Skins format</a><a href="validation-glossary.html">Validation glossary</a></nav>
+<header class="top"><a class="brand" href="index.html">DO OR DYNASTY</a><nav><a href="manual.html">Manual</a><a href="customization.html" class="on">Customization</a><a href="concepts.html">Concept Guide</a></nav></header>
+<div class="wrap">
+<aside class="toc"><ul><li class="l1"><a href="customization.html">Overview</a></li><li class="l1"><a href="authoring-guide.html">Make Your Own</a></li><li class="l1"><a href="roster-format.html">Roster Format</a></li><li class="l1"><a href="draft-class-format.html">Draft Class Format</a></li><li class="l1"><a href="skins-format.html">Skins Format</a></li><li class="l1"><a href="validation-glossary.html" class="on">Validation Glossary</a></li><li class="l2"><a href="validation-glossary.html#errors-must-fix">Errors (must fix)</a></li><li class="l2"><a href="validation-glossary.html#warnings-import-still-proceeds">Warnings (import still proceeds)</a></li><li class="l2"><a href="validation-glossary.html#info-just-so-you-know">Info (just so you know)</a></li></ul></aside>
 <main>
-<h1>Validation Glossary</h1>
+<h1 id="validation-glossary">Validation Glossary</h1>
 <p>When you load a file, the game shows a report. <strong>Errors block</strong> the import (fix and
-re-export). <strong>Warnings proceed</strong> — they tell you what the game filled in or adjusted.
+re-export). <strong>Warnings proceed</strong>: they tell you what the game filled in or adjusted.
 <strong>Info</strong> summarizes the league. The report lists all errors at once, so you can fix a
 whole batch per attempt.</p>
-<h2>Errors (must fix)</h2>
+<h2 id="errors-must-fix">Errors (must fix)</h2>
 <table>
 <thead>
 <tr>
@@ -87,7 +112,7 @@ whole batch per attempt.</p>
 </tr>
 <tr>
 <td><code>impossible-value</code></td>
-<td>A value is out of range — <code>ovr</code> &gt; 100, <code>pot</code> &lt; <code>ovr</code>, <code>guaranteedM</code> &gt; <code>totalM</code>, draft round &gt; 7, a team both champion and runner-up.</td>
+<td>A value is out of range: <code>ovr</code> &gt; 100, <code>pot</code> &lt; <code>ovr</code>, <code>guaranteedM</code> &gt; <code>totalM</code>, draft round &gt; 7, a team both champion and runner-up.</td>
 <td>Correct the number.</td>
 </tr>
 <tr>
@@ -113,17 +138,17 @@ whole batch per attempt.</p>
 <tr>
 <td><code>cap-breaking</code></td>
 <td>A team&#39;s stated contracts exceed the $280M cap.</td>
-<td>The report lists the top deals driving it — trim <code>totalM</code>, drop a contract, or spread it over more <code>years</code>.</td>
+<td>The report lists the top deals driving it: trim <code>totalM</code>, drop a contract, or spread it over more <code>years</code>.</td>
 </tr>
 <tr>
 <td><code>career-stat-future-season</code></td>
 <td>A <code>careerStats</code> line&#39;s <code>season</code> is at or after <code>meta.season</code>.</td>
-<td>A career line is a past season — use a calendar year before <code>meta.season</code>.</td>
+<td>A career line is a past season: use a calendar year before <code>meta.season</code>.</td>
 </tr>
 <tr>
 <td><code>career-record-future-season</code></td>
 <td>A <code>careerRecord</code> line&#39;s <code>season</code> is at or after <code>meta.season</code>.</td>
-<td>A coach&#39;s record is a past season — use a year before <code>meta.season</code>.</td>
+<td>A coach&#39;s record is a past season: use a year before <code>meta.season</code>.</td>
 </tr>
 <tr>
 <td><code>record-contradicts-claim</code></td>
@@ -138,7 +163,7 @@ whole batch per attempt.</p>
 <tr>
 <td><code>legacy-still-active</code></td>
 <td>A legacy entry&#39;s career ends at or after your file&#39;s season.</td>
-<td>A legacy record is a RETIRED figure — seat a working coach with a <code>staff</code> entry instead.</td>
+<td>A legacy record is a RETIRED figure: seat a working coach with a <code>staff</code> entry instead.</td>
 </tr>
 <tr>
 <td><code>legacy-unknown-role</code></td>
@@ -151,7 +176,7 @@ whole batch per attempt.</p>
 <td>Keep one entry per legend.</td>
 </tr>
 </tbody></table>
-<h2>Warnings (import still proceeds)</h2>
+<h2 id="warnings-import-still-proceeds">Warnings (import still proceeds)</h2>
 <table>
 <thead>
 <tr>
@@ -185,7 +210,7 @@ whole batch per attempt.</p>
 </tr>
 <tr>
 <td><code>history-blast-radius</code></td>
-<td>You included history/accomplishments — the whole league&#39;s fabricated past is reshaped, so teams you didn&#39;t author get different coaching histories than a default game.</td>
+<td>You included history/accomplishments: the whole league&#39;s fabricated past is reshaped, so teams you didn&#39;t author get different coaching histories than a default game.</td>
 </tr>
 <tr>
 <td><code>empty-history-fact</code></td>
@@ -229,7 +254,7 @@ whole batch per attempt.</p>
 </tr>
 <tr>
 <td><code>unknown-field</code></td>
-<td>An unrecognized field name (likely a typo — e.g. <code>positon</code>); it&#39;s ignored.</td>
+<td>An unrecognized field name (likely a typo: e.g. <code>positon</code>); it&#39;s ignored.</td>
 </tr>
 <tr>
 <td><code>career-stat-out-of-range</code></td>
@@ -269,7 +294,7 @@ whole batch per attempt.</p>
 </tr>
 <tr>
 <td><code>contract-expired-at-import</code></td>
-<td>A rostered player&#39;s contract already ran out <strong>before</strong> your file&#39;s season. He loads anyway, with zero years left, and hits free agency at the next roll. Almost always the extension trap — add <code>throughSeason</code>.</td>
+<td>A rostered player&#39;s contract already ran out <strong>before</strong> your file&#39;s season. He loads anyway, with zero years left, and hits free agency at the next roll. Almost always the extension trap: add <code>throughSeason</code>.</td>
 </tr>
 <tr>
 <td><code>contract-starts-before-signing</code></td>
@@ -304,15 +329,16 @@ whole batch per attempt.</p>
 <td>A <code>tendencies</code> value that is not an integer from 1 to 5.</td>
 </tr>
 </tbody></table>
-<h2>Info (just so you know)</h2>
+<h2 id="info-just-so-you-know">Info (just so you know)</h2>
 <p>Teams covered, players authored, free agents, staff imported, history facts applied, the
-per-team fidelity-tier profile, your league&#39;s <strong>OVR distribution vs. the default</strong> — so you
-know at a glance whether your league runs hot, cold, or on par — and a <strong>contract summary</strong>
+per-team fidelity-tier profile, your league&#39;s <strong>OVR distribution vs. the default</strong>: so you
+know at a glance whether your league runs hot, cold, or on par: and a <strong>contract summary</strong>
 (how many deals you authored, how many state <code>throughSeason</code>, and how many expire in the
 file&#39;s own season). That last number is the expiry-cliff detector: if most of your league is
 walking into free agency at once, you have hit the extension trap.</p>
 
-</main>
 <footer class="site">Source: <a href="validation-glossary.md">validation-glossary.md</a> (plain Markdown, the version to hand to an assistant). Do or Dynasty is not affiliated with, endorsed by, or licensed by any league, team or player.</footer>
+</main>
+</div>
 </body>
 </html>

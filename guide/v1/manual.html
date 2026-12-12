@@ -1,0 +1,1393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual · Do or Dynasty Guides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: dark; --fg: #e6e2da; --fg2: #b9b5ad; --bg: #121317; --panel: #17181d; --muted: #8b8b8b; --line: #2a2c33; --code: #1e2026; --link: #8ab4f8; --hi: #23252c; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+header.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 28px; height: 56px; padding: 0 24px; background: #0d0e11; border-bottom: 1px solid var(--line); }
+header.top .brand { font-weight: 700; letter-spacing: 0.12em; color: var(--fg); white-space: nowrap; }
+header.top nav { display: flex; gap: 4px; height: 100%; }
+header.top nav a { display: flex; align-items: center; padding: 0 14px; color: var(--fg2); font-size: 0.82em; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; border-bottom: 2px solid transparent; }
+header.top nav a:hover { color: var(--fg); text-decoration: none; }
+header.top nav a.on { color: var(--fg); border-bottom-color: var(--fg); }
+.wrap { display: grid; grid-template-columns: 280px minmax(0, 1fr); }
+aside.toc { position: sticky; top: 56px; height: calc(100vh - 56px); overflow-y: auto; padding: 18px 0 40px; background: var(--panel); border-right: 1px solid var(--line); font-size: 0.9em; }
+aside.toc ul { list-style: none; margin: 0; padding: 0; }
+aside.toc a { display: block; padding: 4px 20px; color: var(--fg2); }
+aside.toc a:hover { background: var(--hi); color: var(--fg); text-decoration: none; }
+aside.toc a.on { color: var(--fg); background: var(--hi); }
+aside.toc .l1 > a { font-weight: 600; color: var(--fg); margin-top: 8px; }
+aside.toc .l2 > a { padding-left: 34px; }
+aside.toc .l3 > a { padding-left: 48px; font-size: 0.95em; }
+main { max-width: 900px; padding: 24px 40px 80px; }
+main h1, main h2, main h3 { line-height: 1.25; scroll-margin-top: 72px; }
+main h1 { margin-top: 1.8em; padding-top: 0.6em; border-top: 1px solid var(--line); }
+main h1:first-child { margin-top: 0.4em; padding-top: 0; border-top: none; }
+code, pre { font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+pre { background: var(--code); padding: 12px 14px; overflow-x: auto; border-radius: 6px; border: 1px solid var(--line); white-space: pre-wrap; word-break: break-word; }
+code { background: var(--code); padding: 1px 4px; border-radius: 3px; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 0.95em; }
+th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+blockquote { border-left: 3px solid var(--line); margin: 1em 0; padding: 0 1em; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 24px; }
+.cards a { display: block; padding: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; color: var(--fg2); }
+.cards a:hover { border-color: var(--fg2); text-decoration: none; }
+.cards b { display: block; color: var(--fg); letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.85em; margin-bottom: 6px; }
+footer.site { margin-top: 56px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 0.85em; color: var(--muted); }
+@media (max-width: 800px) { .wrap { grid-template-columns: 1fr; } aside.toc { position: static; height: auto; max-height: 40vh; } main { padding: 20px 16px 64px; } header.top { gap: 12px; padding: 0 12px; } header.top .brand { display: none; } }
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html">DO OR DYNASTY</a><nav><a href="manual.html" class="on">Manual</a><a href="customization.html">Customization</a><a href="concepts.html">Concept Guide</a></nav></header>
+<div class="wrap">
+<aside class="toc"><ul><li class="l1"><a href="#getting-started">Getting Started</a></li><li class="l2"><a href="#what-you-do">What You Do</a></li><li class="l2"><a href="#main-menu">Main Menu</a></li><li class="l2"><a href="#new-game">New Game</a></li><li class="l2"><a href="#creating-a-coach">Creating a Coach</a></li><li class="l2"><a href="#your-first-week">Your First Week</a></li><li class="l1"><a href="#the-clipboard-and-the-clock">The Clipboard and the Clock</a></li><li class="l2"><a href="#cards">Cards</a></li><li class="l2"><a href="#the-freeze-rule">The Freeze Rule</a></li><li class="l2"><a href="#timers">Timers</a></li><li class="l2"><a href="#delegating">Delegating</a></li><li class="l2"><a href="#delegation-settings">Delegation Settings</a></li><li class="l2"><a href="#time-controls">Time Controls</a></li><li class="l2"><a href="#sim-to">Sim To</a></li><li class="l1"><a href="#getting-around">Getting Around</a></li><li class="l2"><a href="#the-bottom-bar">The Bottom Bar</a></li><li class="l2"><a href="#global-search">Global Search</a></li><li class="l2"><a href="#right-click-menus">Right-Click Menus</a></li><li class="l2"><a href="#keyboard">Keyboard</a></li><li class="l2"><a href="#controller">Controller</a></li><li class="l2"><a href="#glossary">Glossary</a></li><li class="l1"><a href="#roster">Roster</a></li><li class="l2"><a href="#roster-tabs">Roster Tabs</a></li><li class="l2"><a href="#ratings">Ratings</a></li><li class="l2"><a href="#player-profile">Player Profile</a></li><li class="l2"><a href="#development-and-aging">Development and Aging</a></li><li class="l2"><a href="#morale-and-personality">Morale and Personality</a></li><li class="l2"><a href="#captains">Captains</a></li><li class="l2"><a href="#injuries">Injuries</a></li><li class="l2"><a href="#roster-limits">Roster Limits</a></li><li class="l2"><a href="#waivers">Waivers</a></li><li class="l1"><a href="#contracts-and-the-cap">Contracts and the Cap</a></li><li class="l2"><a href="#the-salary-cap">The Salary Cap</a></li><li class="l2"><a href="#cap-hit-and-dead-money">Cap Hit and Dead Money</a></li><li class="l2"><a href="#restructures">Restructures</a></li><li class="l2"><a href="#extensions">Extensions</a></li><li class="l2"><a href="#franchise-tag">Franchise Tag</a></li><li class="l2"><a href="#rookie-contracts">Rookie Contracts</a></li><li class="l2"><a href="#holdouts">Holdouts</a></li><li class="l1"><a href="#free-agency">Free Agency</a></li><li class="l2"><a href="#the-order">The Order</a></li><li class="l2"><a href="#bidding">Bidding</a></li><li class="l2"><a href="#sealed-offers">Sealed Offers</a></li><li class="l2"><a href="#how-a-player-judges-an-offer">How a Player Judges an Offer</a></li><li class="l2"><a href="#free-agency-preview">Free Agency Preview</a></li><li class="l2"><a href="#in-season-signings">In-Season Signings</a></li><li class="l2"><a href="#undrafted-free-agents">Undrafted Free Agents</a></li><li class="l1"><a href="#trades">Trades</a></li><li class="l2"><a href="#when-you-can-trade">When You Can Trade</a></li><li class="l2"><a href="#trade-creator">Trade Creator</a></li><li class="l2"><a href="#how-clubs-value-things">How Clubs Value Things</a></li><li class="l2"><a href="#offers-you-receive">Offers You Receive</a></li><li class="l2"><a href="#trade-block">Trade Block</a></li><li class="l2"><a href="#draft-day-trades">Draft Day Trades</a></li><li class="l2"><a href="#doctrine">Doctrine</a></li><li class="l1"><a href="#scouting-and-the-draft">Scouting and the Draft</a></li><li class="l2"><a href="#scouting-tabs">Scouting Tabs</a></li><li class="l2"><a href="#fog">Fog</a></li><li class="l2"><a href="#the-scouting-year">The Scouting Year</a></li><li class="l2"><a href="#the-draft">The Draft</a></li><li class="l2"><a href="#draft-grades">Draft Grades</a></li><li class="l2"><a href="#custom-draft-classes">Custom Draft Classes</a></li><li class="l1"><a href="#strategy">Strategy</a></li><li class="l2"><a href="#schemes">Schemes</a></li><li class="l2"><a href="#depth-chart">Depth Chart</a></li><li class="l2"><a href="#playbooks">Playbooks</a></li><li class="l2"><a href="#create-play">Create Play</a></li><li class="l2"><a href="#audibles">Audibles</a></li><li class="l2"><a href="#subs">Subs</a></li><li class="l2"><a href="#philosophy">Philosophy</a></li><li class="l2"><a href="#play-knowledge">Play Knowledge</a></li><li class="l2"><a href="#matchup-intel-and-decisions">Matchup Intel and Decisions</a></li><li class="l1"><a href="#the-week">The Week</a></li><li class="l2"><a href="#game-plan">Game Plan</a></li><li class="l2"><a href="#practice">Practice</a></li><li class="l2"><a href="#finalize-game-prep">Finalize Game Prep</a></li><li class="l2"><a href="#tactics">Tactics</a></li><li class="l2"><a href="#offseason-programs-and-camp">Offseason Programs and Camp</a></li><li class="l1"><a href="#game-day">Game Day</a></li><li class="l2"><a href="#the-game-time-card">The Game Time Card</a></li><li class="l2"><a href="#before-kickoff">Before Kickoff</a></li><li class="l2"><a href="#the-screen">The Screen</a></li><li class="l2"><a href="#calling-a-play">Calling a Play</a></li><li class="l2"><a href="#clock-and-kicking-decisions">Clock and Kicking Decisions</a></li><li class="l2"><a href="#the-control-bar">The Control Bar</a></li><li class="l2"><a href="#adjustments">Adjustments</a></li><li class="l2"><a href="#halftime">Halftime</a></li><li class="l2"><a href="#overtime">Overtime</a></li><li class="l2"><a href="#after-the-game">After the Game</a></li><li class="l1"><a href="#reading-a-defense-and-calling-against-it">Reading a Defense and Calling Against It</a></li><li class="l2"><a href="#what-your-staff-watch">What Your Staff Watch</a></li><li class="l2"><a href="#analytics">Analytics</a></li><li class="l2"><a href="#featured-plays">Featured Plays</a></li><li class="l2"><a href="#where-it-shows">Where It Shows</a></li><li class="l2"><a href="#the-concept-guide">The Concept Guide</a></li><li class="l1"><a href="#front-office">Front Office</a></li><li class="l2"><a href="#tabs">Tabs</a></li><li class="l2"><a href="#the-owner-s-plan-and-goals">The Owner's Plan and Goals</a></li><li class="l2"><a href="#approval">Approval</a></li><li class="l2"><a href="#culture">Culture</a></li><li class="l2"><a href="#team-chemistry">Team Chemistry</a></li><li class="l2"><a href="#promises">Promises</a></li><li class="l1"><a href="#staff">Staff</a></li><li class="l2"><a href="#roles">Roles</a></li><li class="l2"><a href="#what-staff-do">What Staff Do</a></li><li class="l2"><a href="#hiring">Hiring</a></li><li class="l2"><a href="#keeping-and-releasing">Keeping and Releasing</a></li><li class="l2"><a href="#coaching-tree">Coaching Tree</a></li><li class="l1"><a href="#your-career">Your Career</a></li><li class="l2"><a href="#xp-and-the-skill-tree">XP and the Skill Tree</a></li><li class="l2"><a href="#career-levels">Career Levels</a></li><li class="l2"><a href="#authority">Authority</a></li><li class="l2"><a href="#the-hot-seat">The Hot Seat</a></li><li class="l2"><a href="#contracts-and-job-offers">Contracts and Job Offers</a></li><li class="l2"><a href="#retirement">Retirement</a></li><li class="l2"><a href="#hall-of-fame">Hall of Fame</a></li><li class="l1"><a href="#the-league">The League</a></li><li class="l2"><a href="#the-league-year">The League Year</a></li><li class="l2"><a href="#season-and-playoffs">Season and Playoffs</a></li><li class="l2"><a href="#league-tabs">League Tabs</a></li><li class="l2"><a href="#awards">Awards</a></li><li class="l2"><a href="#the-insiders">The Insiders</a></li><li class="l2"><a href="#press-conferences">Press Conferences</a></li><li class="l1"><a href="#settings-and-saves">Settings and Saves</a></li><li class="l2"><a href="#settings">Settings</a></li><li class="l2"><a href="#saving">Saving</a></li><li class="l2"><a href="#god-mode">God Mode</a></li><li class="l2"><a href="#export">Export</a></li><li class="l2"><a href="#custom-content">Custom Content</a></li><li class="l2"><a href="#support">Support</a></li></ul></aside>
+<main>
+<h1 id="getting-started">Getting Started</h1>
+<h2 id="what-you-do">What You Do</h2>
+<p>You run a football franchise as its head coach or its general manager. Decisions arrive as cards on your Clipboard. You answer them, hand them to your staff, or let them lapse. Games are played, the standings move, and the offseason brings free agency and the draft.</p>
+<p>There is no last season. Your coach ages a year each season and retires at 90. The goal is a career good enough for the Hall of Fame.</p>
+<h2 id="main-menu">Main Menu</h2>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>New Game</td>
+<td>Sets up a league, a team and a coach</td>
+</tr>
+<tr>
+<td>Continue</td>
+<td>Loads your most recent save</td>
+</tr>
+<tr>
+<td>Load Game</td>
+<td>Lists every save</td>
+</tr>
+<tr>
+<td>Guides</td>
+<td>Tutorial, Manual, Custom Rosters/Skins</td>
+</tr>
+<tr>
+<td>Global Settings</td>
+<td>Display, audio, controls and defaults for new careers</td>
+</tr>
+</tbody></table>
+<p>The Tutorial starts a ready-made career with the guided tour running. It does not save.</p>
+<h2 id="new-game">New Game</h2>
+<p>Setup has three stages.</p>
+<p><strong>1. Set Up Your League.</strong> Everything here is optional.</p>
+<ul>
+<li><strong>Roster:</strong> the generated league, or a roster file you load.</li>
+<li><strong>Draft Classes:</strong> generated, or loaded per year.</li>
+<li><strong>Faces, Logos, and Fields:</strong> art packages for an imported roster or class. Packages stack.</li>
+<li><strong>Starting Point:</strong> Start of Offseason, After 2026 Draft (the default), Start of 2026 Preseason, or Start of 2026 Regular Season.</li>
+<li><strong>Fantasy Draft:</strong> draft the Coaches, the Players, or both, before the career starts.</li>
+<li><strong>World Seed:</strong> a number that fixes the generated world. The same seed gives the same league.</li>
+<li><strong>Start in God Mode:</strong> lets you edit the world. It turns achievements off for that save for good.</li>
+<li><strong>Advanced Settings:</strong> Relationships, Pressers and Mascot Names.</li>
+</ul>
+<p><strong>2. Select Your Franchise.</strong> Pick one of 32 teams. Regenerate League rolls a new world.</p>
+<p><strong>3. Your coach.</strong> Choose Head Coach or General Manager, then take over as the man in the seat or build a new one.</p>
+<h2 id="creating-a-coach">Creating a Coach</h2>
+<ul>
+<li><strong>Who Are You?</strong> Name, age, college and a look.</li>
+<li><strong>The owner&#39;s interview.</strong> Six questions (Roots, First Job, Mentor, Strongest Skill, Hard Year, Belief). Your answers set your backstory and personality.</li>
+<li><strong>Preferred schemes</strong> on offense and defense.</li>
+<li><strong>The owner&#39;s plan:</strong> Full rebuild, Quick turn, Evaluation year or Contend. It sets what the owner expects and when.</li>
+<li><strong>Build Your Starting Loadout.</strong> Spend your creation XP on the skill tree however you like.</li>
+</ul>
+<h2 id="your-first-week">Your First Week</h2>
+<ol>
+<li>Answer or delegate the cards on the Clipboard.</li>
+<li>Check the depth chart under Strategy.</li>
+<li>Pick a speed in the time controls.</li>
+<li>When the Game Time card arrives, choose Call Plays, Watch Drives or Sim Game.</li>
+</ol>
+<h1 id="the-clipboard-and-the-clock">The Clipboard and the Clock</h1>
+<h2 id="cards">Cards</h2>
+<p>Every decision the job sends you is a card. The colored stripe is its category: Staff, Free Agency, Roster, Contract, Scouting, Draft, Trade, Media, Relationships, Injury, Practice, Games, Insider or Info.</p>
+<ul>
+<li>Up to 10 cards show at once. Up to 5 more wait out of sight with their timers frozen.</li>
+<li>Each card says what happens if you do not answer it.</li>
+<li>A card marked Required can only be answered by you.</li>
+</ul>
+<h2 id="the-freeze-rule">The Freeze Rule</h2>
+<p>While any card is on the Clipboard, the date does not move. The status bar shows <strong>Held by</strong> and the card&#39;s name. Nothing in the league happens while you are deciding.</p>
+<h2 id="timers">Timers</h2>
+<p>A timed card has a thin bar. The bar drains at the sim speed you pick, even though the date is held. When it runs out, the card lapses:</p>
+<ul>
+<li>A delegable card goes to the staff member set for it. A man working outside his job does it worse.</li>
+<li>A card set to Skip lapses with its normal consequence.</li>
+<li>A notice clears.</li>
+</ul>
+<p>Meetings drain in real time.</p>
+<h2 id="delegating">Delegating</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Mouse</th>
+<th>Keyboard</th>
+<th>Controller</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Delegate one card</td>
+<td>Right-click it</td>
+<td><code>D</code> on the focused card</td>
+<td><code>Y</code></td>
+</tr>
+<tr>
+<td>Delegate all</td>
+<td>Delegate All</td>
+<td><code>Shift+D</code></td>
+<td>Hold View</td>
+</tr>
+</tbody></table>
+<p>Delegate All skips Game Time and Required cards. Doing a card yourself earns its full XP. A delegated card earns you a quarter.</p>
+<h2 id="delegation-settings">Delegation Settings</h2>
+<p>More ▸ Delegation Settings lists every kind of card by category.</p>
+<ul>
+<li><strong>Preset:</strong> Coach + Front Office, Coach Only, Front Office Only, or Just the Games. A new career starts on Coach + Front Office.</li>
+<li><strong>Hide:</strong> the card never reaches the Clipboard. It is done or skipped automatically.</li>
+<li><strong>Assignee:</strong> the staff seat that does the card when you do not, or Skip.</li>
+<li><strong>Stop in Sim To:</strong> a Sim To stops on this card and waits for you.</li>
+</ul>
+<p>The seats you can assign depend on your own. A GM assigns to the HC, AGM or Scout. A head coach assigns to the OC, DC or GM. Game Time always goes to your head coach, or to your coordinators if you are the head coach.</p>
+<h2 id="time-controls">Time Controls</h2>
+<p>Pause, Slow, Normal and Fast. Faster speeds also drain card timers faster.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Space</code></td>
+<td>Pause or resume</td>
+</tr>
+<tr>
+<td><code>Ctrl+1</code>, <code>Ctrl+2</code>, <code>Ctrl+3</code></td>
+<td>Slow, Normal, Fast</td>
+</tr>
+<tr>
+<td><code>Ctrl+Enter</code></td>
+<td>Sim To</td>
+</tr>
+</tbody></table>
+<h2 id="sim-to">Sim To</h2>
+<p>Sim jumps the calendar to a target: a day, a week, the next game, the next phase, a named event such as the Draft or Training Camp, the end of the season, or 1, 5 or 10 years.</p>
+<p>During a jump, each card follows its Delegation Settings. The jump stops on:</p>
+<ul>
+<li>its target</li>
+<li>the Season Promise, the Season Debrief or a hot-seat warning</li>
+<li>a card you marked Stop in Sim To</li>
+<li>a card with no default answer, such as being fired</li>
+</ul>
+<p>A jump of a year or more answers every card by default and stops only on a card with no default.</p>
+<h1 id="getting-around">Getting Around</h1>
+<h2 id="the-bottom-bar">The Bottom Bar</h2>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>Holds</th>
+<th>Key</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Roster</td>
+<td>Players, contracts, injuries, trades</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td>Front Office</td>
+<td>The owner, goals, approval, culture</td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td>Strategy</td>
+<td>Schemes, depth chart, playbooks, practice knowledge</td>
+<td><code>3</code></td>
+</tr>
+<tr>
+<td>Clipboard</td>
+<td>Your cards</td>
+<td><code>4</code></td>
+</tr>
+<tr>
+<td>Scouting</td>
+<td>The draft class and your board</td>
+<td><code>5</code></td>
+</tr>
+<tr>
+<td>League</td>
+<td>Standings, stats, transactions, history</td>
+<td><code>6</code></td>
+</tr>
+<tr>
+<td>More</td>
+<td>Saving, settings, Glossary, Manual</td>
+<td><code>7</code></td>
+</tr>
+</tbody></table>
+<p>The Staff page is not on the bar. Press <code>8</code>, search for Staff, or right-click a team and choose View Staff.</p>
+<h2 id="global-search">Global Search</h2>
+<p><code>Ctrl+K</code> finds screens, teams, players, staff, skill tree nodes, glossary terms and colleges. Type two letters to start.</p>
+<h2 id="right-click-menus">Right-Click Menus</h2>
+<p>Right-click a player, coach, team, pick or prospect for the actions that apply to it. Every menu ends with Save Game, Game Settings and Main Menu.</p>
+<h2 id="keyboard">Keyboard</h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Ctrl+K</code></td>
+<td>Global Search</td>
+</tr>
+<tr>
+<td><code>Ctrl+S</code></td>
+<td>Save Game</td>
+</tr>
+<tr>
+<td><code>Ctrl+,</code></td>
+<td>Settings</td>
+</tr>
+<tr>
+<td><code>Ctrl+Shift+M</code></td>
+<td>Main Menu</td>
+</tr>
+<tr>
+<td><code>F1</code></td>
+<td>Glossary</td>
+</tr>
+<tr>
+<td><code>Esc</code></td>
+<td>Close the top window</td>
+</tr>
+</tbody></table>
+<p>Every key can be rebound under Settings ▸ Controls.</p>
+<h2 id="controller">Controller</h2>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>D-pad or left stick</td>
+<td>Move</td>
+</tr>
+<tr>
+<td><code>A</code></td>
+<td>Select</td>
+</tr>
+<tr>
+<td><code>B</code></td>
+<td>Back</td>
+</tr>
+<tr>
+<td><code>X</code></td>
+<td>Game speed (hold to pause). In a table, sort</td>
+</tr>
+<tr>
+<td><code>Y</code></td>
+<td>Options. On a card, delegate</td>
+</tr>
+<tr>
+<td><code>LB</code> / <code>RB</code></td>
+<td>Tabs</td>
+</tr>
+<tr>
+<td><code>LT</code> / <code>RT</code></td>
+<td>Screens</td>
+</tr>
+<tr>
+<td>Start</td>
+<td>Settings</td>
+</tr>
+<tr>
+<td>View</td>
+<td>More (hold to delegate all)</td>
+</tr>
+<tr>
+<td><code>L3</code></td>
+<td>Search</td>
+</tr>
+<tr>
+<td><code>R3</code></td>
+<td>Controls legend</td>
+</tr>
+</tbody></table>
+<h2 id="glossary">Glossary</h2>
+<p>More ▸ Glossary (or <code>F1</code>) explains every abbreviation and column header. Hover a term on any screen for its one-line meaning.</p>
+<h1 id="roster">Roster</h1>
+<h2 id="roster-tabs">Roster Tabs</h2>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Roster</td>
+<td>Every player, with ratings, health, morale and contract summary</td>
+</tr>
+<tr>
+<td>Injuries</td>
+<td>Current injuries, severity, weeks left and status</td>
+</tr>
+<tr>
+<td>Pro Personnel</td>
+<td>What your pro scouts know about other teams: players on the block, unhappy players, scheme fits, practice squads</td>
+</tr>
+<tr>
+<td>Contract</td>
+<td>The cap sheet</td>
+</tr>
+<tr>
+<td>Free Agents</td>
+<td>Unsigned players and what they ask for</td>
+</tr>
+<tr>
+<td>Draft Picks</td>
+<td>The picks each team owns</td>
+</tr>
+<tr>
+<td>Trade Block</td>
+<td>Mark players On the Block or Untouchable</td>
+</tr>
+<tr>
+<td>Trade Creator</td>
+<td>Build and propose a trade</td>
+</tr>
+</tbody></table>
+<p>Select a column header to sort. Select a name to open the player&#39;s profile.</p>
+<h2 id="ratings">Ratings</h2>
+<table>
+<thead>
+<tr>
+<th>Rating</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>OVR</td>
+<td>How good he is now. 99 is the top</td>
+</tr>
+<tr>
+<td>P-OVR</td>
+<td>Position overall. It follows him from team to team</td>
+</tr>
+<tr>
+<td>R-OVR</td>
+<td>Role overall: his rating in the job your scheme gives him</td>
+</tr>
+<tr>
+<td>T-FIT</td>
+<td>How his habits fit that job, A to F</td>
+</tr>
+<tr>
+<td>POT</td>
+<td>The ceiling he could grow into</td>
+</tr>
+<tr>
+<td>PHY, INT, SKL</td>
+<td>Physical, mental and technique ceilings</td>
+</tr>
+<tr>
+<td>LRN</td>
+<td>How fast he learns a playbook</td>
+</tr>
+<tr>
+<td>KWL</td>
+<td>How much of your playbook he knows, as a percentage</td>
+</tr>
+<tr>
+<td>PRD</td>
+<td>College production</td>
+</tr>
+</tbody></table>
+<p>A player out of his role plays below his rating. A rookie&#39;s POT shows <code>?</code> until he is scouted, plays 100 snaps, or Week 5 arrives.</p>
+<h2 id="player-profile">Player Profile</h2>
+<p>Tabs: Overview, Attributes, Tendencies, Personality, Relationship, Stats, Contract, Health and Trophies.</p>
+<p>Actions, when they apply: Release, Extend Contract, Franchise Tag, Restructure, Place on Trade Block, Get Trade Offers, Propose Trade, Offer Sheet, Edit Name / Number.</p>
+<h2 id="development-and-aging">Development and Aging</h2>
+<ul>
+<li>The big yearly change comes when the league year opens in March, along with retirements.</li>
+<li>Running backs peak around 23 to 26, receivers around 24 to 28, quarterbacks around 26 to 33. Kickers and punters hold steady.</li>
+<li>Physical attributes peak early and fall fastest. Mental attributes peak last and fall slowest.</li>
+<li>During the season, players who get snaps improve a little each week.</li>
+<li>Camp plans, practice and your coaches&#39; skills all feed development.</li>
+</ul>
+<h2 id="morale-and-personality">Morale and Personality</h2>
+<p>Morale runs 0 to 100: Disgruntled, Miffed, Unhappy, Neutral, Content, Happy, Ecstatic. Pay against the market, his role, fatigue, his play and winning move it. Morale affects contract talks, not plays.</p>
+<p>Personality has six axes: Financial Security, Emotional Stability, Loyalty, Teamwork, Leadership and Work Ethic. You know your own players fully. Scouting reveals a prospect&#39;s.</p>
+<h2 id="captains">Captains</h2>
+<p>Late in training camp the Name Your Captains card asks for six: two on offense, two on defense, one on special teams and one at large. Name My Six picks your own. Use the Team Vote takes the room&#39;s. Your audible caller must be a captain.</p>
+<h2 id="injuries">Injuries</h2>
+<p>When a player is hurt, the card offers Place on IR, Hold Roster Spot or Delegate to AGM.</p>
+<ul>
+<li><strong>Injured reserve</strong> needs an injury of two weeks or more. He stays at least four weeks. You get eight returns a season. A season-ending placement does not return.</li>
+<li><strong>Game week</strong> statuses are Out, Doubtful and Questionable. Before kickoff the trainer rules each questionable player active or out. You can hold a man out anyway, or Force Play him at lower ratings and a higher risk of making it worse.</li>
+<li>A better trainer speeds recovery and reads statuses more precisely.</li>
+</ul>
+<h2 id="roster-limits">Roster Limits</h2>
+<table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Number</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Offseason roster</td>
+<td>90</td>
+</tr>
+<tr>
+<td>Regular season roster</td>
+<td>53</td>
+</tr>
+<tr>
+<td>Game day actives</td>
+<td>48</td>
+</tr>
+<tr>
+<td>Practice squad</td>
+<td>16, at most 6 veterans</td>
+</tr>
+<tr>
+<td>Practice squad protections</td>
+<td>4 a week</td>
+</tr>
+<tr>
+<td>Game day elevations</td>
+<td>2 a game, 3 a season per player</td>
+</tr>
+</tbody></table>
+<p>The final cutdown to 53 comes on the Tuesday of the last preseason week. Your AGM marks his suggestions. Confirm them, change them or delegate.</p>
+<h2 id="waivers">Waivers</h2>
+<ul>
+<li>A released player with fewer than four seasons goes on waivers. Veterans go straight to free agency until the trade deadline. After it, everyone goes through waivers.</li>
+<li>Priority runs worst record first. Last season&#39;s order applies through Week 3.</li>
+<li>A claim needs an open roster spot and the cap space. His contract comes with him.</li>
+</ul>
+<h1 id="contracts-and-the-cap">Contracts and the Cap</h1>
+<h2 id="the-salary-cap">The Salary Cap</h2>
+<p>The cap is hard: $280M in 2026, growing each year. Over the cap, you cannot sign anyone until you release, trade or restructure your way back under. Roster ▸ Contract shows the cap sheet.</p>
+<h2 id="cap-hit-and-dead-money">Cap Hit and Dead Money</h2>
+<ul>
+<li><strong>Cap hit:</strong> what a contract counts this year. Base salary, plus the signing bonus spread over the deal, plus incentives he is likely to earn.</li>
+<li><strong>Dead money:</strong> release or trade a player and the bonus not yet counted lands on your cap at once. A release after June 1 splits it over two years.</li>
+<li><strong>Cap space:</strong> how far under the cap you are.</li>
+</ul>
+<h2 id="restructures">Restructures</h2>
+<p>A restructure turns base salary into bonus and spreads it over the remaining years. This year gets cheaper and later years get more expensive. How many you may do in a league year depends on your GM&#39;s Cap Strategy skill.</p>
+<h2 id="extensions">Extensions</h2>
+<p>You can extend a player with two or fewer years left who is 34 or younger. Some refuse to talk until their deal is nearly up. From Week 4, a Re-Sign Player card may bring one of your better expiring players to the table.</p>
+<p>In a negotiation, an offer well under his price sours him. Enough of them end the talks.</p>
+<h2 id="franchise-tag">Franchise Tag</h2>
+<p>One tag per league year. The window runs from February 17 to March 3, and a long-term deal must be done by July 15.</p>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Other clubs</th>
+<th>If he signs elsewhere</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Franchise Tag</td>
+<td>May sign him to an offer sheet</td>
+<td>You match, or receive two first-round picks</td>
+</tr>
+<tr>
+<td>Exclusive Tag</td>
+<td>May not talk to him</td>
+<td>Does not apply</td>
+</tr>
+<tr>
+<td>Transition Tag</td>
+<td>May sign him to an offer sheet</td>
+<td>You may match. No compensation</td>
+</tr>
+</tbody></table>
+<p>A second tag in a row costs at least 120% of the first. A third costs at least 144%.</p>
+<h2 id="rookie-contracts">Rookie Contracts</h2>
+<p>A drafted player&#39;s deal is set by his pick: four years, slotted pay.</p>
+<h2 id="holdouts">Holdouts</h2>
+<p>A player in a contract year may stay away. OTAs carry no fine. Minicamp and training camp fine him by the day, and he gets no practice reps. A hold-in reports but does not practice. A new deal ends it.</p>
+<h1 id="free-agency">Free Agency</h1>
+<h2 id="the-order">The Order</h2>
+<p>The league year opens on March 11. Free agency runs in four steps.</p>
+<ol>
+<li><strong>Re-Sign Window.</strong> One chance to keep your own expiring players before the market opens.</li>
+<li><strong>Free Agency Bidding.</strong> Live auctions for the best players, one at a time.</li>
+<li><strong>Sealed Offers.</strong> Three weekly rounds for everyone else.</li>
+<li><strong>All Remaining Free Agents.</strong> Whoever is left signs through Roster ▸ Free Agents.</li>
+</ol>
+<h2 id="bidding">Bidding</h2>
+<p>Each top player gets a 60-second auction. Other clubs bid against you up to limits you cannot see. Even with no rival, he has a floor he will not sign under.</p>
+<h2 id="sealed-offers">Sealed Offers</h2>
+<p>Submit an offer and wait for the week to resolve. Each player takes the offer he values most, if it clears his bar. The bar drops each week.</p>
+<h2 id="how-a-player-judges-an-offer">How a Player Judges an Offer</h2>
+<p>Money comes first, and guaranteed money counts extra. Then:</p>
+<ul>
+<li>how good your team is</li>
+<li>how well he fits your scheme</li>
+<li>whether the length suits him</li>
+<li>a no-trade clause</li>
+<li>incentives, if he likes them</li>
+</ul>
+<p>Team Chemistry raises interest in your club.</p>
+<h2 id="free-agency-preview">Free Agency Preview</h2>
+<p>A card late in the regular season, and again at the re-sign window, shows who is about to hit the market. League ▸ Free Agency Preview has the same list. How much of it you see depends on your front office&#39;s Market Intelligence skill.</p>
+<h2 id="in-season-signings">In-Season Signings</h2>
+<p>Roster ▸ Free Agents lists unsigned players during the season. Select one to negotiate. His mood shows how the talks are going.</p>
+<h2 id="undrafted-free-agents">Undrafted Free Agents</h2>
+<p>After the draft, the undrafted class is auctioned. Bids start at the league minimum and rise in $100k steps. The first bid starts a 60-second clock. Deals run three years.</p>
+<h1 id="trades">Trades</h1>
+<h2 id="when-you-can-trade">When You Can Trade</h2>
+<p>From the start of free agency through Week 9 of the regular season. The deadline is the end of Week 9. Trading is closed through the playoffs and awards.</p>
+<h2 id="trade-creator">Trade Creator</h2>
+<ol>
+<li>Open Roster ▸ Trade Creator and pick a partner.</li>
+<li>Add up to 10 players or picks on each side. A colored dot shows how much the other club wants each one.</li>
+<li>Press Submit Proposal.</li>
+</ol>
+<p>Submitting opens a one-minute call with the other GM. A ladder shows where your offer stands: Insulting, Lowball, Negotiable, Fair, Strong, Their Ask. If talks on a player time out, that club will not discuss him for a week.</p>
+<h2 id="how-clubs-value-things">How Clubs Value Things</h2>
+<ul>
+<li>Players and picks sit on one value scale. Future picks are worth less than this year&#39;s.</li>
+<li>A player&#39;s value depends on his position and on what the other club needs.</li>
+<li>A Win Now club pays for current OVR. A Rebuild club pays for POT and youth.</li>
+</ul>
+<h2 id="offers-you-receive">Offers You Receive</h2>
+<p>A Trade Offer card gives you Accept, Enter Negotiations or Decline. An unanswered offer expires.</p>
+<p>From a player&#39;s profile or right-click menu, Get Trade Offers asks the league what it would pay. You can Ask for More twice before a club walks.</p>
+<h2 id="trade-block">Trade Block</h2>
+<p>On the Block invites offers for a player. Untouchable stops AI clubs from asking about him. A player cannot be both.</p>
+<h2 id="draft-day-trades">Draft Day Trades</h2>
+<p>When a pick is on the clock you can trade up for it, or take offers to trade down. A club on the clock may call you first.</p>
+<h2 id="doctrine">Doctrine</h2>
+<p>Front Office ▸ Doctrine sets your Trading Philosophy (Win Now, Balanced, Rebuild). Other front offices price their offers against it.</p>
+<h1 id="scouting-and-the-draft">Scouting and the Draft</h1>
+<h2 id="scouting-tabs">Scouting Tabs</h2>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Draft Class</td>
+<td>Every prospect. Load Class imports a custom class</td>
+</tr>
+<tr>
+<td>Class Overview</td>
+<td>The class&#39;s strength by position</td>
+</tr>
+<tr>
+<td>Big Board</td>
+<td>Your own ranking</td>
+</tr>
+<tr>
+<td>Mock Draft</td>
+<td>A projection of who goes where</td>
+</tr>
+<tr>
+<td>Schedule</td>
+<td>The scouting events and their dates</td>
+</tr>
+<tr>
+<td>Draft Recap</td>
+<td>Past drafts</td>
+</tr>
+<tr>
+<td>Grades</td>
+<td>Analyst grades for each club&#39;s draft</td>
+</tr>
+</tbody></table>
+<h2 id="fog">Fog</h2>
+<p>An unscouted value shows <code>?</code>. A scouted value is an estimate, and more looks tighten it. Your scouts&#39; accuracy is graded A to F: poor scouts can be off by several points, and the best are exact.</p>
+<h2 id="the-scouting-year">The Scouting Year</h2>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>When</th>
+<th>You choose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>In-Season Scouting</td>
+<td>Weekly during the season</td>
+<td>A position group and a school size</td>
+</tr>
+<tr>
+<td>Film Deep-Dives</td>
+<td>After your season, into April</td>
+<td>Up to 5 prospects a session, or a crash course on one position</td>
+</tr>
+<tr>
+<td>Graduate Bowl</td>
+<td>From February 16</td>
+<td>4 prospects per group</td>
+</tr>
+<tr>
+<td>Combine</td>
+<td>From February 24</td>
+<td>8 per group. Reveals PHY, LRN and personality</td>
+</tr>
+<tr>
+<td>Pro Days</td>
+<td>March 11 to 31</td>
+<td>4 schools a day</td>
+</tr>
+<tr>
+<td>Individual Workouts</td>
+<td>From April 1</td>
+<td>3 prospects, fully revealed</td>
+</tr>
+<tr>
+<td>Medical Rechecks</td>
+<td>Early April</td>
+<td>Up to 5 prospects with injury flags</td>
+</tr>
+</tbody></table>
+<p>Each event has limited spots. Delegate one and your scouts choose.</p>
+<h2 id="the-draft">The Draft</h2>
+<p>Seven rounds over three days, April 23 to 25: round 1, rounds 2 and 3, then rounds 4 to 7.</p>
+<ul>
+<li>Each pick has a two-minute clock. If yours runs out, your AGM makes the pick.</li>
+<li>Switch between the full pool and your board, filter by position, and check My Needs.</li>
+<li>Sim controls skip ahead by 1, 5 or 10 picks, to your next pick, or to the next round. Auto-Pick hands the rest of the round or the draft to your AGM.</li>
+<li>Front Office ▸ Doctrine steers how your AGM picks: best player or need, and how much scheme fit counts.</li>
+</ul>
+<p>Compensatory picks are announced in late March.</p>
+<h2 id="draft-grades">Draft Grades</h2>
+<p>Each pick is graded against what its slot normally returns. Scouting ▸ Grades has the write-ups.</p>
+<h2 id="custom-draft-classes">Custom Draft Classes</h2>
+<p>Scouting ▸ Draft Class ▸ Load Class loads a class file during a career. It replaces the upcoming class or queues a later year. Imported prospects start unscouted.</p>
+<h1 id="strategy">Strategy</h1>
+<p>Strategy belongs to the head coach. A GM sees these pages read-only.</p>
+<h2 id="schemes">Schemes</h2>
+<p><strong>Offense.</strong> Pick one scheme, or two for a hybrid: West Coast, Air Coryell, Erhardt-Perkins, Spread, Wide Zone, Power Run, Play-Action, RPO, Run and Shoot.</p>
+<p><strong>Defense.</strong> Pick a front (Attacking, Two-Gap, Tite, Wide, Multiple, Bear) and a base coverage (Cover 1, Cover 2, Tampa 2, Cover 3, Quarters, Fire Man, Zone Blitz), or start from a preset.</p>
+<p>A scheme decides the roles on the field, and a player&#39;s R-OVR is his rating in his role. Changing scheme costs knowledge: players have to learn the new book.</p>
+<p><strong>Playbooks.</strong> Every scheme, every hybrid and every front and coverage pair has five named playbooks. They share the scheme&#39;s core and differ in at least 40% of their plays: the formations they line up in, the concepts they install and what they lean on. When you confirm a scheme change, a popup asks which playbook to use. Change Playbook in the scheme popup swaps the book without changing the scheme. Either one rebuilds that side&#39;s installed plays.</p>
+<p><strong>Custom playbooks.</strong> The same popup lists your own playbooks under the five. They are kept on this computer, outside your saves, so every career can load them. Save a book with Save Playbook or Create New Playbook on the Playbooks tab. In the popup, Import a File adds one someone sent you and Delete removes one. Each playbook&#39;s description says what it tries to do and which roster it suits.</p>
+<h2 id="depth-chart">Depth Chart</h2>
+<ul>
+<li><strong>Schemes</strong> shows one formation at a time. Each slot has a role, a starter and two backups. Drag to reorder.</li>
+<li><strong>Depth Chart</strong> shows one job across every formation.</li>
+<li>Make Base, Same as Base, Auto-Fill and Apply Changes to All Formations save repetition.</li>
+</ul>
+<p>You cannot leave Strategy while a starter slot is empty. The banner names the empty slots.</p>
+<h2 id="playbooks">Playbooks</h2>
+<p>Views: Install Plays, Call Sheet, Audibles and Create Play.</p>
+<ul>
+<li>Add a formation, then select plays to install or remove them.</li>
+<li>Every formation and play costs install budget. A complex play costs more.</li>
+<li>The budget grows with your players&#39; LRN and your head coach&#39;s playbook skill. Over budget, the team cannot master the book.</li>
+<li>Defer to OC (or DC) rebuilds that side from your scheme.</li>
+<li>The Call Sheet sets what you see first in each game situation.</li>
+</ul>
+<h2 id="create-play">Create Play</h2>
+<p>Create Play has a Formation Creator, a Play Creator and Your Library.</p>
+<ul>
+<li>Draw routes, set protection, the ball carrier and the read order. On defense, set the shell, the front and each man&#39;s assignment.</li>
+<li>The Checks list must read &quot;Ready to save.&quot; before you can save.</li>
+<li><strong>Test</strong> runs the play against one of your own: one animated rep and 20 silent ones, with average yards, success rate, sacks and turnovers. Tests change nothing in your career.</li>
+<li>Export Play and Import Play move a single play as a file. Plays you create are available in every career.</li>
+</ul>
+<h2 id="audibles">Audibles</h2>
+<p>Set how much freedom your caller has at the line (None, Kill Only, Kill + Menu, Full Control), how often he uses it, and a five-play menu. Each audible has a trigger, such as a light box or a blitz look.</p>
+<h2 id="subs">Subs</h2>
+<p>Per position group: snap split, how early backups rotate in, what happens in key moments and blowouts, and how cautious to be with a banged-up player. Presets: Ride the Starters, League Standard, Keep Them Fresh.</p>
+<h2 id="philosophy">Philosophy</h2>
+<ul>
+<li><strong>Playcaller:</strong> you or your coordinators, on each side.</li>
+<li><strong>Standing Tendencies:</strong> seven sliders. Run / Pass Lean, Tempo, Aggressiveness, Fourth Down, Blitz Frequency, Coverage Lean, Gamble / Contain. They fill in each week&#39;s game prep.</li>
+<li><strong>Game-Day Levers:</strong> where every game starts.</li>
+</ul>
+<h2 id="play-knowledge">Play Knowledge</h2>
+<p>KWL is how much of the book a player knows. Green is game ready.</p>
+<ul>
+<li>Knowledge grows in practice. High LRN and a good position coach speed it up. Complex plays take longer.</li>
+<li>A newly installed play starts below the concept it belongs to.</li>
+<li>Knowledge fades a little each week it is not practiced, and faster in the offseason.</li>
+<li>Low knowledge means busted assignments: wrong routes, missed blocks, blown coverage. The quarterback&#39;s reads and accuracy suffer too.</li>
+</ul>
+<p>The Team KWL plot tracks knowledge against mistakes per game.</p>
+<h2 id="matchup-intel-and-decisions">Matchup Intel and Decisions</h2>
+<ul>
+<li><strong>Matchup Intel:</strong> this week&#39;s opponent, what they do and who to worry about.</li>
+<li><strong>Decisions:</strong> your fourth-down and two-point calls for the season, set against the math.</li>
+</ul>
+<h1 id="the-week">The Week</h1>
+<h2 id="game-plan">Game Plan</h2>
+<p>A head coach gets the Game Plan card on Monday. Read the scout sheet, pick two or three emphases, and add up to three new plays for the week. The week&#39;s call sheet reverts after the game.</p>
+<h2 id="practice">Practice</h2>
+<p>Practice runs Tuesday to Friday, fewer days before a Thursday game, and not at all on a bye. Each day has two parts.</p>
+<p><strong>Prep Focus,</strong> one per day:</p>
+<table>
+<thead>
+<tr>
+<th>Focus</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Scout Offense, Scout Defense</td>
+<td>Reveals the opponent and gives you edges to plan against</td>
+</tr>
+<tr>
+<td>Boost</td>
+<td>Drills one game situation</td>
+</tr>
+<tr>
+<td>1:1 Dev</td>
+<td>Develops one player</td>
+</tr>
+<tr>
+<td>Extra Practice</td>
+<td>Doubles the reps and the stamina cost</td>
+</tr>
+<tr>
+<td>Fundamentals</td>
+<td>Fewer flags on game day</td>
+</tr>
+<tr>
+<td>Line Calls</td>
+<td>Better reads and checks at the line</td>
+</tr>
+</tbody></table>
+<p><strong>Practice,</strong> Tape or Rest. Practice spends reps on concepts and plays, which raises knowledge. Tape teaches less and rests the team a little. Rest teaches nothing and recovers the most.</p>
+<h2 id="finalize-game-prep">Finalize Game Prep</h2>
+<p>The last card before the game.</p>
+<ul>
+<li><strong>Arm</strong> your advance scout&#39;s keys. An armed edge pays only in this game, and only if the man it keys on plays.</li>
+<li>Pick a <strong>Game Posture:</strong> Conservative, Analytical or Aggressive.</li>
+<li>Set the tendency sliders, or start from a preset. Reset to Philosophy restores your standing settings.</li>
+<li>Confirm Game Plan, or Delegate to Staff.</li>
+</ul>
+<h2 id="tactics">Tactics</h2>
+<p>Set per game, on the Adjust tab.</p>
+<table>
+<thead>
+<tr>
+<th>Tactic</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Double Team</td>
+<td>Two blockers on one rusher</td>
+</tr>
+<tr>
+<td>Bracket</td>
+<td>Two defenders on one receiver</td>
+</tr>
+<tr>
+<td>Press, Cushion</td>
+<td>Play a receiver tight or give him room</td>
+</tr>
+<tr>
+<td>Strip Target</td>
+<td>With tackling set to go for the ball, strip attempts go at one man: more fumbles, more missed tackles</td>
+</tr>
+<tr>
+<td>Hard Count</td>
+<td>Draws them offside more often, with more false starts of your own</td>
+</tr>
+<tr>
+<td>Tempo Trap</td>
+<td>Snap quickly after a big play to keep their tired group on the field. Your own men tire faster</td>
+</tr>
+<tr>
+<td>QB Spy</td>
+<td>A defender shadows the quarterback</td>
+</tr>
+<tr>
+<td>Simulated Pressure</td>
+<td>Show blitz, rush four</td>
+</tr>
+</tbody></table>
+<h2 id="offseason-programs-and-camp">Offseason Programs and Camp</h2>
+<p>The Offseason Program, OTAs, Minicamp and Training Camp each ask for a plan with five choices:</p>
+<ul>
+<li><strong>Vibe:</strong> from Boot Camp to Family Atmosphere. Harder camps develop players faster and cost morale and health.</li>
+<li><strong>Intensity:</strong> from Walkthrough to Full Pads, Live. More contact means more development and more injuries. Full contact is for training camp only.</li>
+<li><strong>Offensive Focus</strong> and <strong>Defensive Focus.</strong></li>
+<li><strong>Conditioning Focus.</strong></li>
+</ul>
+<p>Delegate a plan and your coordinators set a reasonable one.</p>
+<h1 id="game-day">Game Day</h1>
+<h2 id="the-game-time-card">The Game Time Card</h2>
+<ul>
+<li><strong>Set Inactives:</strong> choose the 48 who dress. Leave it and your staff dresses the best 48.</li>
+<li><strong>Call Plays:</strong> coach the game.</li>
+<li><strong>Watch Drives:</strong> follow the game drive by drive.</li>
+<li><strong>Sim Game:</strong> hand it to your coordinators (or your head coach, if you are the GM) and get the result.</li>
+</ul>
+<h2 id="before-kickoff">Before Kickoff</h2>
+<ul>
+<li><strong>Playcallers:</strong> you or your coordinator, for offense and for defense.</li>
+<li><strong>Mode:</strong><ul>
+<li>Call Every Play.</li>
+<li>Quick Call: call every play, and one pick snaps the ball.</li>
+<li>Key Moments: your staff calls the routine snaps and the game stops for you at the ones that matter.</li>
+</ul>
+</li>
+<li><strong>Customize Key Moments</strong> picks which moments stop the game: the red zone, third and fourth down in scoring range, the last four minutes of a half, two-point decisions, a one-score fourth quarter, every fourth down.</li>
+<li><strong>Take Them Through Warmups</strong> settles your game-time decisions.</li>
+</ul>
+<h2 id="the-screen">The Screen</h2>
+<p>The score and play clock sit on top. The field shows the drive and the last play. Play by play runs down the side. Four sideline tabs:</p>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Drive</td>
+<td>What the opponent is doing, staff suggestions, mistakes, earlier drives</td>
+</tr>
+<tr>
+<td>Adjust</td>
+<td>Levers, tactics and tendency sliders</td>
+</tr>
+<tr>
+<td>Subs</td>
+<td>Substitutions and breathers</td>
+</tr>
+<tr>
+<td>Injuries</td>
+<td>Who is hurt and whether he can go back in</td>
+</tr>
+</tbody></table>
+<h2 id="calling-a-play">Calling a Play</h2>
+<p>The call drawer opens on your Call Sheet for the situation. Full Playbook shows everything, with filters and a search.</p>
+<ul>
+<li>Each play card shows its success rate, how often you have called it, and the unit&#39;s KWL.</li>
+<li>Your coordinator&#39;s suggestion is already selected.</li>
+<li>Select a play and press Snap, or double-click it. The formation and personnel come with the play.</li>
+<li>The play clock is 40 seconds. If it runs out, the highlighted call is run.</li>
+</ul>
+<h2 id="clock-and-kicking-decisions">Clock and Kicking Decisions</h2>
+<ul>
+<li><strong>Timeout</strong> stops the clock after the play.</li>
+<li><strong>Spike</strong> and <strong>Kneel</strong> appear when the situation allows them.</li>
+<li>On fourth down, after a touchdown and on kickoffs, a decision card shows each option with its win probability and your staff&#39;s pick: Go for It, Punt, Field Goal, a fake, Kick the Extra Point, Go for Two, Kick Deep, Onside Kick.</li>
+<li>Staff Routine Calls lets the staff handle punts, field goals in range, extra points, kickoffs and plain flags without asking.</li>
+</ul>
+<h2 id="the-control-bar">The Control Bar</h2>
+<ul>
+<li>Pause, and a pace of Slow, Normal or Fast.</li>
+<li>Quick Call and Key Moments can be switched during the game.</li>
+<li><strong>To My Next Call</strong> and <strong>Sim To</strong> (next playcall, possession, quarter, or the end) skip ahead.</li>
+<li><strong>Playcallers</strong> changes who calls each side from the next possession. Taking a side from a coordinator costs you some of his approval.</li>
+<li><strong>Leave Game</strong> offers Sim to End. Leaving outright does not save the game&#39;s progress; it replays from kickoff.</li>
+</ul>
+<h2 id="adjustments">Adjustments</h2>
+<ul>
+<li><strong>Offense:</strong> cadence, how the ball carrier and quarterback play it, protection, tight end chip.</li>
+<li><strong>Defense:</strong> tackling, run defense, coverage.</li>
+<li>Changes apply at the next snap.</li>
+<li>On the Drive tab, staff suggestions flag a tired or struggling player (Sub Him Out or rest him two snaps) and name the plays that answer what the other team keeps calling.</li>
+</ul>
+<h2 id="halftime">Halftime</h2>
+<p>A report on your playmakers, the first half, efficiency and the opponent&#39;s tendencies. Their Play-Calling names the plays that answer what they did in the half. From the Booth lists your staff&#39;s suggested changes. Apply them, set your own, then Play the Second Half or Delegate to Coordinators.</p>
+<h2 id="overtime">Overtime</h2>
+<table>
+<thead>
+<tr>
+<th>Game</th>
+<th>Rules</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Regular season</td>
+<td>One 10-minute period. Both teams get the ball. It can end in a tie</td>
+</tr>
+<tr>
+<td>Playoffs</td>
+<td>15-minute periods until someone wins</td>
+</tr>
+<tr>
+<td>Preseason</td>
+<td>No overtime</td>
+</tr>
+</tbody></table>
+<h2 id="after-the-game">After the Game</h2>
+<ul>
+<li><strong>To the Presser</strong> takes questions now. Presser Later puts it on the Clipboard.</li>
+<li>The Box Score card has team and player stats, an Efficiency tab and the Drive Log. Select a stat to see the plays behind it.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Stat</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>EPA</td>
+<td>Expected points added. Above zero per play is a good offense</td>
+</tr>
+<tr>
+<td>Success rate</td>
+<td>Share of plays that kept the offense on schedule. Near 45% is good</td>
+</tr>
+<tr>
+<td>Explosive rate</td>
+<td>Share of runs of 10 or more and passes of 20 or more</td>
+</tr>
+</tbody></table>
+<h1 id="reading-a-defense-and-calling-against-it">Reading a Defense and Calling Against It</h1>
+<h2 id="what-your-staff-watch">What Your Staff Watch</h2>
+<p>Your staff read what the other team keeps calling and name the plays in your own book that answer it. On defense they read the coverage, the blitz and the pressures they use against your dropbacks. On offense they read the concepts they run most and the habit behind them.</p>
+<p>Each suggestion is two lines: what they are doing, with the numbers, and what to call, with a short reason.</p>
+<table>
+<thead>
+<tr>
+<th>Example</th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>They&#39;re calling a lot of Cover 1 (32% of your dropbacks).</td>
+<td>Get to Mesh, Y-Cross and Scissors to beat their man coverage.</td>
+</tr>
+<tr>
+<td>They&#39;re running a lot of Split Zone (26 calls, 3.0 a play).</td>
+<td>Call Slant Fire and Quarters to slow down their run game.</td>
+</tr>
+</tbody></table>
+<p>When your book has nothing for it, the staff say so: install a play from the Week Plan or the Playbooks page.</p>
+<h2 id="analytics">Analytics</h2>
+<p>During a game your coordinators read the other sideline once there is enough to go on (eight dropbacks or eight called plays), with no help. Before a game, reading an opponent&#39;s season needs Analytics, a line on your head coach&#39;s or general manager&#39;s tree.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>What your staff can read before the game</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>Nothing</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Their top coverage, blitz rate and the concept they call most</td>
+</tr>
+<tr>
+<td>2</td>
+<td>What they call on third down</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Their pressures and the habit behind their offense</td>
+</tr>
+<tr>
+<td>4</td>
+<td>More of the concepts they come back to</td>
+</tr>
+<tr>
+<td>5</td>
+<td>What your own calls give away</td>
+</tr>
+</tbody></table>
+<h2 id="featured-plays">Featured Plays</h2>
+<p>Feature These Plays on a suggestion marks its plays for the game.</p>
+<ul>
+<li>They are starred and listed first in the call drawer, on the Call Sheet and in the Full Playbook.</li>
+<li>Your coordinator&#39;s call moves to the best featured play that suits the down and that your unit knows well (60% KWL or better). A run is never pushed on third and long.</li>
+<li>Featured from the Week Plan, they also lead every call sheet tab they suit and get practice reps that week. The sheet goes back to normal after the game.</li>
+<li>Featuring lasts one game. It changes only your own calls; a side your staff calls is left alone.</li>
+</ul>
+<h2 id="where-it-shows">Where It Shows</h2>
+<ul>
+<li><strong>Week Plan:</strong> Their Play-Calling on the Scout Sheet step, where you can feature plays for the week.</li>
+<li><strong>Matchup Intel:</strong> the same read, to look over.</li>
+<li><strong>Game Day:</strong> Staff Suggestions on the Drive tab, from this game&#39;s snaps.</li>
+<li><strong>Halftime:</strong> Their Play-Calling, with a line when they are doing far more of something than they have all season (Analytics).</li>
+</ul>
+<h2 id="the-concept-guide">The Concept Guide</h2>
+<p>More ▸ Concept Guide (or Concept Guide on any suggestion) explains every coverage, pressure, front, line game, pass and run concept, offensive habit and situation rule: what it is, where it is soft, what beats it, what not to call into it, and the plays in your book that carry it.</p>
+<h1 id="front-office">Front Office</h1>
+<h2 id="tabs">Tabs</h2>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>You do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Doctrine</td>
+<td>Set your trading stance, tag and offer-sheet policy, and how your AGM drafts</td>
+</tr>
+<tr>
+<td>Control</td>
+<td>See who holds each decision, and change the ones you hold</td>
+</tr>
+<tr>
+<td>Your Word</td>
+<td>Review every promise you made, kept or broken</td>
+</tr>
+<tr>
+<td>Culture</td>
+<td>Hold up to three tenets the team is measured against</td>
+</tr>
+<tr>
+<td>Approval</td>
+<td>See how the owner, staff, players, fans and media rate you, and what moved them</td>
+</tr>
+<tr>
+<td>Team Chemistry</td>
+<td>See the score, what drives it and what it buys</td>
+</tr>
+<tr>
+<td>Your Plan</td>
+<td>See the plan you agreed with the owner, or change it</td>
+</tr>
+<tr>
+<td>Goals</td>
+<td>Track the owner&#39;s goals and the approval riding on each</td>
+</tr>
+<tr>
+<td>Staff Status</td>
+<td>The org chart, contracts and vacancies</td>
+</tr>
+<tr>
+<td>Team Hall of Fame</td>
+<td>The club&#39;s greats</td>
+</tr>
+</tbody></table>
+<h2 id="the-owner-s-plan-and-goals">The Owner&#39;s Plan and Goals</h2>
+<p>The plan you agreed sets what each year is for: patience, evaluation or results. Goals follow from it. Meeting a goal raises the owner&#39;s approval and pays XP. Missing one costs approval. Change Plan shows its approval cost before you confirm.</p>
+<h2 id="approval">Approval</h2>
+<p>Five groups rate you from 0 to 100: Owner, Staff, Players, Fans and Media. The status bar shows the owner&#39;s. Your job rides on that one.</p>
+<h2 id="culture">Culture</h2>
+<p>The first set of tenets is free. After that, changes are for the offseason and cost chemistry. Each tenet shows whether the team is on track, drifting or not on track.</p>
+<h2 id="team-chemistry">Team Chemistry</h2>
+<p>Chemistry runs 0 to 100, with 50 neutral. Your record against expectations, morale, personalities, approval and time together move it.</p>
+<p>It never changes a play&#39;s result. It makes players cheaper to keep, harder to lose to a holdout, more interested in signing, and steadier when bad news lands.</p>
+<h2 id="promises">Promises</h2>
+<p>Press conferences, meetings and the Season Promise all put your word on record. Your Word lists each promise as open, kept, broken or walked back. Broken promises cost approval with the person you made them to.</p>
+<h1 id="staff">Staff</h1>
+<h2 id="roles">Roles</h2>
+<table>
+<thead>
+<tr>
+<th>Abbr</th>
+<th>Role</th>
+<th>Abbr</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GM</td>
+<td>General Manager</td>
+<td>QBC</td>
+<td>QB Coach</td>
+</tr>
+<tr>
+<td>AGM</td>
+<td>Assistant GM</td>
+<td>RBC</td>
+<td>RB Coach</td>
+</tr>
+<tr>
+<td>HC</td>
+<td>Head Coach</td>
+<td>WRC</td>
+<td>WR / TE Coach</td>
+</tr>
+<tr>
+<td>OC</td>
+<td>Offensive Coordinator</td>
+<td>OLC</td>
+<td>OL Coach</td>
+</tr>
+<tr>
+<td>DC</td>
+<td>Defensive Coordinator</td>
+<td>DLC</td>
+<td>DL Coach</td>
+</tr>
+<tr>
+<td>STC</td>
+<td>Special Teams Coordinator</td>
+<td>LBC</td>
+<td>LB Coach</td>
+</tr>
+<tr>
+<td>SCT</td>
+<td>Scout</td>
+<td>DBC</td>
+<td>DB Coach</td>
+</tr>
+<tr>
+<td>TRN</td>
+<td>Trainer</td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<h2 id="what-staff-do">What Staff Do</h2>
+<ul>
+<li>Coaches affect game performance, player development and how fast players learn.</li>
+<li>The trainer affects recovery.</li>
+<li>Scouts set how accurate your scouting is.</li>
+<li>Whoever takes a delegated card does it as well as his rating for that job allows.</li>
+</ul>
+<h2 id="hiring">Hiring</h2>
+<p>A vacancy brings a Hire Staff card. You compete with other clubs by offering control: clauses such as a say over his own assistants or a promise not to fire him. Lose and he signs elsewhere.</p>
+<h2 id="keeping-and-releasing">Keeping and Releasing</h2>
+<ul>
+<li>When a rival courts one of your coaches, a Counter-Offer card lets you match or let him go.</li>
+<li>Right-click a coach to release or promote him. A no-fire clause blocks a release, and some calls belong to the owner.</li>
+<li>Front Office ▸ Staff Status shows contracts and who is leaving.</li>
+</ul>
+<h2 id="coaching-tree">Coaching Tree</h2>
+<p>View Coaching Tree, from a head coach&#39;s profile, shows who he came up under and who came up under him. You can name an heir from your own.</p>
+<h1 id="your-career">Your Career</h1>
+<h2 id="xp-and-the-skill-tree">XP and the Skill Tree</h2>
+<p>Your coach earns XP for work he does himself, work he delegates, wins, goals met, playoff runs and titles. Open your profile from the face in the top left, then your skill tree, to spend it.</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Lanes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Coaching</td>
+<td>Offense, Defense, Special Teams, Development, Analytics, Sports Science</td>
+</tr>
+<tr>
+<td>Leadership</td>
+<td>Leadership, Influence</td>
+</tr>
+<tr>
+<td>Front office</td>
+<td>Front Office, Scouting, Network</td>
+</tr>
+</tbody></table>
+<p>Each node opens the ones behind it. Your OVR is how much of the tree you own, so a new coach with unspent XP reads low. You can also spend XP on your own staff.</p>
+<h2 id="career-levels">Career Levels</h2>
+<p>Rookie, Up-and-Comer, Established, Respected Executive, Franchise Builder, Franchise Architect, League Power, Legend. Levels follow total XP earned.</p>
+<h2 id="authority">Authority</h2>
+<p>Front Office ▸ Control shows which calls are yours. Overrule your counterpart often enough and the owner settles it. The winner gains authority and the loser gives some up.</p>
+<p>Later in a career the owner may offer both seats: a head coach becomes Head Coach and President, a GM becomes President of Football Operations.</p>
+<h2 id="the-hot-seat">The Hot Seat</h2>
+<p>When the owner&#39;s approval falls too far, you get a hot-seat warning and one season to turn it around. A bad enough collapse can end things mid-season.</p>
+<p>After a firing, the Re-Hire Room lists clubs with an opening in your role. Take one or retire.</p>
+<h2 id="contracts-and-job-offers">Contracts and Job Offers</h2>
+<p>When your own contract runs out, clubs with an opening may call. Stay and extend, or leave. Your deal can trade money for security or authority.</p>
+<h2 id="retirement">Retirement</h2>
+<p>At 90, your coach retires and you choose how to continue: Create a New Coach, Take Over an Existing Coach, Continue in View-Only Mode, or End the Game. More ▸ Retire offers the same choices at any age.</p>
+<h2 id="hall-of-fame">Hall of Fame</h2>
+<p>Legacy is a career score from championships, awards, titles and seasons served. A coach or player who retires past the Hall of Fame bar is inducted. League ▸ Legacy ranks every coach and GM.</p>
+<h1 id="the-league">The League</h1>
+<h2 id="the-league-year">The League Year</h2>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>2026 dates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Offseason (awards, coaching moves, tag window)</td>
+<td>Feb 16 to Mar 10</td>
+</tr>
+<tr>
+<td>Free agency</td>
+<td>Mar 11 to Apr 22</td>
+</tr>
+<tr>
+<td>Draft</td>
+<td>Apr 23 to 25</td>
+</tr>
+<tr>
+<td>Undrafted free agents</td>
+<td>Apr 26 to 29</td>
+</tr>
+<tr>
+<td>Offseason Program</td>
+<td>Apr 30 to May 26</td>
+</tr>
+<tr>
+<td>OTAs</td>
+<td>May 27 to Jun 8</td>
+</tr>
+<tr>
+<td>Minicamp</td>
+<td>Jun 9 to 11</td>
+</tr>
+<tr>
+<td>Summer Break</td>
+<td>Jun 12 to Jul 21</td>
+</tr>
+<tr>
+<td>Training Camp</td>
+<td>From Jul 22</td>
+</tr>
+<tr>
+<td>Preseason</td>
+<td>From Aug 6</td>
+</tr>
+<tr>
+<td>Final cutdown</td>
+<td>About Sep 1</td>
+</tr>
+<tr>
+<td>Regular season</td>
+<td>Sep 9 to Jan 10</td>
+</tr>
+<tr>
+<td>Trade deadline</td>
+<td>After Week 9</td>
+</tr>
+<tr>
+<td>Playoffs</td>
+<td>From Jan 16</td>
+</tr>
+<tr>
+<td>Championship</td>
+<td>Feb 14</td>
+</tr>
+</tbody></table>
+<h2 id="season-and-playoffs">Season and Playoffs</h2>
+<ul>
+<li>18 weeks, 17 games and one bye.</li>
+<li>Two conferences, the CFC and the FFC, with four divisions each.</li>
+<li>Seven teams per conference make the playoffs. The top seed gets a bye.</li>
+<li>Rounds: Wild Card, Divisional, Conference Championship, Championship.</li>
+</ul>
+<h2 id="league-tabs">League Tabs</h2>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Tabs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Standings</td>
+<td>Divisions, Playoffs, Bracket, Calendar, Power Rankings</td>
+</tr>
+<tr>
+<td>Stats</td>
+<td>Player Stats, Team Stats</td>
+</tr>
+<tr>
+<td>Moves</td>
+<td>Free Agents, Free Agency Preview, Transactions, Insider Log</td>
+</tr>
+<tr>
+<td>History</td>
+<td>All-Star Voting, Awards, League History, Legacy, Hall of Fame</td>
+</tr>
+</tbody></table>
+<p>Sim Check compares your league&#39;s numbers with real football. A season picker on most tabs shows past years.</p>
+<h2 id="awards">Awards</h2>
+<p>MVP, Offensive and Defensive Player of the Year, Offensive and Defensive Rookie of the Year, All-League, All-Star, Top 100, Coach of the Year and Executive of the Year. All-Star voting opens in Week 9.</p>
+<h2 id="the-insiders">The Insiders</h2>
+<p>A cast of reporters and analysts covers the league: news breaks, draft analysis, a debate desk and the Weekly Rundown.</p>
+<ul>
+<li>The <strong>Weekly Rundown</strong> recaps the week on Monday night. The clock waits for it at 10 PM unless you turn that off in settings.</li>
+<li>The <strong>ticker</strong> at the bottom carries scores and news.</li>
+<li>League ▸ Insider Log keeps a year of reports.</li>
+<li>Settings ▸ Audio mutes any voice, or all of them.</li>
+</ul>
+<h2 id="press-conferences">Press Conferences</h2>
+<p>Each question has four answers, and an answer is final. Answers move approval with the media, players, staff, owner and fans, and can move a player&#39;s morale. Pressers can be switched off in Delegation Settings.</p>
+<h1 id="settings-and-saves">Settings and Saves</h1>
+<h2 id="settings">Settings</h2>
+<p>Global Settings on the main menu sets defaults. Game Settings in a career (<code>Ctrl+,</code>) changes that career.</p>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Display</td>
+<td>Window, animations, color assist, text size, backdrops, portraits, skins</td>
+</tr>
+<tr>
+<td>Audio</td>
+<td>Master volume, game sounds, music, insider voices</td>
+</tr>
+<tr>
+<td>Functionality</td>
+<td>Autosave, staff routine calls, Key Moments, tutorial tips, cards, achievements, God Mode</td>
+</tr>
+<tr>
+<td>Default Rosters/Skins</td>
+<td>Global Settings only. A roster, draft classes, and faces, logos and fields that every New Dynasty and Quick Game starts with. They are kept on disk and stay until removed.</td>
+</tr>
+<tr>
+<td>Delegation</td>
+<td>The same page as More ▸ Delegation Settings</td>
+</tr>
+<tr>
+<td>Controls</td>
+<td>Key bindings and the controller</td>
+</tr>
+<tr>
+<td>Advanced Sliders</td>
+<td>Game Changer Frequency, Injury Frequency, Practice and Camp Risk, Recovery Speed</td>
+</tr>
+</tbody></table>
+<p>Moving an Advanced Slider off neutral turns achievements off for that career.</p>
+<h2 id="saving">Saving</h2>
+<ul>
+<li>More ▸ Save Game, <code>Ctrl+S</code>, or any right-click menu.</li>
+<li>Autosave can be Off, Daily, Weekly or Monthly. The game also saves after every game and at every phase change.</li>
+<li>Autosaves use their own slot and never overwrite a save you made.</li>
+<li>Each season start keeps its own save, and a recovery save is kept in case of a crash.</li>
+<li>Save files end in <code>.dodsave</code>.</li>
+</ul>
+<h2 id="god-mode">God Mode</h2>
+<p>God Mode edits players, contracts, teams, the owner and history. Turn it on at New Game or in Game Settings. Achievements stay off for that save for good. Once on, More shows a God Mode row.</p>
+<h2 id="export">Export</h2>
+<p>More ▸ Export copies or saves CSV files: league leaders, the cap sheet, player and team stats, standings, transactions, draft results, your scouting board, decisions, play-by-play and drives.</p>
+<h2 id="custom-content">Custom Content</h2>
+<p>Rosters, draft classes, faces, logos and fields are files you can make yourself. Guides ▸ Custom Rosters/Skins on the main menu has the instructions, the file formats and prompts to give an assistant.</p>
+<h2 id="support">Support</h2>
+<p>More ▸ Support and Diagnostics shows the World Seed and the version, copies diagnostics for a bug report, and opens the log folder.</p>
+
+<footer class="site">Source: <a href="manual.md">manual.md</a> (plain Markdown, the version to hand to an assistant). Do or Dynasty is not affiliated with, endorsed by, or licensed by any league, team or player.</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,2125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept Guide · Do or Dynasty Guides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: dark; --fg: #e6e2da; --fg2: #b9b5ad; --bg: #121317; --panel: #17181d; --muted: #8b8b8b; --line: #2a2c33; --code: #1e2026; --link: #8ab4f8; --hi: #23252c; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+header.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 28px; height: 56px; padding: 0 24px; background: #0d0e11; border-bottom: 1px solid var(--line); }
+header.top .brand { font-weight: 700; letter-spacing: 0.12em; color: var(--fg); white-space: nowrap; }
+header.top nav { display: flex; gap: 4px; height: 100%; }
+header.top nav a { display: flex; align-items: center; padding: 0 14px; color: var(--fg2); font-size: 0.82em; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; border-bottom: 2px solid transparent; }
+header.top nav a:hover { color: var(--fg); text-decoration: none; }
+header.top nav a.on { color: var(--fg); border-bottom-color: var(--fg); }
+.wrap { display: grid; grid-template-columns: 280px minmax(0, 1fr); }
+aside.toc { position: sticky; top: 56px; height: calc(100vh - 56px); overflow-y: auto; padding: 18px 0 40px; background: var(--panel); border-right: 1px solid var(--line); font-size: 0.9em; }
+aside.toc ul { list-style: none; margin: 0; padding: 0; }
+aside.toc a { display: block; padding: 4px 20px; color: var(--fg2); }
+aside.toc a:hover { background: var(--hi); color: var(--fg); text-decoration: none; }
+aside.toc a.on { color: var(--fg); background: var(--hi); }
+aside.toc .l1 > a { font-weight: 600; color: var(--fg); margin-top: 8px; }
+aside.toc .l2 > a { padding-left: 34px; }
+aside.toc .l3 > a { padding-left: 48px; font-size: 0.95em; }
+main { max-width: 900px; padding: 24px 40px 80px; }
+main h1, main h2, main h3 { line-height: 1.25; scroll-margin-top: 72px; }
+main h1 { margin-top: 1.8em; padding-top: 0.6em; border-top: 1px solid var(--line); }
+main h1:first-child { margin-top: 0.4em; padding-top: 0; border-top: none; }
+code, pre { font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+pre { background: var(--code); padding: 12px 14px; overflow-x: auto; border-radius: 6px; border: 1px solid var(--line); white-space: pre-wrap; word-break: break-word; }
+code { background: var(--code); padding: 1px 4px; border-radius: 3px; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 0.95em; }
+th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+blockquote { border-left: 3px solid var(--line); margin: 1em 0; padding: 0 1em; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 24px; }
+.cards a { display: block; padding: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; color: var(--fg2); }
+.cards a:hover { border-color: var(--fg2); text-decoration: none; }
+.cards b { display: block; color: var(--fg); letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.85em; margin-bottom: 6px; }
+footer.site { margin-top: 56px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 0.85em; color: var(--muted); }
+@media (max-width: 800px) { .wrap { grid-template-columns: 1fr; } aside.toc { position: static; height: auto; max-height: 40vh; } main { padding: 20px 16px 64px; } header.top { gap: 12px; padding: 0 12px; } header.top .brand { display: none; } }
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html">DO OR DYNASTY</a><nav><a href="manual.html">Manual</a><a href="customization.html">Customization</a><a href="concepts.html" class="on">Concept Guide</a></nav></header>
+<div class="wrap">
+<aside class="toc"><ul><li class="l1"><a href="#concept-guide">Concept Guide</a></li><li class="l1"><a href="#coverages">Coverages</a></li><li class="l2"><a href="#cover-0">Cover 0</a></li><li class="l2"><a href="#cover-1">Cover 1</a></li><li class="l2"><a href="#cover-1-robber">Cover 1 Robber</a></li><li class="l2"><a href="#cover-1-spy">Cover 1 Spy</a></li><li class="l2"><a href="#cover-2">Cover 2</a></li><li class="l2"><a href="#tampa-2">Tampa 2</a></li><li class="l2"><a href="#cover-2-man">Cover 2 Man</a></li><li class="l2"><a href="#cover-3">Cover 3</a></li><li class="l2"><a href="#cover-3-buzz">Cover 3 Buzz</a></li><li class="l2"><a href="#cover-3-cloud">Cover 3 Cloud</a></li><li class="l2"><a href="#cover-3-match">Cover 3 Match</a></li><li class="l2"><a href="#quarters">Quarters</a></li><li class="l2"><a href="#palms">Palms</a></li><li class="l2"><a href="#cover-6">Cover 6</a></li><li class="l2"><a href="#drop-8">Drop 8</a></li><li class="l2"><a href="#prevent">Prevent</a></li><li class="l1"><a href="#pressures">Pressures</a></li><li class="l2"><a href="#fire-zone">Fire Zone</a></li><li class="l2"><a href="#sim-pressure">Sim Pressure</a></li><li class="l2"><a href="#double-a-mug">Double A Mug</a></li><li class="l2"><a href="#edge-pressure">Edge Pressure</a></li><li class="l2"><a href="#cross-dog">Cross Dog</a></li><li class="l2"><a href="#nickel-cat">Nickel Cat</a></li><li class="l2"><a href="#man-blitz">Man Blitz</a></li><li class="l2"><a href="#zero-blitz">Zero Blitz</a></li><li class="l1"><a href="#fronts">Fronts</a></li><li class="l2"><a href="#4-3-over">4-3 Over</a></li><li class="l2"><a href="#4-3-under">4-3 Under</a></li><li class="l2"><a href="#3-4-okie">3-4 Okie</a></li><li class="l2"><a href="#tite">Tite</a></li><li class="l2"><a href="#bear">Bear</a></li><li class="l2"><a href="#wide-9">Wide 9</a></li><li class="l2"><a href="#nickel">Nickel</a></li><li class="l2"><a href="#dime">Dime</a></li><li class="l2"><a href="#big-nickel">Big Nickel</a></li><li class="l2"><a href="#goal-line">Goal Line</a></li><li class="l1"><a href="#line-games">Line Games</a></li><li class="l2"><a href="#tex-stunt">TEX Stunt</a></li><li class="l2"><a href="#ext-stunt">EXT Stunt</a></li><li class="l2"><a href="#pirate-stunt">Pirate Stunt</a></li><li class="l2"><a href="#interior-twist">Interior Twist</a></li><li class="l2"><a href="#line-slant">Line Slant</a></li><li class="l2"><a href="#line-pinch">Line Pinch</a></li><li class="l2"><a href="#line-wide">Line Wide</a></li><li class="l1"><a href="#pass-concepts">Pass Concepts</a></li><li class="l2"><a href="#slant-flat">Slant Flat</a></li><li class="l2"><a href="#double-slants">Double Slants</a></li><li class="l2"><a href="#stick">Stick</a></li><li class="l2"><a href="#spacing">Spacing</a></li><li class="l2"><a href="#snag">Snag</a></li><li class="l2"><a href="#hoss">Hoss</a></li><li class="l2"><a href="#quick-outs">Quick Outs</a></li><li class="l2"><a href="#all-hitch">All Hitch</a></li><li class="l2"><a href="#fade-out">Fade Out</a></li><li class="l2"><a href="#curl-flat">Curl Flat</a></li><li class="l2"><a href="#texas">Texas</a></li><li class="l2"><a href="#mesh">Mesh</a></li><li class="l2"><a href="#shallow-cross">Shallow Cross</a></li><li class="l2"><a href="#drive">Drive</a></li><li class="l2"><a href="#levels">Levels</a></li><li class="l2"><a href="#y-cross">Y-Cross</a></li><li class="l2"><a href="#dagger">Dagger</a></li><li class="l2"><a href="#mills">Mills</a></li><li class="l2"><a href="#flood">Flood</a></li><li class="l2"><a href="#smash">Smash</a></li><li class="l2"><a href="#all-curl">All Curl</a></li><li class="l2"><a href="#outs-and-comebacks">Outs and Comebacks</a></li><li class="l2"><a href="#option-routes">Option Routes</a></li><li class="l2"><a href="#four-verticals">Four Verticals</a></li><li class="l2"><a href="#switch-verticals">Switch Verticals</a></li><li class="l2"><a href="#post-wheel">Post Wheel</a></li><li class="l2"><a href="#shot-post">Shot Post</a></li><li class="l2"><a href="#double-moves">Double Moves</a></li><li class="l2"><a href="#bootleg">Bootleg</a></li><li class="l2"><a href="#play-action-post-dig">Play-Action Post Dig</a></li><li class="l2"><a href="#play-action-leak">Play-Action Leak</a></li><li class="l2"><a href="#play-action-shot">Play-Action Shot</a></li><li class="l2"><a href="#play-action-quick">Play-Action Quick</a></li><li class="l2"><a href="#rpo-quick-throw">RPO Quick Throw</a></li><li class="l2"><a href="#rpo-glance">RPO Glance</a></li><li class="l2"><a href="#rpo-screen">RPO Screen</a></li><li class="l2"><a href="#bubble-screen">Bubble Screen</a></li><li class="l2"><a href="#rb-screen">RB Screen</a></li><li class="l2"><a href="#tunnel-screen">Tunnel Screen</a></li><li class="l2"><a href="#middle-screen">Middle Screen</a></li><li class="l1"><a href="#run-concepts">Run Concepts</a></li><li class="l2"><a href="#inside-zone">Inside Zone</a></li><li class="l2"><a href="#split-zone">Split Zone</a></li><li class="l2"><a href="#outside-zone">Outside Zone</a></li><li class="l2"><a href="#duo">Duo</a></li><li class="l2"><a href="#power">Power</a></li><li class="l2"><a href="#counter">Counter</a></li><li class="l2"><a href="#trap">Trap</a></li><li class="l2"><a href="#iso">Iso</a></li><li class="l2"><a href="#toss">Toss</a></li><li class="l2"><a href="#pin-and-pull">Pin and Pull</a></li><li class="l2"><a href="#draw">Draw</a></li><li class="l2"><a href="#qb-draw">QB Draw</a></li><li class="l2"><a href="#zone-read">Zone Read</a></li><li class="l2"><a href="#power-read">Power Read</a></li><li class="l2"><a href="#speed-option">Speed Option</a></li><li class="l2"><a href="#jet-sweep">Jet Sweep</a></li><li class="l2"><a href="#qb-sneak">QB Sneak</a></li><li class="l1"><a href="#offensive-habits">Offensive Habits</a></li><li class="l2"><a href="#heavy-inside-zone">Heavy Inside Zone</a></li><li class="l2"><a href="#outside-zone-team">Outside Zone Team</a></li><li class="l2"><a href="#power-and-counter-team">Power and Counter Team</a></li><li class="l2"><a href="#running-quarterback">Running Quarterback</a></li><li class="l2"><a href="#rpo-offense">RPO Offense</a></li><li class="l2"><a href="#quick-game">Quick Game</a></li><li class="l2"><a href="#crossers-and-mesh">Crossers and Mesh</a></li><li class="l2"><a href="#screens">Screens</a></li><li class="l2"><a href="#play-action-shots">Play-Action Shots</a></li><li class="l2"><a href="#vertical-passing">Vertical Passing</a></li><li class="l2"><a href="#one-dominant-receiver">One Dominant Receiver</a></li><li class="l2"><a href="#tight-end-featured">Tight End Featured</a></li><li class="l2"><a href="#trips-and-bunch">Trips and Bunch</a></li><li class="l2"><a href="#empty-formations">Empty Formations</a></li><li class="l2"><a href="#heavy-personnel">Heavy Personnel</a></li><li class="l2"><a href="#up-tempo">Up-Tempo</a></li><li class="l2"><a href="#scrambling-quarterback">Scrambling Quarterback</a></li><li class="l2"><a href="#checkdown-quarterback">Checkdown Quarterback</a></li><li class="l2"><a href="#max-protection">Max Protection</a></li><li class="l2"><a href="#draws-on-passing-downs">Draws on Passing Downs</a></li><li class="l2"><a href="#heavy-motion">Heavy Motion</a></li><li class="l1"><a href="#situations">Situations</a></li><li class="l2"><a href="#beating-the-blitz">Beating the Blitz</a></li><li class="l2"><a href="#beating-press-man">Beating Press Man</a></li><li class="l2"><a href="#beating-off-coverage">Beating Off Coverage</a></li><li class="l2"><a href="#beating-two-high-shells">Beating Two-High Shells</a></li><li class="l2"><a href="#beating-single-high">Beating Single-High</a></li><li class="l2"><a href="#beating-disguise">Beating Disguise</a></li><li class="l2"><a href="#attacking-a-slow-linebacker">Attacking a Slow Linebacker</a></li><li class="l2"><a href="#attacking-a-weak-corner">Attacking a Weak Corner</a></li><li class="l2"><a href="#attacking-an-aggressive-safety">Attacking an Aggressive Safety</a></li><li class="l2"><a href="#run-at-a-light-box">Run at a Light Box</a></li><li class="l2"><a href="#punish-fast-flow">Punish Fast Flow</a></li><li class="l2"><a href="#punish-penetration">Punish Penetration</a></li></ul></aside>
+<main>
+<h1 id="concept-guide">Concept Guide</h1>
+<p>Real football, as the game understands it: every coverage, pressure, front, line game, pass and run concept, offensive habit and situation rule, with what beats what. In the game the same guide also shows a diagram of each and the plays in your own book that carry it.</p>
+<h1 id="coverages">Coverages</h1>
+<h2 id="cover-0">Cover 0</h2>
+<p>No deep safety. Every defender in man, six or more rush.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>Nobody deep: any win outside goes the distance</li>
+<li>Rubs and picks have no help behind them</li>
+<li>The unblocked rusher forces a throw now, so the hot route is open</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>Kills slow-developing routes and deep drops</li>
+<li>Overwhelms a five-man protection</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#double-slants">Double Slants</a>: The slants cross in front of man defenders with no help inside, and the ball is out before the rush.</li>
+<li><a href="#slant-flat">Slant Flat</a>: A natural rub with the ball out in three steps.</li>
+<li><a href="#rb-screen">RB Screen</a>: Everyone rushes past the back, nobody is left to tackle.</li>
+<li><a href="#fade-out">Fade Out</a>: No safety over the top of a one on one.</li>
+<li><a href="#shot-post">Shot Post</a>: No deep middle, but only with the protection to hold up.</li>
+<li><a href="#play-action-shot">Play-Action Shot</a>: Max protection and a deep route against no safety.</li>
+<li><a href="#four-verticals">Four Verticals</a>: Every vertical is one on one, but the rush gets home first often.</li>
+<li><a href="#draw">Draw</a>: Rushers run past the delayed handoff.</li>
+</ul>
+<p><strong>What Not to Call Into It</strong></p>
+<ul>
+<li><a href="#flood">Flood</a>: Too slow: the rusher is home before the third level opens.</li>
+<li><a href="#drive">Drive</a>: The dig takes too long against six rushers.</li>
+<li><a href="#inside-zone">Inside Zone</a>: Every gap has a defender and nobody is left to block the extra man.</li>
+</ul>
+<h2 id="cover-1">Cover 1</h2>
+<p>One free safety deep in the middle. Man coverage underneath, four or five rush.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>Deep crossers: the safety cannot get there and the man trails</li>
+<li>Rubs, stacks and bunch sets</li>
+<li>Wheels and outs away from the safety&#39;s leverage</li>
+<li>A weak corner isolated on the outside</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>Tight coverage on quick timing throws</li>
+<li>An extra man to the run or the rush</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#mesh">Mesh</a>: The crossers rub the trailing man defenders at the mesh point.</li>
+<li><a href="#y-cross">Y-Cross</a>: The deep crosser runs away from a trailing man and under the lone safety.</li>
+<li><a href="#shallow-cross">Shallow Cross</a>: The crosser runs away from his man across the field.</li>
+<li><a href="#switch-verticals">Switch Verticals</a>: The exchange picks the man defenders.</li>
+<li><a href="#post-wheel">Post Wheel</a>: A linebacker or nickel cannot carry the wheel up the sideline.</li>
+<li><a href="#option-routes">Option Routes</a>: The receiver breaks away from his man&#39;s leverage.</li>
+<li><a href="#texas">Texas</a>: A back against a linebacker in man.</li>
+<li><a href="#drive">Drive</a>: Crossers against man, though press can disrupt the timing.</li>
+<li><a href="#double-moves">Double Moves</a>: Man defenders jump the first break.</li>
+<li><a href="#four-verticals">Four Verticals</a>: Seams against man with only one safety.</li>
+<li><a href="#qb-draw">QB Draw</a>: Man defenders turn their backs to the quarterback.</li>
+</ul>
+<p><strong>What Not to Call Into It</strong></p>
+<ul>
+<li><a href="#spacing">Spacing</a>: Settling routes are smothered by tight man coverage.</li>
+<li><a href="#all-hitch">All Hitch</a>: Hitches are contested in man.</li>
+<li><a href="#power">Power</a>: Single-high puts an eighth man in the box.</li>
+</ul>
+<h2 id="cover-1-robber">Cover 1 Robber</h2>
+<p>Cover 1 with a safety or linebacker sitting in the shallow middle (the robber, rat or hole player).</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>Deeper crossers and digs behind the robber</li>
+<li>Outside routes once the robber is fixed in the middle</li>
+<li>Double moves on the man defenders</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>Takes away mesh, shallow and drive in the five to twelve yard middle</li>
+<li>Jumps in-breaking routes</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#post-wheel">Post Wheel</a>: Outside and deep, away from the robber.</li>
+<li><a href="#y-cross">Y-Cross</a>: Deeper than the robber sits.</li>
+<li><a href="#double-moves">Double Moves</a>: Man defenders still bite on the first break.</li>
+<li><a href="#fade-out">Fade Out</a>: Outside one on ones away from the hole player.</li>
+</ul>
+<p><strong>What Not to Call Into It</strong></p>
+<ul>
+<li><a href="#mesh">Mesh</a>: The robber sits right where the crossers meet.</li>
+<li><a href="#shallow-cross">Shallow Cross</a>: The shallow runs into the hole player.</li>
+<li><a href="#drive">Drive</a>: The robber takes the shallow and the man takes the dig.</li>
+</ul>
+<h2 id="cover-1-spy">Cover 1 Spy</h2>
+<p>Cover 1 with one defender assigned to mirror the quarterback.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>One fewer man in coverage: the matchups get thinner</li>
+<li>The spy can be held by a run fake</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>Takes away the quarterback scramble and the designed quarterback run</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#mesh">Mesh</a>: One fewer defender in coverage for the crossers.</li>
+<li><a href="#y-cross">Y-Cross</a>: Man coverage with a spy still has to run with the deep crosser.</li>
+<li><a href="#rb-screen">RB Screen</a>: The spy is tied to the quarterback, not the back.</li>
+</ul>
+<p><strong>What Not to Call Into It</strong></p>
+<ul>
+<li><a href="#qb-draw">QB Draw</a>: The spy mirrors the quarterback.</li>
+<li><a href="#zone-read">Zone Read</a>: The spy takes the keep.</li>
+</ul>
+<h2 id="cover-2">Cover 2</h2>
+<p>Two safeties split the deep field in halves, five underneath in zone with the corners squatting in the flats.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>The hole shot between the squatting corner and the half safety</li>
+<li>The deep middle between the two safeties</li>
+<li>The seams against a two-deep shell</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>Takes away quick outs and the flats</li>
+<li>Jams outside receivers at the line</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#smash">Smash</a>: The corner route goes over the squatting corner and under the half safety.</li>
+<li><a href="#four-verticals">Four Verticals</a>: Two seams split the two safeties.</li>
+<li><a href="#flood">Flood</a>: The sail goes over the flat corner and in front of the safety.</li>
+<li><a href="#double-moves">Double Moves</a>: A squatting corner bites on the first move.</li>
+<li><a href="#dagger">Dagger</a>: The seam holds the safety, the dig sits behind the linebackers.</li>
+<li><a href="#fade-out">Fade Out</a>: The hole shot between the corner and the safety.</li>
+<li><a href="#all-curl">All Curl</a>: Curls sit between the underneath zones and the safeties.</li>
+<li><a href="#bootleg">Bootleg</a>: The corner route over the squatting corner on the boot side.</li>
+<li><a href="#inside-zone">Inside Zone</a>: A two-high shell leaves a lighter box.</li>
+<li><a href="#qb-draw">QB Draw</a>: The linebackers drop and the middle opens.</li>
+<li><a href="#duo">Duo</a>: Two-high shells leave six in the box.</li>
+</ul>
+<p><strong>What Not to Call Into It</strong></p>
+<ul>
+<li><a href="#quick-outs">Quick Outs</a>: The corner is squatting on the out.</li>
+<li><a href="#slant-flat">Slant Flat</a>: The corner takes the flat away.</li>
+<li><a href="#bubble-screen">Bubble Screen</a>: The corner is already in the flat to make the tackle.</li>
+</ul>
+<h2 id="tampa-2">Tampa 2</h2>
+<p>Cover 2 with the middle linebacker running deep down the middle, three deep against verticals.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>The window behind the dropping Mike and in front of the safeties</li>
+<li>The flats and the sideline hole shot</li>
+<li>A Mike who cannot run with a seam</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>Takes away the inside seams of four verticals</li>
+<li>Keeps everything in front</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#dagger">Dagger</a>: The seam clears the Mike and the dig sits behind him.</li>
+<li><a href="#smash">Smash</a>: The corner route over the squatting corner.</li>
+<li><a href="#flood">Flood</a>: The flats and sideline are soft.</li>
+<li><a href="#curl-flat">Curl Flat</a>: The curl sits behind the flat corner and in front of the safety.</li>
+<li><a href="#levels">Levels</a>: The dig sits in front of the dropping Mike.</li>
+<li><a href="#drive">Drive</a>: The dig sits in front of the deep Mike.</li>
+</ul>
+<p><strong>What Not to Call Into It</strong></p>
+<ul>
+<li><a href="#four-verticals">Four Verticals</a>: The Mike carries the inside seam.</li>
+<li><a href="#shot-post">Shot Post</a>: The Mike and the safeties take away the deep middle.</li>
+<li><a href="#quick-outs">Quick Outs</a>: The corners squat on the flats.</li>
+<li><a href="#rb-screen">RB Screen</a>: Linebackers drop facing the backfield and rally to it.</li>
+</ul>
+<h2 id="cover-2-man">Cover 2 Man</h2>
+<p>Two deep halves with five underneath in trail man coverage.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>Crossers: the trailing defender is chasing</li>
+<li>Quarterback scrambles: the underneath defenders have their backs to him</li>
+<li>The deep middle on a double move</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>Takes away the fade, the post and the out with help over the top</li>
+<li>Smothers quick throws</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#mesh">Mesh</a>: Trailing defenders get caught in the traffic.</li>
+<li><a href="#shallow-cross">Shallow Cross</a>: The crosser outruns the trailing man.</li>
+<li><a href="#qb-draw">QB Draw</a>: The underneath defenders have their backs to the quarterback.</li>
+<li><a href="#drive">Drive</a>: The shallow runs from the trail defender.</li>
+<li><a href="#texas">Texas</a>: A back on a linebacker in trail.</li>
+<li><a href="#option-routes">Option Routes</a>: Breaks away from the trail leverage.</li>
+<li><a href="#double-moves">Double Moves</a>: Splits the halves once the trail defender bites.</li>
+</ul>
+<p><strong>What Not to Call Into It</strong></p>
+<ul>
+<li><a href="#fade-out">Fade Out</a>: Trail underneath and a safety over the top.</li>
+<li><a href="#four-verticals">Four Verticals</a>: Help over the top of every vertical.</li>
+<li><a href="#quick-outs">Quick Outs</a>: The trail defender undercuts the out.</li>
+</ul>
+<h2 id="cover-3">Cover 3</h2>
+<p>Three deep (two corners and the free safety), four underneath, four rush. Sky rotation brings the safety to the flat.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>The seams against one deep middle safety</li>
+<li>The curl and flat area, a high-low on the flat defender</li>
+<li>Deep crossers under the deep thirds</li>
+<li>Short outs in front of the bailing corners</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>Takes away the deep outside go routes</li>
+<li>An eighth man for the run</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#four-verticals">Four Verticals</a>: Two seams on one middle safety.</li>
+<li><a href="#hoss">Hoss</a>: Two seams on the safety, hitches in front of bailing corners.</li>
+<li><a href="#curl-flat">Curl Flat</a>: A high-low on the flat defender.</li>
+<li><a href="#stick">Stick</a>: A high-low on the flat defender.</li>
+<li><a href="#dagger">Dagger</a>: The seam holds the safety, the dig is behind the hook defenders.</li>
+<li><a href="#y-cross">Y-Cross</a>: The deep crosser runs under the deep thirds, the best Cover 3 beater in the data.</li>
+<li><a href="#flood">Flood</a>: Three levels against two defenders on that side.</li>
+<li><a href="#post-wheel">Post Wheel</a>: The deep-third corner cannot take both.</li>
+<li><a href="#snag">Snag</a>: A triangle on the flat and curl defenders.</li>
+<li><a href="#spacing">Spacing</a>: More receivers underneath than they have zone players.</li>
+<li><a href="#drive">Drive</a>: A high-low on the hook defender.</li>
+<li><a href="#quick-outs">Quick Outs</a>: The corners bail and the outs are open.</li>
+<li><a href="#bootleg">Bootleg</a>: The flat is open once the run fake moves the linebackers.</li>
+<li><a href="#bubble-screen">Bubble Screen</a>: Corners off and bailing leave the bubble.</li>
+</ul>
+<p><strong>What Not to Call Into It</strong></p>
+<ul>
+<li><a href="#fade-out">Fade Out</a>: The corner is bailing to the deep third.</li>
+<li><a href="#shot-post">Shot Post</a>: The post runs into the middle safety.</li>
+<li><a href="#smash">Smash</a>: The corner bails, so the corner route has no window.</li>
+<li><a href="#rb-screen">RB Screen</a>: Four underneath zone defenders face the back.</li>
+<li><a href="#inside-zone">Inside Zone</a>: An eighth man in the box.</li>
+</ul>
+<h2 id="cover-3-buzz">Cover 3 Buzz</h2>
+<p>Cover 3 with the safety rotating down to the hook and curl area instead of the flat.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>The flats</li>
+<li>The seams once the safety buzzes down</li>
+<li>Quick outs</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>Takes away the middle hook throws and the inside run fits</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#quick-outs">Quick Outs</a>: The safety buzzes inside and the flat is open.</li>
+<li><a href="#four-verticals">Four Verticals</a>: The seam he leaves is open.</li>
+<li><a href="#curl-flat">Curl Flat</a>: The flat is soft with the safety at the hook.</li>
+</ul>
+<p><strong>What Not to Call Into It</strong></p>
+<ul>
+<li><a href="#levels">Levels</a>: The hook is crowded.</li>
+</ul>
+<h2 id="cover-3-cloud">Cover 3 Cloud</h2>
+<p>Cover 3 with a corner squatting in the flat and a safety taking his deep third.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>The hole shot over the squatting corner</li>
+<li>The deep outside third where a safety has to run to the sideline</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>Takes away the flat and the quick out</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#smash">Smash</a>: The corner squats in the flat, the corner route goes over him.</li>
+<li><a href="#fade-out">Fade Out</a>: The safety has a long way to the sideline.</li>
+</ul>
+<p><strong>What Not to Call Into It</strong></p>
+<ul>
+<li><a href="#quick-outs">Quick Outs</a>: The squatting corner drives on the out.</li>
+<li><a href="#curl-flat">Curl Flat</a>: The corner takes the flat.</li>
+</ul>
+<h2 id="cover-3-match">Cover 3 Match</h2>
+<p>A Cover 3 shell where the seam defenders carry the second receiver vertical, playing man once routes declare.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>Three-level floods</li>
+<li>Crossers and switch releases that confuse who carries whom</li>
+<li>The isolated backside receiver when they play man on him</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>Takes away the seams of four verticals</li>
+<li>Plays the curl flat honestly</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#flood">Flood</a>: Three levels still stretch the two matched defenders.</li>
+<li><a href="#switch-verticals">Switch Verticals</a>: The exchange confuses who carries whom.</li>
+<li><a href="#mesh">Mesh</a>: Crossers run matched defenders through traffic.</li>
+<li><a href="#mills">Mills</a>: The post-dig high-low on the safety.</li>
+</ul>
+<p><strong>What Not to Call Into It</strong></p>
+<ul>
+<li><a href="#four-verticals">Four Verticals</a>: The seam defenders carry the second receiver vertical.</li>
+<li><a href="#hoss">Hoss</a>: The seams are carried.</li>
+<li><a href="#curl-flat">Curl Flat</a>: The match plays the curl and the flat honestly.</li>
+</ul>
+<h2 id="quarters">Quarters</h2>
+<p>Four deep defenders each reading a quarter, three underneath. The safeties read the second receiver and fit the run.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>The flats: the corners are deep and the linebackers are inside</li>
+<li>The safeties&#39; run-pass conflict: play action behind them</li>
+<li>The post over a safety who comes down on a short route</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>Takes away four verticals</li>
+<li>An extra fitter against the run from the safeties</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#mills">Mills</a>: The short route pulls the safety down, the post goes behind him.</li>
+<li><a href="#play-action-post-dig">Play-Action Post Dig</a>: The safeties fit the run fake and leave the post.</li>
+<li><a href="#quick-outs">Quick Outs</a>: The corners are deep and the flats are empty.</li>
+<li><a href="#bubble-screen">Bubble Screen</a>: Corners deep and the flat soft.</li>
+<li><a href="#rpo-glance">RPO Glance</a>: The safety fits the run and the glance is behind him.</li>
+<li><a href="#dagger">Dagger</a>: The seam draws the safety, the dig is underneath.</li>
+<li><a href="#bootleg">Bootleg</a>: Linebackers and safeties flow to the run fake.</li>
+<li><a href="#slant-flat">Slant Flat</a>: The flats are open.</li>
+<li><a href="#stick">Stick</a>: Underneath against three underneath defenders.</li>
+</ul>
+<p><strong>What Not to Call Into It</strong></p>
+<ul>
+<li><a href="#four-verticals">Four Verticals</a>: Four deep defenders on four verticals.</li>
+<li><a href="#fade-out">Fade Out</a>: The corner is already deep.</li>
+<li><a href="#shot-post">Shot Post</a>: Two safeties read it, unless a run fake pulls them.</li>
+<li><a href="#inside-zone">Inside Zone</a>: The safeties fit the run fast.</li>
+</ul>
+<h2 id="palms">Palms</h2>
+<p>A quarters shell where the corner jumps the second receiver to the flat and the safety takes the first receiver deep.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>The corner route behind a corner who jumps the flat</li>
+<li>The outside receiver&#39;s double move against a rolling safety</li>
+<li>The deep middle when both safeties widen</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>Takes away the flat and the quick out by the second receiver</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#smash">Smash</a>: The corner jumps the flat and the corner route goes behind him.</li>
+<li><a href="#flood">Flood</a>: The sail goes over the jumping corner.</li>
+<li><a href="#double-moves">Double Moves</a>: The outside receiver&#39;s double move beats a rolling safety.</li>
+<li><a href="#shot-post">Shot Post</a>: The post against a safety widening to the first receiver.</li>
+</ul>
+<p><strong>What Not to Call Into It</strong></p>
+<ul>
+<li><a href="#quick-outs">Quick Outs</a>: The corner jumps the second receiver&#39;s out.</li>
+<li><a href="#slant-flat">Slant Flat</a>: The flat is trapped by the corner.</li>
+<li><a href="#bubble-screen">Bubble Screen</a>: The corner fills the flat fast.</li>
+</ul>
+<h2 id="cover-6">Cover 6</h2>
+<p>Quarters to the strength of the formation, Cover 2 to the weak side.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>The hole shot over the corner on the half side</li>
+<li>The flats on the quarters side</li>
+<li>The seam between the half and the quarters safety</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>Balanced against both run and pass to the strength</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#smash">Smash</a>: The hole shot to the half side.</li>
+<li><a href="#fade-out">Fade Out</a>: The half side corner squats.</li>
+<li><a href="#quick-outs">Quick Outs</a>: Flats are open to the quarters side.</li>
+<li><a href="#mills">Mills</a>: The quarters safety bites on the dig.</li>
+<li><a href="#shallow-cross">Shallow Cross</a>: The crosser runs between the two halves of the call.</li>
+</ul>
+<p><strong>What Not to Call Into It</strong></p>
+<ul>
+<li><a href="#four-verticals">Four Verticals</a>: Four deep players still carry the verticals.</li>
+</ul>
+<h2 id="drop-8">Drop 8</h2>
+<p>Three rush, eight drop into zone.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>Time: three rushers rarely get home</li>
+<li>The run and the draw against a light box</li>
+<li>The checkdown underneath</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>Takes away the deep shots and the windows downfield</li>
+<li>Crowds the throwing lanes</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#draw">Draw</a>: Eight drop, the box is empty.</li>
+<li><a href="#qb-draw">QB Draw</a>: Nobody is left to tackle the quarterback.</li>
+<li><a href="#inside-zone">Inside Zone</a>: A five or six man box.</li>
+<li><a href="#spacing">Spacing</a>: Take what sits underneath.</li>
+<li><a href="#mesh">Mesh</a>: Crossers settle in front of the deep zones.</li>
+</ul>
+<p><strong>What Not to Call Into It</strong></p>
+<ul>
+<li><a href="#rb-screen">RB Screen</a>: Eight defenders facing the backfield.</li>
+<li><a href="#four-verticals">Four Verticals</a>: Eight in coverage crowd every deep window.</li>
+<li><a href="#shot-post">Shot Post</a>: The windows downfield are crowded, but three rushers give time.</li>
+</ul>
+<h2 id="prevent">Prevent</h2>
+<p>Deep zones with the defenders playing well off the ball, three or four rush.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>Everything underneath</li>
+<li>The run</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>Takes away the deep ball</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#all-curl">All Curl</a>: Everything underneath is free.</li>
+<li><a href="#inside-zone">Inside Zone</a>: A light box.</li>
+</ul>
+<p><strong>What Not to Call Into It</strong></p>
+<ul>
+<li><a href="#four-verticals">Four Verticals</a>: Prevent exists to stop it.</li>
+</ul>
+<h1 id="pressures">Pressures</h1>
+<h2 id="fire-zone">Fire Zone</h2>
+<p>Five rush with a lineman dropping into coverage: three deep, three under.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>The flats: only three underneath defenders</li>
+<li>The seams behind the spot droppers</li>
+<li>The area the blitzer vacated</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>The dropping lineman sits in the hot throwing lane</li>
+<li>Pressure while staying sound deep</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#hoss">Hoss</a>: Seams behind the spot droppers and hitches in front.</li>
+<li><a href="#quick-outs">Quick Outs</a>: Only three underneath, the flats are open.</li>
+<li><a href="#bootleg">Bootleg</a>: The boot away from the pressure.</li>
+<li><a href="#slant-flat">Slant Flat</a>: Spreads the three underneath defenders.</li>
+<li><a href="#four-verticals">Four Verticals</a>: Seams against spot droppers, if the ball is out on time.</li>
+<li><a href="#draw">Draw</a>: Five rushers run past the handoff.</li>
+</ul>
+<p><strong>What Not to Call Into It</strong></p>
+<ul>
+<li><a href="#rb-screen">RB Screen</a>: A dropper sits in the screen lane.</li>
+<li><a href="#flood">Flood</a>: Too slow against five rushers.</li>
+</ul>
+<h2 id="sim-pressure">Sim Pressure</h2>
+<p>Shows five or more at the line, rushes four, drops the rest into coverage. A creeper does not show it first.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>Only four rush: time for a shot with max protection</li>
+<li>The middle of the field behind the walked-up linebackers</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>Fools the protection into blocking the wrong men</li>
+<li>The dropper often sits on the RB screen or the hot throw</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#mills">Mills</a>: Only four rush and the middle opens behind the walked-up linebackers.</li>
+<li><a href="#dagger">Dagger</a>: The middle behind the walked-up linebackers.</li>
+<li><a href="#y-cross">Y-Cross</a>: Time to throw against four rushers.</li>
+<li><a href="#shot-post">Shot Post</a>: Max protect a four-man rush and take the shot.</li>
+</ul>
+<p><strong>What Not to Call Into It</strong></p>
+<ul>
+<li><a href="#rb-screen">RB Screen</a>: Creepers drop a defender into the screen.</li>
+<li><a href="#double-slants">Double Slants</a>: The hot throw runs into the dropper.</li>
+</ul>
+<h2 id="double-a-mug">Double A Mug</h2>
+<p>Two linebackers stand in the A gaps over the center; they rush, drop or mix.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>Quick throws behind the vacated linebackers when they rush</li>
+<li>The draw when they drop</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>Confuses the interior protection</li>
+<li>Fast pressure up the middle</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#stick">Stick</a>: The quick throw goes behind the linebackers who rush.</li>
+<li><a href="#slant-flat">Slant Flat</a>: Out before the A-gap pressure arrives.</li>
+<li><a href="#middle-screen">Middle Screen</a>: The middle is empty once they rush.</li>
+<li><a href="#draw">Draw</a>: If they drop, the draw is there.</li>
+</ul>
+<p><strong>What Not to Call Into It</strong></p>
+<ul>
+<li><a href="#flood">Flood</a>: Too slow against fast inside pressure.</li>
+<li><a href="#inside-zone">Inside Zone</a>: Two linebackers already in the A gaps.</li>
+</ul>
+<h2 id="edge-pressure">Edge Pressure</h2>
+<p>Extra rushers off one edge, often three to one side.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>The area the blitzers vacated</li>
+<li>The swing or screen away from the overload</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>Outnumbers the protection on one side</li>
+<li>Kills slow throws to that side</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#slant-flat">Slant Flat</a>: Hot to the side the blitzers left.</li>
+<li><a href="#rb-screen">RB Screen</a>: Screen away from the overload.</li>
+<li><a href="#quick-outs">Quick Outs</a>: Out before the edge gets home.</li>
+</ul>
+<p><strong>What Not to Call Into It</strong></p>
+<ul>
+<li><a href="#bootleg">Bootleg</a>: The boot runs right into the overload.</li>
+</ul>
+<h2 id="cross-dog">Cross Dog</h2>
+<p>Two linebackers blitz crossing each other&#39;s gaps.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>The middle quick game</li>
+<li>The tight end or back leaking where they left</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>Confuses who blocks whom inside</li>
+<li>Hard on the inside run</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#stick">Stick</a>: The quick game goes behind the crossing linebackers.</li>
+<li><a href="#draw">Draw</a>: The draw hits where they left.</li>
+<li><a href="#play-action-leak">Play-Action Leak</a>: The leak goes into the vacated middle.</li>
+</ul>
+<p><strong>What Not to Call Into It</strong></p>
+<ul>
+<li><a href="#inside-zone">Inside Zone</a>: Linebackers already in the gaps.</li>
+</ul>
+<h2 id="nickel-cat">Nickel Cat</h2>
+<p>The nickel or a corner blitzes off the edge.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>His receiver is uncovered or covered late by a rotating safety</li>
+<li>The bubble and the hot slant to his side</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>A fast, unexpected rusher off the edge</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#bubble-screen">Bubble Screen</a>: Bubble to the side the nickel left.</li>
+<li><a href="#slant-flat">Slant Flat</a>: His man is uncovered.</li>
+<li><a href="#hoss">Hoss</a>: The seam he left.</li>
+</ul>
+<h2 id="man-blitz">Man Blitz</h2>
+<p>Five rush with man coverage behind and a single deep safety.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>Rubs and crossers</li>
+<li>The screen behind the rush</li>
+<li>The back out of the backfield against a linebacker</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>Pressure with tight coverage on quick throws</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#mesh">Mesh</a>: Rubs against man with pressure coming.</li>
+<li><a href="#rb-screen">RB Screen</a>: The screen behind the rush.</li>
+<li><a href="#texas">Texas</a>: The back on a linebacker.</li>
+</ul>
+<p><strong>What Not to Call Into It</strong></p>
+<ul>
+<li><a href="#flood">Flood</a>: Too slow against five rushers.</li>
+</ul>
+<h2 id="zero-blitz">Zero Blitz</h2>
+<p>Six or more rush with pure man and no deep safety.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>No deep help</li>
+<li>The hot throw and the screen</li>
+<li>Picks and rubs</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>Gets home fast against long developing plays</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#double-slants">Double Slants</a>: Hot throw before the free rusher arrives.</li>
+<li><a href="#rb-screen">RB Screen</a>: The rush runs itself out of the play.</li>
+<li><a href="#tunnel-screen">Tunnel Screen</a>: Linemen release in front with nobody left to tackle.</li>
+</ul>
+<p><strong>What Not to Call Into It</strong></p>
+<ul>
+<li><a href="#y-cross">Y-Cross</a>: A deep crosser cannot develop against six rushers.</li>
+</ul>
+<h1 id="fronts">Fronts</h1>
+<h2 id="4-3-over">4-3 Over</h2>
+<p>Four down linemen with the three technique to the strength of the formation.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>The weak-side bubble where a guard is uncovered</li>
+<li>The three technique can be trapped</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>Strong-side gaps are closed</li>
+<li>The three technique penetrates</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#trap">Trap</a>: Trap the penetrating three technique.</li>
+<li><a href="#inside-zone">Inside Zone</a>: Run weak at the bubble.</li>
+<li><a href="#counter">Counter</a>: Back to the weak side.</li>
+</ul>
+<h2 id="4-3-under">4-3 Under</h2>
+<p>Four down linemen with the three technique to the weak side and the strong linebacker on the line.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>The strong-side bubble inside</li>
+<li>Double teams on the strong side</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>Sets a hard edge to the strength</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#power">Power</a>: Power at the strong-side bubble.</li>
+<li><a href="#duo">Duo</a>: Two double teams on the strong side.</li>
+<li><a href="#iso">Iso</a>: Lead into the open gap.</li>
+</ul>
+<h2 id="3-4-okie">3-4 Okie</h2>
+<p>Three down linemen who read and play two gaps; linebackers run free behind them.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>Slow to get off blocks against a quick downhill run</li>
+<li>A draw while the linemen read</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>Big linemen absorb double teams</li>
+<li>Linebackers flow freely to the ball</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#duo">Duo</a>: Forces the two-gappers to decide.</li>
+<li><a href="#draw">Draw</a>: The linemen sit and read.</li>
+</ul>
+<p><strong>What Not to Call Into It</strong></p>
+<ul>
+<li><a href="#power">Power</a>: Big two-gap linemen hold up against downhill runs.</li>
+</ul>
+<h2 id="tite">Tite</h2>
+<p>A nose over the center with two four-i techniques inside the tackles.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>Outside runs: the edge is left to the outside linebackers</li>
+<li>Gap schemes from condensed sets</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>Shuts down inside zone and the B gap</li>
+<li>Strong against spread sets</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#outside-zone">Outside Zone</a>: The edge is left to the outside linebackers.</li>
+<li><a href="#toss">Toss</a>: Outside the tight interior.</li>
+<li><a href="#power">Power</a>: Gap schemes from a condensed set, though they cost a blocker.</li>
+</ul>
+<p><strong>What Not to Call Into It</strong></p>
+<ul>
+<li><a href="#inside-zone">Inside Zone</a>: The four-i techniques close the B gaps and the cutback.</li>
+</ul>
+<h2 id="bear">Bear</h2>
+<p>Defenders over the center and both guards, with the ends outside: no interior gap to run in.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>Quick passing and play action: few defenders in coverage</li>
+<li>The perimeter if the force defenders are slow</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>Kills inside zone, iso and the inside run game</li>
+<li>The center cannot climb</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#slant-flat">Slant Flat</a>: Few defenders left in coverage.</li>
+<li><a href="#play-action-shot">Play-Action Shot</a>: A loaded box bites on the run fake.</li>
+</ul>
+<p><strong>What Not to Call Into It</strong></p>
+<ul>
+<li><a href="#inside-zone">Inside Zone</a>: No interior gap and the center cannot climb.</li>
+<li><a href="#iso">Iso</a>: Every inside gap is covered.</li>
+<li><a href="#trap">Trap</a>: No interior lineman to trap: they are head up and covered.</li>
+</ul>
+<h2 id="wide-9">Wide 9</h2>
+<p>Defensive ends set well outside the tackles to rush the edge.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>Big interior gaps for inside runs</li>
+<li>The draw against the upfield rush</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>Pass rush off the edge</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#inside-zone">Inside Zone</a>: Big interior gaps.</li>
+<li><a href="#draw">Draw</a>: The ends rush upfield past the handoff.</li>
+<li><a href="#trap">Trap</a>: The tackle can be kicked out.</li>
+</ul>
+<p><strong>What Not to Call Into It</strong></p>
+<ul>
+<li><a href="#outside-zone">Outside Zone</a>: The wide ends set the edge.</li>
+</ul>
+<h2 id="nickel">Nickel</h2>
+<p>Five defensive backs, a six-man box.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>A lighter box against downhill runs</li>
+<li>The nickel himself against power</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>More speed in coverage</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#inside-zone">Inside Zone</a>: Six in the box, a hat on a hat.</li>
+<li><a href="#duo">Duo</a>: Double teams against a light box.</li>
+<li><a href="#power">Power</a>: Run gap at the nickel.</li>
+<li><a href="#iso">Iso</a>: A fullback against a small linebacker.</li>
+</ul>
+<h2 id="dime">Dime</h2>
+<p>Six defensive backs, a very light box.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>Any downhill run</li>
+<li>The draw and the quarterback draw</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>Coverage on passing downs</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#draw">Draw</a>: Six defensive backs, the box is empty.</li>
+<li><a href="#qb-draw">QB Draw</a>: The middle is open.</li>
+<li><a href="#inside-zone">Inside Zone</a>: A very light box.</li>
+</ul>
+<h2 id="big-nickel">Big Nickel</h2>
+<p>A third safety instead of a corner: six in the box with a safety who can fit the run.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>Still a six-man box against heavy sets</li>
+<li>A safety asked to take on a lineman</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>Holds up against both 11 and 12 personnel</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#power">Power</a>: Gap scheme at the third safety.</li>
+<li><a href="#duo">Duo</a>: Still a six-man box.</li>
+</ul>
+<h2 id="goal-line">Goal Line</h2>
+<p>Six or more on the line, heavy personnel, man behind.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>Play action and the bootleg</li>
+<li>Rubs and the fade</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>Smothers the inside run</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#bootleg">Bootleg</a>: A loaded line chases the fake.</li>
+<li><a href="#fade-out">Fade Out</a>: The fade to the corner in man.</li>
+</ul>
+<p><strong>What Not to Call Into It</strong></p>
+<ul>
+<li><a href="#inside-zone">Inside Zone</a>: Smothered inside.</li>
+</ul>
+<h1 id="line-games">Line Games</h1>
+<h2 id="tex-stunt">TEX Stunt</h2>
+<p>The tackle crashes out, the end loops inside behind him.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>Takes time to develop: the quick game is gone before the looper gets there</li>
+<li>The draw and the screen</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>Fools a line that does not pass the stunt off</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#draw">Draw</a>: The rushers run past the handoff.</li>
+<li><a href="#slant-flat">Slant Flat</a>: The ball is out before the loop arrives.</li>
+<li><a href="#rb-screen">RB Screen</a>: The stunt runs past the back.</li>
+</ul>
+<p><strong>What Not to Call Into It</strong></p>
+<ul>
+<li><a href="#y-cross">Y-Cross</a>: A long drop gives the loop time.</li>
+</ul>
+<h2 id="ext-stunt">EXT Stunt</h2>
+<p>The end crashes in, the tackle loops outside.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>Quick throws</li>
+<li>Runs outside the loop</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>A free rusher off the edge if the exchange is missed</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#slant-flat">Slant Flat</a>: Quick throws beat the stunt.</li>
+<li><a href="#outside-zone">Outside Zone</a>: Run outside the loop.</li>
+</ul>
+<h2 id="pirate-stunt">Pirate Stunt</h2>
+<p>The whole line slants one way and a linebacker loops back.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>Runs away from the slant</li>
+<li>Counters</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>Penetration and confusion inside</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#counter">Counter</a>: Run back against the slant.</li>
+<li><a href="#trap">Trap</a>: Trap the man who comes free.</li>
+</ul>
+<h2 id="interior-twist">Interior Twist</h2>
+<p>The two tackles exchange gaps.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>Quick throws</li>
+<li>The draw up the middle</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>Interior pressure against a slow pass-off</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#draw">Draw</a>: The draw goes up the middle the twist opened.</li>
+<li><a href="#slant-flat">Slant Flat</a>: Out on rhythm.</li>
+</ul>
+<h2 id="line-slant">Line Slant</h2>
+<p>The whole line slants a gap to one side at the snap.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>Runs away from the slant and cutbacks</li>
+<li>Traps and counters</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>Wrecks zone landmarks to the slant side</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#counter">Counter</a>: Run against the slant.</li>
+<li><a href="#power">Power</a>: Down blocks do not care where they slant.</li>
+<li><a href="#trap">Trap</a>: Trap the slanting lineman.</li>
+</ul>
+<p><strong>What Not to Call Into It</strong></p>
+<ul>
+<li><a href="#outside-zone">Outside Zone</a>: Slants wreck the zone landmarks.</li>
+</ul>
+<h2 id="line-pinch">Line Pinch</h2>
+<p>The line squeezes the inside gaps.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>The perimeter</li>
+<li>Outside zone and the toss</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>Smothers inside runs</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#outside-zone">Outside Zone</a>: The pinch leaves the perimeter open.</li>
+<li><a href="#toss">Toss</a>: Outside the squeeze.</li>
+</ul>
+<p><strong>What Not to Call Into It</strong></p>
+<ul>
+<li><a href="#inside-zone">Inside Zone</a>: The inside gaps are squeezed shut.</li>
+</ul>
+<h2 id="line-wide">Line Wide</h2>
+<p>The ends widen to rush the edge.</p>
+<p><strong>Where It Is Soft</strong></p>
+<ul>
+<li>Inside runs and the draw</li>
+</ul>
+<p><strong>What It Does Well</strong></p>
+<ul>
+<li>Edge pressure and contain on the outside run</li>
+</ul>
+<p><strong>What Beats It</strong></p>
+<ul>
+<li><a href="#inside-zone">Inside Zone</a>: The ends widen and the middle opens.</li>
+<li><a href="#draw">Draw</a>: The rush runs wide past the handoff.</li>
+</ul>
+<p><strong>What Not to Call Into It</strong></p>
+<ul>
+<li><a href="#toss">Toss</a>: The wide ends set the edge.</li>
+</ul>
+<h1 id="pass-concepts">Pass Concepts</h1>
+<h2 id="slant-flat">Slant Flat</h2>
+<p>Outside receivers run slants while an inside man or back releases to the flat. The ball is out in three steps.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>The flat defender: if he widens with the flat, the slant comes open behind him; if he sits, throw the flat.</p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#cover-0">Cover 0</a>: A natural rub with the ball out in three steps.</li>
+<li><a href="#quarters">Quarters</a>: The flats are open.</li>
+<li><a href="#fire-zone">Fire Zone</a>: Spreads the three underneath defenders.</li>
+<li><a href="#double-a-mug">Double A Mug</a>: Out before the A-gap pressure arrives.</li>
+<li><a href="#edge-pressure">Edge Pressure</a>: Hot to the side the blitzers left.</li>
+<li><a href="#nickel-cat">Nickel Cat</a>: His man is uncovered.</li>
+<li><a href="#bear">Bear</a>: Few defenders left in coverage.</li>
+<li><a href="#tex-stunt">TEX Stunt</a>: The ball is out before the loop arrives.</li>
+<li><a href="#ext-stunt">EXT Stunt</a>: Quick throws beat the stunt.</li>
+<li><a href="#interior-twist">Interior Twist</a>: Out on rhythm.</li>
+</ul>
+<p><strong>What Takes It Away</strong></p>
+<ul>
+<li><a href="#cover-2">Cover 2</a>: The corner takes the flat away.</li>
+<li><a href="#palms">Palms</a>: The flat is trapped by the corner.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#double-moves">Double Moves</a>, <a href="#stick">Stick</a>, <a href="#rb-screen">RB Screen</a></p>
+<h2 id="double-slants">Double Slants</h2>
+<p>Two receivers on one side run slants, the inside one a step deeper, so they cross the face of the defenders.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>Man defenders lose leverage in the traffic, and the hook defender cannot wall both.</p>
+<p><em>Also called Slants.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#cover-0">Cover 0</a>: The slants cross in front of man defenders with no help inside, and the ball is out before the rush.</li>
+<li><a href="#zero-blitz">Zero Blitz</a>: Hot throw before the free rusher arrives.</li>
+</ul>
+<p><strong>What Takes It Away</strong></p>
+<ul>
+<li><a href="#sim-pressure">Sim Pressure</a>: The hot throw runs into the dropper.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#double-moves">Double Moves</a>, <a href="#fade-out">Fade Out</a></p>
+<h2 id="stick">Stick</h2>
+<p>The inside receiver runs a five yard stick that turns out, the next man goes to the flat, the outside man clears deep.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>A high-low on the flat defender, with the hook defender stretched by the stick.</p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#cover-3">Cover 3</a>: A high-low on the flat defender.</li>
+<li><a href="#quarters">Quarters</a>: Underneath against three underneath defenders.</li>
+<li><a href="#double-a-mug">Double A Mug</a>: The quick throw goes behind the linebackers who rush.</li>
+<li><a href="#cross-dog">Cross Dog</a>: The quick game goes behind the crossing linebackers.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#double-moves">Double Moves</a>, <a href="#curl-flat">Curl Flat</a>, <a href="#rpo-quick-throw">RPO Quick Throw</a></p>
+<h2 id="spacing">Spacing</h2>
+<p>Five receivers settle at five to six yards across the field in the open windows.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>A horizontal stretch: more receivers underneath than the defense has zone players.</p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#cover-3">Cover 3</a>: More receivers underneath than they have zone players.</li>
+<li><a href="#drop-8">Drop 8</a>: Take what sits underneath.</li>
+</ul>
+<p><strong>What Takes It Away</strong></p>
+<ul>
+<li><a href="#cover-1">Cover 1</a>: Settling routes are smothered by tight man coverage.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#four-verticals">Four Verticals</a>, <a href="#smash">Smash</a></p>
+<h2 id="snag">Snag</h2>
+<p>A triangle on one side: a spot route at five, a flat, and a corner route behind them.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>The flat and curl defenders: the triangle gives a high-low and a horizontal read at once.</p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#cover-3">Cover 3</a>: A triangle on the flat and curl defenders.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#smash">Smash</a>, <a href="#flood">Flood</a></p>
+<h2 id="hoss">Hoss</h2>
+<p>Outside hitches with two inside seams.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>Two seams against one deep middle safety; the hitches sit in front of bailing corners.</p>
+<p><em>Also called Hitch Seam, Omaha.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#cover-3">Cover 3</a>: Two seams on the safety, hitches in front of bailing corners.</li>
+<li><a href="#fire-zone">Fire Zone</a>: Seams behind the spot droppers and hitches in front.</li>
+<li><a href="#nickel-cat">Nickel Cat</a>: The seam he left.</li>
+</ul>
+<p><strong>What Takes It Away</strong></p>
+<ul>
+<li><a href="#cover-3-match">Cover 3 Match</a>: The seams are carried.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#four-verticals">Four Verticals</a>, <a href="#double-moves">Double Moves</a></p>
+<h2 id="quick-outs">Quick Outs</h2>
+<p>Three or more receivers run five yard outs to the sideline.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>Corners playing off or bailing to a deep third cannot drive on the out in time.</p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#cover-3">Cover 3</a>: The corners bail and the outs are open.</li>
+<li><a href="#cover-3-buzz">Cover 3 Buzz</a>: The safety buzzes inside and the flat is open.</li>
+<li><a href="#quarters">Quarters</a>: The corners are deep and the flats are empty.</li>
+<li><a href="#cover-6">Cover 6</a>: Flats are open to the quarters side.</li>
+<li><a href="#fire-zone">Fire Zone</a>: Only three underneath, the flats are open.</li>
+<li><a href="#edge-pressure">Edge Pressure</a>: Out before the edge gets home.</li>
+</ul>
+<p><strong>What Takes It Away</strong></p>
+<ul>
+<li><a href="#cover-2">Cover 2</a>: The corner is squatting on the out.</li>
+<li><a href="#cover-3-cloud">Cover 3 Cloud</a>: The squatting corner drives on the out.</li>
+<li><a href="#palms">Palms</a>: The corner jumps the second receiver&#39;s out.</li>
+<li><a href="#tampa-2">Tampa 2</a>: The corners squat on the flats.</li>
+<li><a href="#cover-2-man">Cover 2 Man</a>: The trail defender undercuts the out.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#double-moves">Double Moves</a>, <a href="#fade-out">Fade Out</a></p>
+<h2 id="all-hitch">All Hitch</h2>
+<p>Every receiver runs a five yard hitch and turns back to the quarterback.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>Off coverage: the cushion is the completion.</p>
+<p><strong>What Takes It Away</strong></p>
+<ul>
+<li><a href="#cover-1">Cover 1</a>: Hitches are contested in man.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#double-moves">Double Moves</a></p>
+<h2 id="fade-out">Fade Out</h2>
+<p>Fades outside with quick outs inside, or a back-shoulder fade to a single receiver.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>A pressing corner is beaten over the top or on the back shoulder; a squatting corner opens the fade.</p>
+<p><em>Also called Back Shoulder, Slot Fade.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#cover-0">Cover 0</a>: No safety over the top of a one on one.</li>
+<li><a href="#cover-1-robber">Cover 1 Robber</a>: Outside one on ones away from the hole player.</li>
+<li><a href="#cover-2">Cover 2</a>: The hole shot between the corner and the safety.</li>
+<li><a href="#cover-3-cloud">Cover 3 Cloud</a>: The safety has a long way to the sideline.</li>
+<li><a href="#cover-6">Cover 6</a>: The half side corner squats.</li>
+<li><a href="#goal-line">Goal Line</a>: The fade to the corner in man.</li>
+</ul>
+<p><strong>What Takes It Away</strong></p>
+<ul>
+<li><a href="#cover-2-man">Cover 2 Man</a>: Trail underneath and a safety over the top.</li>
+<li><a href="#cover-3">Cover 3</a>: The corner is bailing to the deep third.</li>
+<li><a href="#quarters">Quarters</a>: The corner is already deep.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#slant-flat">Slant Flat</a>, <a href="#quick-outs">Quick Outs</a></p>
+<h2 id="curl-flat">Curl Flat</h2>
+<p>An outside curl at ten to twelve yards with a flat route under it.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>A high-low on the flat defender.</p>
+<p><em>Also called Hitch Flat, Post Curl.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#tampa-2">Tampa 2</a>: The curl sits behind the flat corner and in front of the safety.</li>
+<li><a href="#cover-3">Cover 3</a>: A high-low on the flat defender.</li>
+<li><a href="#cover-3-buzz">Cover 3 Buzz</a>: The flat is soft with the safety at the hook.</li>
+</ul>
+<p><strong>What Takes It Away</strong></p>
+<ul>
+<li><a href="#cover-3-cloud">Cover 3 Cloud</a>: The corner takes the flat.</li>
+<li><a href="#cover-3-match">Cover 3 Match</a>: The match plays the curl and the flat honestly.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#double-moves">Double Moves</a>, <a href="#smash">Smash</a></p>
+<h2 id="texas">Texas</h2>
+<p>The back runs an angle route: out to the flat, then back across the linebacker&#39;s face.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>A linebacker in man on a back, or a hook defender who widens with the release.</p>
+<p><em>Also called Angle.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#cover-1">Cover 1</a>: A back against a linebacker in man.</li>
+<li><a href="#cover-2-man">Cover 2 Man</a>: A back on a linebacker in trail.</li>
+<li><a href="#man-blitz">Man Blitz</a>: The back on a linebacker.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#rb-screen">RB Screen</a>, <a href="#draw">Draw</a></p>
+<h2 id="mesh">Mesh</h2>
+<p>Two shallow crossers from opposite sides cross each other at five yards, with a corner or post over them.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>Man defenders get caught in the traffic where the crossers meet; against zone the crossers settle in the open windows.</p>
+<p><em>Also called Mesh Rider, Mesh Wheel.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#cover-1">Cover 1</a>: The crossers rub the trailing man defenders at the mesh point.</li>
+<li><a href="#cover-1-spy">Cover 1 Spy</a>: One fewer defender in coverage for the crossers.</li>
+<li><a href="#cover-2-man">Cover 2 Man</a>: Trailing defenders get caught in the traffic.</li>
+<li><a href="#cover-3-match">Cover 3 Match</a>: Crossers run matched defenders through traffic.</li>
+<li><a href="#drop-8">Drop 8</a>: Crossers settle in front of the deep zones.</li>
+<li><a href="#man-blitz">Man Blitz</a>: Rubs against man with pressure coming.</li>
+</ul>
+<p><strong>What Takes It Away</strong></p>
+<ul>
+<li><a href="#cover-1-robber">Cover 1 Robber</a>: The robber sits right where the crossers meet.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#shallow-cross">Shallow Cross</a>, <a href="#post-wheel">Post Wheel</a>, <a href="#rb-screen">RB Screen</a></p>
+<h2 id="shallow-cross">Shallow Cross</h2>
+<p>One receiver crosses shallow under a dig and a deep clear-out.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>A high-low on the hook linebacker: the shallow under him, the dig behind him.</p>
+<p><em>Also called Shallow, Follow.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#cover-1">Cover 1</a>: The crosser runs away from his man across the field.</li>
+<li><a href="#cover-2-man">Cover 2 Man</a>: The crosser outruns the trailing man.</li>
+<li><a href="#cover-6">Cover 6</a>: The crosser runs between the two halves of the call.</li>
+</ul>
+<p><strong>What Takes It Away</strong></p>
+<ul>
+<li><a href="#cover-1-robber">Cover 1 Robber</a>: The shallow runs into the hole player.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#drive">Drive</a>, <a href="#mesh">Mesh</a>, <a href="#bootleg">Bootleg</a></p>
+<h2 id="drive">Drive</h2>
+<p>A shallow crosser under a dig from the other side, with a post to hold the safety.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>The hook linebacker: he cannot take both the shallow and the dig.</p>
+<p><em>Also called Drive Mills.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#cover-1">Cover 1</a>: Crossers against man, though press can disrupt the timing.</li>
+<li><a href="#tampa-2">Tampa 2</a>: The dig sits in front of the deep Mike.</li>
+<li><a href="#cover-2-man">Cover 2 Man</a>: The shallow runs from the trail defender.</li>
+<li><a href="#cover-3">Cover 3</a>: A high-low on the hook defender.</li>
+</ul>
+<p><strong>What Takes It Away</strong></p>
+<ul>
+<li><a href="#cover-0">Cover 0</a>: The dig takes too long against six rushers.</li>
+<li><a href="#cover-1-robber">Cover 1 Robber</a>: The robber takes the shallow and the man takes the dig.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#shallow-cross">Shallow Cross</a>, <a href="#mills">Mills</a></p>
+<h2 id="levels">Levels</h2>
+<p>Two in-breaking routes at different depths, a drag or hunt under a dig.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>The hook and curl defenders are put at two levels; the quarterback reads the low defender.</p>
+<p><em>Also called Double Ins, Quick Ins.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#tampa-2">Tampa 2</a>: The dig sits in front of the dropping Mike.</li>
+</ul>
+<p><strong>What Takes It Away</strong></p>
+<ul>
+<li><a href="#cover-3-buzz">Cover 3 Buzz</a>: The hook is crowded.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#drive">Drive</a>, <a href="#dagger">Dagger</a></p>
+<h2 id="y-cross">Y-Cross</h2>
+<p>The tight end or slot runs a deep crossing route at fifteen to twenty yards, with a post or go clearing the outside.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>Cover 3 and man coverage: the deep crosser runs away from trailing defenders and under the deep thirds.</p>
+<p><em>Also called Deep Cross, Cross Country.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#cover-1">Cover 1</a>: The deep crosser runs away from a trailing man and under the lone safety.</li>
+<li><a href="#cover-1-robber">Cover 1 Robber</a>: Deeper than the robber sits.</li>
+<li><a href="#cover-1-spy">Cover 1 Spy</a>: Man coverage with a spy still has to run with the deep crosser.</li>
+<li><a href="#cover-3">Cover 3</a>: The deep crosser runs under the deep thirds, the best Cover 3 beater in the data.</li>
+<li><a href="#sim-pressure">Sim Pressure</a>: Time to throw against four rushers.</li>
+</ul>
+<p><strong>What Takes It Away</strong></p>
+<ul>
+<li><a href="#zero-blitz">Zero Blitz</a>: A deep crosser cannot develop against six rushers.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#bootleg">Bootleg</a>, <a href="#dagger">Dagger</a></p>
+<h2 id="dagger">Dagger</h2>
+<p>An inside seam clears the middle while the outside receiver runs a deep dig behind the linebackers.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>The deep middle defender (the Tampa 2 Mike or a quarters safety) has to carry the seam, opening the dig.</p>
+<p><em>Also called Middle Read.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#cover-2">Cover 2</a>: The seam holds the safety, the dig sits behind the linebackers.</li>
+<li><a href="#tampa-2">Tampa 2</a>: The seam clears the Mike and the dig sits behind him.</li>
+<li><a href="#cover-3">Cover 3</a>: The seam holds the safety, the dig is behind the hook defenders.</li>
+<li><a href="#quarters">Quarters</a>: The seam draws the safety, the dig is underneath.</li>
+<li><a href="#sim-pressure">Sim Pressure</a>: The middle behind the walked-up linebackers.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#mills">Mills</a>, <a href="#shot-post">Shot Post</a></p>
+<h2 id="mills">Mills</h2>
+<p>A post over a dig on the same side.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>The safety: if he comes down on the dig, the post is open behind him.</p>
+<p><em>Also called Post Dig, Double Posts, Dino.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#cover-3-match">Cover 3 Match</a>: The post-dig high-low on the safety.</li>
+<li><a href="#quarters">Quarters</a>: The short route pulls the safety down, the post goes behind him.</li>
+<li><a href="#cover-6">Cover 6</a>: The quarters safety bites on the dig.</li>
+<li><a href="#sim-pressure">Sim Pressure</a>: Only four rush and the middle opens behind the walked-up linebackers.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#dagger">Dagger</a>, <a href="#play-action-post-dig">Play-Action Post Dig</a></p>
+<h2 id="flood">Flood</h2>
+<p>Three receivers on one side at three depths: a go, a sail at twelve, and a flat.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>A vertical stretch: two zone defenders on that side for three routes.</p>
+<p><em>Also called Sail, Ghost, Spider 2 Y Banana.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#cover-2">Cover 2</a>: The sail goes over the flat corner and in front of the safety.</li>
+<li><a href="#tampa-2">Tampa 2</a>: The flats and sideline are soft.</li>
+<li><a href="#cover-3">Cover 3</a>: Three levels against two defenders on that side.</li>
+<li><a href="#cover-3-match">Cover 3 Match</a>: Three levels still stretch the two matched defenders.</li>
+<li><a href="#palms">Palms</a>: The sail goes over the jumping corner.</li>
+</ul>
+<p><strong>What Takes It Away</strong></p>
+<ul>
+<li><a href="#cover-0">Cover 0</a>: Too slow: the rusher is home before the third level opens.</li>
+<li><a href="#double-a-mug">Double A Mug</a>: Too slow against fast inside pressure.</li>
+<li><a href="#fire-zone">Fire Zone</a>: Too slow against five rushers.</li>
+<li><a href="#man-blitz">Man Blitz</a>: Too slow against five rushers.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#smash">Smash</a>, <a href="#bootleg">Bootleg</a></p>
+<h2 id="smash">Smash</h2>
+<p>An outside hitch with a corner route over it from the inside receiver.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>The corner: if he squats on the hitch, the corner route goes over him; if he sinks, throw the hitch.</p>
+<p><em>Also called Divide, 989, Pylon.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#cover-2">Cover 2</a>: The corner route goes over the squatting corner and under the half safety.</li>
+<li><a href="#tampa-2">Tampa 2</a>: The corner route over the squatting corner.</li>
+<li><a href="#cover-3-cloud">Cover 3 Cloud</a>: The corner squats in the flat, the corner route goes over him.</li>
+<li><a href="#palms">Palms</a>: The corner jumps the flat and the corner route goes behind him.</li>
+<li><a href="#cover-6">Cover 6</a>: The hole shot to the half side.</li>
+</ul>
+<p><strong>What Takes It Away</strong></p>
+<ul>
+<li><a href="#cover-3">Cover 3</a>: The corner bails, so the corner route has no window.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#double-moves">Double Moves</a>, <a href="#snag">Snag</a></p>
+<h2 id="all-curl">All Curl</h2>
+<p>Every receiver runs a curl at ten to twelve yards across the field.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>Sits in the windows behind the underneath zones and in front of the deep ones.</p>
+<p><em>Also called Hank, Hook.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#cover-2">Cover 2</a>: Curls sit between the underneath zones and the safeties.</li>
+<li><a href="#prevent">Prevent</a>: Everything underneath is free.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#four-verticals">Four Verticals</a>, <a href="#double-moves">Double Moves</a></p>
+<h2 id="outs-and-comebacks">Outs and Comebacks</h2>
+<p>Intermediate outs at twelve or comebacks at fourteen to the sideline.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>Corners playing off or bailing deep give up the out and the comeback.</p>
+<p><em>Also called Hawk, Bench, Comeback.</em></p>
+<p><strong>Pair It With</strong></p>
+<p><a href="#double-moves">Double Moves</a></p>
+<h2 id="option-routes">Option Routes</h2>
+<p>A receiver breaks in or out off the defender&#39;s leverage, or sits down in a zone window.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>Man coverage: he runs away from the defender&#39;s leverage; zone: he sits in the hole.</p>
+<p><em>Also called Choice, Read, Six.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#cover-1">Cover 1</a>: The receiver breaks away from his man&#39;s leverage.</li>
+<li><a href="#cover-2-man">Cover 2 Man</a>: Breaks away from the trail leverage.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#texas">Texas</a>, <a href="#smash">Smash</a></p>
+<h2 id="four-verticals">Four Verticals</h2>
+<p>Four receivers run vertical routes, two outside and two seams.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>Two seams against one deep middle safety, or the seams splitting two deep halves.</p>
+<p><em>Also called Four Verts, Streak Read, Seams.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#cover-0">Cover 0</a>: Every vertical is one on one, but the rush gets home first often.</li>
+<li><a href="#cover-1">Cover 1</a>: Seams against man with only one safety.</li>
+<li><a href="#cover-2">Cover 2</a>: Two seams split the two safeties.</li>
+<li><a href="#cover-3">Cover 3</a>: Two seams on one middle safety.</li>
+<li><a href="#cover-3-buzz">Cover 3 Buzz</a>: The seam he leaves is open.</li>
+<li><a href="#fire-zone">Fire Zone</a>: Seams against spot droppers, if the ball is out on time.</li>
+</ul>
+<p><strong>What Takes It Away</strong></p>
+<ul>
+<li><a href="#cover-3-match">Cover 3 Match</a>: The seam defenders carry the second receiver vertical.</li>
+<li><a href="#quarters">Quarters</a>: Four deep defenders on four verticals.</li>
+<li><a href="#drop-8">Drop 8</a>: Eight in coverage crowd every deep window.</li>
+<li><a href="#prevent">Prevent</a>: Prevent exists to stop it.</li>
+<li><a href="#cover-0">Cover 0</a>: Every vertical is one on one, but the rush gets home first often.</li>
+<li><a href="#tampa-2">Tampa 2</a>: The Mike carries the inside seam.</li>
+<li><a href="#cover-2-man">Cover 2 Man</a>: Help over the top of every vertical.</li>
+<li><a href="#cover-6">Cover 6</a>: Four deep players still carry the verticals.</li>
+<li><a href="#fire-zone">Fire Zone</a>: Seams against spot droppers, if the ball is out on time.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#all-curl">All Curl</a>, <a href="#spacing">Spacing</a>, <a href="#rb-screen">RB Screen</a></p>
+<h2 id="switch-verticals">Switch Verticals</h2>
+<p>Two receivers on one side exchange release paths, one running a wheel or corner, the other a post.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>Match coverage and man: the exchange confuses who carries whom.</p>
+<p><em>Also called Switch, Scissors.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#cover-1">Cover 1</a>: The exchange picks the man defenders.</li>
+<li><a href="#cover-3-match">Cover 3 Match</a>: The exchange confuses who carries whom.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#four-verticals">Four Verticals</a>, <a href="#smash">Smash</a></p>
+<h2 id="post-wheel">Post Wheel</h2>
+<p>An outside post with an inside receiver or back wheeling up the sideline behind it.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>The deep-third corner has to choose between the post and the wheel; a linebacker cannot run with the wheel.</p>
+<p><em>Also called HB Wheel, Wheel.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#cover-1">Cover 1</a>: A linebacker or nickel cannot carry the wheel up the sideline.</li>
+<li><a href="#cover-1-robber">Cover 1 Robber</a>: Outside and deep, away from the robber.</li>
+<li><a href="#cover-3">Cover 3</a>: The deep-third corner cannot take both.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#mesh">Mesh</a>, <a href="#smash">Smash</a></p>
+<h2 id="shot-post">Shot Post</h2>
+<p>A deep post with a go and an underneath outlet, from a longer drop.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>Two-high safeties who widen, or a single safety held by the quarterback&#39;s eyes.</p>
+<p><em>Also called Yankee, Max Protect Shot.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#cover-0">Cover 0</a>: No deep middle, but only with the protection to hold up.</li>
+<li><a href="#palms">Palms</a>: The post against a safety widening to the first receiver.</li>
+<li><a href="#sim-pressure">Sim Pressure</a>: Max protect a four-man rush and take the shot.</li>
+</ul>
+<p><strong>What Takes It Away</strong></p>
+<ul>
+<li><a href="#cover-3">Cover 3</a>: The post runs into the middle safety.</li>
+<li><a href="#cover-0">Cover 0</a>: No deep middle, but only with the protection to hold up.</li>
+<li><a href="#tampa-2">Tampa 2</a>: The Mike and the safeties take away the deep middle.</li>
+<li><a href="#quarters">Quarters</a>: Two safeties read it, unless a run fake pulls them.</li>
+<li><a href="#drop-8">Drop 8</a>: The windows downfield are crowded, but three rushers give time.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#play-action-shot">Play-Action Shot</a>, <a href="#mills">Mills</a></p>
+<h2 id="double-moves">Double Moves</h2>
+<p>A receiver shows one route, then turns it up: sluggo, hitch and go, out and up, post corner.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>A defender who jumps the first break, most of all a squatting corner or an aggressive safety.</p>
+<p><em>Also called Sluggo, Hitch and Go, Out and Up, Post Corner, Dig Go, Stick Nod.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#cover-1">Cover 1</a>: Man defenders jump the first break.</li>
+<li><a href="#cover-1-robber">Cover 1 Robber</a>: Man defenders still bite on the first break.</li>
+<li><a href="#cover-2">Cover 2</a>: A squatting corner bites on the first move.</li>
+<li><a href="#cover-2-man">Cover 2 Man</a>: Splits the halves once the trail defender bites.</li>
+<li><a href="#palms">Palms</a>: The outside receiver&#39;s double move beats a rolling safety.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#slant-flat">Slant Flat</a>, <a href="#quick-outs">Quick Outs</a>, <a href="#all-hitch">All Hitch</a></p>
+<h2 id="bootleg">Bootleg</h2>
+<p>A run fake one way, the quarterback rolls the other with a flood of routes: a deep crosser, a flat and a clear-out.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>Defenders who flow hard with the run fake leave the backside flat and the crosser open.</p>
+<p><em>Also called Naked, Boot Flood, Keeper.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#cover-2">Cover 2</a>: The corner route over the squatting corner on the boot side.</li>
+<li><a href="#cover-3">Cover 3</a>: The flat is open once the run fake moves the linebackers.</li>
+<li><a href="#quarters">Quarters</a>: Linebackers and safeties flow to the run fake.</li>
+<li><a href="#fire-zone">Fire Zone</a>: The boot away from the pressure.</li>
+<li><a href="#goal-line">Goal Line</a>: A loaded line chases the fake.</li>
+</ul>
+<p><strong>What Takes It Away</strong></p>
+<ul>
+<li><a href="#edge-pressure">Edge Pressure</a>: The boot runs right into the overload.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#outside-zone">Outside Zone</a>, <a href="#inside-zone">Inside Zone</a></p>
+<h2 id="play-action-post-dig">Play-Action Post Dig</h2>
+<p>A run fake that pulls the linebackers up, then a dig behind them and a post over the safety.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>Safeties and linebackers with run responsibility, quarters above all.</p>
+<p><em>Also called PA Dagger, PA Bang 8.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#quarters">Quarters</a>: The safeties fit the run fake and leave the post.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#inside-zone">Inside Zone</a>, <a href="#duo">Duo</a>, <a href="#power">Power</a></p>
+<h2 id="play-action-leak">Play-Action Leak</h2>
+<p>A run fake with the tight end or a back leaking out late across the field.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>The defense that has forgotten the blocker who stayed in.</p>
+<p><em>Also called Throwback, FB Wheel.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#cross-dog">Cross Dog</a>: The leak goes into the vacated middle.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#bootleg">Bootleg</a></p>
+<h2 id="play-action-shot">Play-Action Shot</h2>
+<p>A run fake with max protection and two or three deep routes.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>A safety who comes down to the run fake, or single-high coverage with an eight-man box.</p>
+<p><em>Also called PA Verticals, PA Sluggo.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#cover-0">Cover 0</a>: Max protection and a deep route against no safety.</li>
+<li><a href="#bear">Bear</a>: A loaded box bites on the run fake.</li>
+</ul>
+<p><strong>What Takes It Away</strong></p>
+<ul>
+<li><a href="#cover-0">Cover 0</a>: Max protection and a deep route against no safety.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#inside-zone">Inside Zone</a>, <a href="#power">Power</a></p>
+<h2 id="play-action-quick">Play-Action Quick</h2>
+<p>A run fake with a quick throw behind the linebackers who stepped up: slants, a pop pass to the tight end.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>Linebackers who fill hard on run downs.</p>
+<p><em>Also called Pop Pass, PA Slants.</em></p>
+<p><strong>Pair It With</strong></p>
+<p><a href="#inside-zone">Inside Zone</a>, <a href="#power">Power</a></p>
+<h2 id="rpo-quick-throw">RPO Quick Throw</h2>
+<p>A run with a quick throw attached; the quarterback reads one defender and gives or throws.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>The overhang defender between the box and the slot: he cannot fit the run and cover the throw.</p>
+<p><em>Also called RPO Slant, RPO Stick.</em></p>
+<p><strong>Pair It With</strong></p>
+<p><a href="#inside-zone">Inside Zone</a>, <a href="#rpo-glance">RPO Glance</a></p>
+<h2 id="rpo-glance">RPO Glance</h2>
+<p>A run with a skinny post or seam behind the linebacker who fills.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>The linebacker or safety who steps up for the run.</p>
+<p><em>Also called Peek, Bang.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#quarters">Quarters</a>: The safety fits the run and the glance is behind him.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#inside-zone">Inside Zone</a>, <a href="#rpo-quick-throw">RPO Quick Throw</a></p>
+<h2 id="rpo-screen">RPO Screen</h2>
+<p>A run with a bubble or now screen to the side the defense is light.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>A defense that walks a man into the box from the slot.</p>
+<p><em>Also called RPO Bubble, Now Screen.</em></p>
+<p><strong>Pair It With</strong></p>
+<p><a href="#inside-zone">Inside Zone</a></p>
+<h2 id="bubble-screen">Bubble Screen</h2>
+<p>A quick throw to a receiver behind the line with blockers in front.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>Off coverage and a light count to the slot side.</p>
+<p><em>Also called Now Screen, Smoke.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#cover-3">Cover 3</a>: Corners off and bailing leave the bubble.</li>
+<li><a href="#quarters">Quarters</a>: Corners deep and the flat soft.</li>
+<li><a href="#nickel-cat">Nickel Cat</a>: Bubble to the side the nickel left.</li>
+</ul>
+<p><strong>What Takes It Away</strong></p>
+<ul>
+<li><a href="#cover-2">Cover 2</a>: The corner is already in the flat to make the tackle.</li>
+<li><a href="#palms">Palms</a>: The corner fills the flat fast.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#double-moves">Double Moves</a>, <a href="#inside-zone">Inside Zone</a></p>
+<h2 id="rb-screen">RB Screen</h2>
+<p>The line lets the rush through, then releases to block in front of the back.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>An upfield rush and a blitz: the more who rush, the fewer left to make the tackle.</p>
+<p><em>Also called Slip Screen, Swing Screen.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#cover-0">Cover 0</a>: Everyone rushes past the back, nobody is left to tackle.</li>
+<li><a href="#zero-blitz">Zero Blitz</a>: The rush runs itself out of the play.</li>
+<li><a href="#cover-1-spy">Cover 1 Spy</a>: The spy is tied to the quarterback, not the back.</li>
+<li><a href="#edge-pressure">Edge Pressure</a>: Screen away from the overload.</li>
+<li><a href="#man-blitz">Man Blitz</a>: The screen behind the rush.</li>
+<li><a href="#tex-stunt">TEX Stunt</a>: The stunt runs past the back.</li>
+</ul>
+<p><strong>What Takes It Away</strong></p>
+<ul>
+<li><a href="#drop-8">Drop 8</a>: Eight defenders facing the backfield.</li>
+<li><a href="#sim-pressure">Sim Pressure</a>: Creepers drop a defender into the screen.</li>
+<li><a href="#tampa-2">Tampa 2</a>: Linebackers drop facing the backfield and rally to it.</li>
+<li><a href="#cover-3">Cover 3</a>: Four underneath zone defenders face the back.</li>
+<li><a href="#fire-zone">Fire Zone</a>: A dropper sits in the screen lane.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#draw">Draw</a>, <a href="#four-verticals">Four Verticals</a></p>
+<h2 id="tunnel-screen">Tunnel Screen</h2>
+<p>A wide receiver steps back and catches it inside behind his linemen.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>Pressing corners and an aggressive rush.</p>
+<p><em>Also called Jailbreak.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#zero-blitz">Zero Blitz</a>: Linemen release in front with nobody left to tackle.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#double-moves">Double Moves</a>, <a href="#fade-out">Fade Out</a></p>
+<h2 id="middle-screen">Middle Screen</h2>
+<p>A screen or shovel to a back or tight end in the middle of the field.</p>
+<p><strong>Who It Puts in Conflict</strong></p>
+<p>Linebackers who drop or rush and vacate the middle.</p>
+<p><em>Also called TE Screen, Shovel.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#double-a-mug">Double A Mug</a>: The middle is empty once they rush.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#draw">Draw</a>, <a href="#rb-screen">RB Screen</a></p>
+<h1 id="run-concepts">Run Concepts</h1>
+<h2 id="inside-zone">Inside Zone</h2>
+<p>The line steps play side together with double teams climbing to the linebackers; the back reads the first down lineman and cuts.</p>
+<p><strong>The Blocking Idea</strong></p>
+<p>Zone blocking: double teams on the down linemen, the back finds the crease.</p>
+<p><em>Also called Zone, Dive, Belly.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#cover-2">Cover 2</a>: A two-high shell leaves a lighter box.</li>
+<li><a href="#drop-8">Drop 8</a>: A five or six man box.</li>
+<li><a href="#prevent">Prevent</a>: A light box.</li>
+<li><a href="#4-3-over">4-3 Over</a>: Run weak at the bubble.</li>
+<li><a href="#wide-9">Wide 9</a>: Big interior gaps.</li>
+<li><a href="#nickel">Nickel</a>: Six in the box, a hat on a hat.</li>
+<li><a href="#dime">Dime</a>: A very light box.</li>
+<li><a href="#line-wide">Line Wide</a>: The ends widen and the middle opens.</li>
+</ul>
+<p><strong>What Takes It Away</strong></p>
+<ul>
+<li><a href="#tite">Tite</a>: The four-i techniques close the B gaps and the cutback.</li>
+<li><a href="#bear">Bear</a>: No interior gap and the center cannot climb.</li>
+<li><a href="#goal-line">Goal Line</a>: Smothered inside.</li>
+<li><a href="#line-pinch">Line Pinch</a>: The inside gaps are squeezed shut.</li>
+<li><a href="#cover-0">Cover 0</a>: Every gap has a defender and nobody is left to block the extra man.</li>
+<li><a href="#cover-3">Cover 3</a>: An eighth man in the box.</li>
+<li><a href="#quarters">Quarters</a>: The safeties fit the run fast.</li>
+<li><a href="#double-a-mug">Double A Mug</a>: Two linebackers already in the A gaps.</li>
+<li><a href="#cross-dog">Cross Dog</a>: Linebackers already in the gaps.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#split-zone">Split Zone</a>, <a href="#bootleg">Bootleg</a>, <a href="#rpo-glance">RPO Glance</a>, <a href="#zone-read">Zone Read</a></p>
+<h2 id="split-zone">Split Zone</h2>
+<p>Inside zone with a tight end or H-back crossing the formation to block the backside end.</p>
+<p><strong>The Blocking Idea</strong></p>
+<p>The backside end who chases the run from behind.</p>
+<p><em>Also called Zone Slice, Split Flow.</em></p>
+<p><strong>Pair It With</strong></p>
+<p><a href="#bootleg">Bootleg</a>, <a href="#inside-zone">Inside Zone</a></p>
+<h2 id="outside-zone">Outside Zone</h2>
+<p>The line reaches to the play side; the back presses the edge and cuts back if it is sealed.</p>
+<p><strong>The Blocking Idea</strong></p>
+<p>Reach blocks: the edge has to be set or the back gets outside; over-pursuit opens the cutback.</p>
+<p><em>Also called Stretch, Wide Zone, Mid Zone.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#tite">Tite</a>: The edge is left to the outside linebackers.</li>
+<li><a href="#ext-stunt">EXT Stunt</a>: Run outside the loop.</li>
+<li><a href="#line-pinch">Line Pinch</a>: The pinch leaves the perimeter open.</li>
+</ul>
+<p><strong>What Takes It Away</strong></p>
+<ul>
+<li><a href="#wide-9">Wide 9</a>: The wide ends set the edge.</li>
+<li><a href="#line-slant">Line Slant</a>: Slants wreck the zone landmarks.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#bootleg">Bootleg</a>, <a href="#toss">Toss</a></p>
+<h2 id="duo">Duo</h2>
+<p>Double teams on both inside defenders with no pullers; the back reads the linebacker.</p>
+<p><strong>The Blocking Idea</strong></p>
+<p>A downhill run that wins with numbers: two double teams against a light box.</p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#4-3-under">4-3 Under</a>: Two double teams on the strong side.</li>
+<li><a href="#3-4-okie">3-4 Okie</a>: Forces the two-gappers to decide.</li>
+<li><a href="#nickel">Nickel</a>: Double teams against a light box.</li>
+<li><a href="#big-nickel">Big Nickel</a>: Still a six-man box.</li>
+<li><a href="#cover-2">Cover 2</a>: Two-high shells leave six in the box.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#play-action-post-dig">Play-Action Post Dig</a>, <a href="#power">Power</a></p>
+<h2 id="power">Power</h2>
+<p>Down blocks at the point of attack, a kick-out on the end, and the backside guard pulling up through the hole.</p>
+<p><strong>The Blocking Idea</strong></p>
+<p>Gap blocking: angles on the down linemen and an extra blocker at the point of attack.</p>
+<p><em>Also called Power O, Off Tackle, Dart, G Lead.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#4-3-under">4-3 Under</a>: Power at the strong-side bubble.</li>
+<li><a href="#tite">Tite</a>: Gap schemes from a condensed set, though they cost a blocker.</li>
+<li><a href="#nickel">Nickel</a>: Run gap at the nickel.</li>
+<li><a href="#big-nickel">Big Nickel</a>: Gap scheme at the third safety.</li>
+<li><a href="#line-slant">Line Slant</a>: Down blocks do not care where they slant.</li>
+</ul>
+<p><strong>What Takes It Away</strong></p>
+<ul>
+<li><a href="#3-4-okie">3-4 Okie</a>: Big two-gap linemen hold up against downhill runs.</li>
+<li><a href="#cover-1">Cover 1</a>: Single-high puts an eighth man in the box.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#counter">Counter</a>, <a href="#power-read">Power Read</a>, <a href="#play-action-post-dig">Play-Action Post Dig</a></p>
+<h2 id="counter">Counter</h2>
+<p>The backfield steps one way and the ball goes back the other behind two pulling blockers.</p>
+<p><strong>The Blocking Idea</strong></p>
+<p>Fast-flowing linebackers step the wrong way.</p>
+<p><em>Also called Counter Trey, Counter GT.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#4-3-over">4-3 Over</a>: Back to the weak side.</li>
+<li><a href="#pirate-stunt">Pirate Stunt</a>: Run back against the slant.</li>
+<li><a href="#line-slant">Line Slant</a>: Run against the slant.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#power">Power</a>, <a href="#bootleg">Bootleg</a></p>
+<h2 id="trap">Trap</h2>
+<p>An interior defender is left unblocked and kicked out by a pulling guard or a wham block from a tight end.</p>
+<p><strong>The Blocking Idea</strong></p>
+<p>An upfield penetrating three technique runs himself out of the play.</p>
+<p><em>Also called Wham, Long Trap.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#4-3-over">4-3 Over</a>: Trap the penetrating three technique.</li>
+<li><a href="#wide-9">Wide 9</a>: The tackle can be kicked out.</li>
+<li><a href="#pirate-stunt">Pirate Stunt</a>: Trap the man who comes free.</li>
+<li><a href="#line-slant">Line Slant</a>: Trap the slanting lineman.</li>
+</ul>
+<p><strong>What Takes It Away</strong></p>
+<ul>
+<li><a href="#bear">Bear</a>: No interior lineman to trap: they are head up and covered.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#inside-zone">Inside Zone</a>, <a href="#draw">Draw</a></p>
+<h2 id="iso">Iso</h2>
+<p>A lead blocker goes straight at the linebacker; the line base blocks.</p>
+<p><strong>The Blocking Idea</strong></p>
+<p>One linebacker against a fullback in a light box.</p>
+<p><em>Also called Lead, Blast.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#4-3-under">4-3 Under</a>: Lead into the open gap.</li>
+<li><a href="#nickel">Nickel</a>: A fullback against a small linebacker.</li>
+</ul>
+<p><strong>What Takes It Away</strong></p>
+<ul>
+<li><a href="#bear">Bear</a>: Every inside gap is covered.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#play-action-leak">Play-Action Leak</a>, <a href="#power">Power</a></p>
+<h2 id="toss">Toss</h2>
+<p>A pitch to the back running wide, with receivers cracking the force defenders.</p>
+<p><strong>The Blocking Idea</strong></p>
+<p>A tight or bear front cannot get to the perimeter in time.</p>
+<p><em>Also called Sweep, Crack Toss.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#tite">Tite</a>: Outside the tight interior.</li>
+<li><a href="#line-pinch">Line Pinch</a>: Outside the squeeze.</li>
+</ul>
+<p><strong>What Takes It Away</strong></p>
+<ul>
+<li><a href="#line-wide">Line Wide</a>: The wide ends set the edge.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#counter">Counter</a>, <a href="#bootleg">Bootleg</a></p>
+<h2 id="pin-and-pull">Pin and Pull</h2>
+<p>Covered linemen pin their man inside and uncovered linemen pull to lead outside.</p>
+<p><strong>The Blocking Idea</strong></p>
+<p>Defenders who reach hard to the outside are pinned in.</p>
+<p><em>Also called G Sweep, Buck Sweep.</em></p>
+<p><strong>Pair It With</strong></p>
+<p><a href="#outside-zone">Outside Zone</a>, <a href="#counter">Counter</a></p>
+<h2 id="draw">Draw</h2>
+<p>The line pass sets, the back takes a delayed handoff and runs behind the rush.</p>
+<p><strong>The Blocking Idea</strong></p>
+<p>An upfield pass rush and linebackers who drop to their zones.</p>
+<p><em>Also called Delay, Lead Draw.</em></p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#cover-0">Cover 0</a>: Rushers run past the delayed handoff.</li>
+<li><a href="#drop-8">Drop 8</a>: Eight drop, the box is empty.</li>
+<li><a href="#fire-zone">Fire Zone</a>: Five rushers run past the handoff.</li>
+<li><a href="#double-a-mug">Double A Mug</a>: If they drop, the draw is there.</li>
+<li><a href="#cross-dog">Cross Dog</a>: The draw hits where they left.</li>
+<li><a href="#3-4-okie">3-4 Okie</a>: The linemen sit and read.</li>
+<li><a href="#wide-9">Wide 9</a>: The ends rush upfield past the handoff.</li>
+<li><a href="#dime">Dime</a>: Six defensive backs, the box is empty.</li>
+<li><a href="#tex-stunt">TEX Stunt</a>: The rushers run past the handoff.</li>
+<li><a href="#interior-twist">Interior Twist</a>: The draw goes up the middle the twist opened.</li>
+<li><a href="#line-wide">Line Wide</a>: The rush runs wide past the handoff.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#rb-screen">RB Screen</a>, <a href="#four-verticals">Four Verticals</a></p>
+<h2 id="qb-draw">QB Draw</h2>
+<p>The quarterback shows pass, then runs it himself behind the line.</p>
+<p><strong>The Blocking Idea</strong></p>
+<p>Man coverage turns its back to the quarterback, and a drop of eight leaves the middle empty.</p>
+<p><strong>Best Against</strong></p>
+<ul>
+<li><a href="#cover-1">Cover 1</a>: Man defenders turn their backs to the quarterback.</li>
+<li><a href="#cover-2">Cover 2</a>: The linebackers drop and the middle opens.</li>
+<li><a href="#cover-2-man">Cover 2 Man</a>: The underneath defenders have their backs to the quarterback.</li>
+<li><a href="#drop-8">Drop 8</a>: Nobody is left to tackle the quarterback.</li>
+<li><a href="#dime">Dime</a>: The middle is open.</li>
+</ul>
+<p><strong>What Takes It Away</strong></p>
+<ul>
+<li><a href="#cover-1-spy">Cover 1 Spy</a>: The spy mirrors the quarterback.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#rb-screen">RB Screen</a>, <a href="#four-verticals">Four Verticals</a></p>
+<h2 id="zone-read">Zone Read</h2>
+<p>Inside zone where the quarterback reads the backside end and keeps it if the end crashes.</p>
+<p><strong>The Blocking Idea</strong></p>
+<p>The unblocked end: he cannot take both the back and the quarterback.</p>
+<p><em>Also called Bash.</em></p>
+<p><strong>What Takes It Away</strong></p>
+<ul>
+<li><a href="#cover-1-spy">Cover 1 Spy</a>: The spy takes the keep.</li>
+</ul>
+<p><strong>Pair It With</strong></p>
+<p><a href="#inside-zone">Inside Zone</a>, <a href="#rpo-screen">RPO Screen</a></p>
+<h2 id="power-read">Power Read</h2>
+<p>Power blocking with the quarterback reading the end: give the sweep or keep it inside.</p>
+<p><strong>The Blocking Idea</strong></p>
+<p>An end who squeezes or spills.</p>
+<p><strong>Pair It With</strong></p>
+<p><a href="#power">Power</a>, <a href="#zone-read">Zone Read</a></p>
+<h2 id="speed-option">Speed Option</h2>
+<p>The quarterback attacks the edge and pitches off the end man on the line.</p>
+<p><strong>The Blocking Idea</strong></p>
+<p>The pitch key: whoever he takes, the other runs.</p>
+<p><strong>Pair It With</strong></p>
+<p><a href="#bootleg">Bootleg</a>, <a href="#zone-read">Zone Read</a></p>
+<h2 id="jet-sweep">Jet Sweep</h2>
+<p>A receiver in full speed motion takes the handoff around the edge.</p>
+<p><strong>The Blocking Idea</strong></p>
+<p>Horizontal speed outflanks a defense that has not adjusted to the motion.</p>
+<p><em>Also called End Around.</em></p>
+<p><strong>Pair It With</strong></p>
+<p><a href="#inside-zone">Inside Zone</a>, <a href="#counter">Counter</a></p>
+<h2 id="qb-sneak">QB Sneak</h2>
+<p>The quarterback follows the center&#39;s wedge for a yard.</p>
+<p><strong>The Blocking Idea</strong></p>
+<p>A short-yardage push where the defense has no extra gap to fill.</p>
+<p><em>Also called Wedge.</em></p>
+<p><strong>Pair It With</strong></p>
+<p><a href="#play-action-quick">Play-Action Quick</a></p>
+<h1 id="offensive-habits">Offensive Habits</h1>
+<h2 id="heavy-inside-zone">Heavy Inside Zone</h2>
+<p>Inside zone and duo on most early downs.</p>
+<p><strong>How a Defense Answers It</strong></p>
+<ul>
+<li><a href="#tite">Tite</a>: The four-i techniques close the B gaps and the cutback.</li>
+<li><a href="#line-slant">Line Slant</a>: A slant wrecks the zone landmarks before the double teams form.</li>
+<li><a href="#bear">Bear</a>: Covers the center and both guards so nobody climbs.</li>
+<li><a href="#cover-3-buzz">Cover 3 Buzz</a>: An extra fitter in the box from the safety.</li>
+</ul>
+<h2 id="outside-zone-team">Outside Zone Team</h2>
+<p>Stretch and wide zone, with bootlegs off it.</p>
+<p><strong>How a Defense Answers It</strong></p>
+<ul>
+<li><a href="#4-3-over">4-3 Over</a>: A three technique to the strength cannot be reached.</li>
+<li><a href="#wide-9">Wide 9</a>: Wide ends set a hard edge.</li>
+<li><a href="#cover-3-match">Cover 3 Match</a>: Boot-aware coverage that plays the flat and the crosser.</li>
+<li><a href="#line-slant">Line Slant</a>: Slant to the play side and beat the reach.</li>
+</ul>
+<h2 id="power-and-counter-team">Power and Counter Team</h2>
+<p>Pullers and down blocks: power, counter, trap.</p>
+<p><strong>How a Defense Answers It</strong></p>
+<ul>
+<li><a href="#bear">Bear</a>: Covered guards cannot pull cleanly and down blocks have no angle.</li>
+<li><a href="#line-pinch">Line Pinch</a>: Pinch the gaps so the down blocks miss.</li>
+<li><a href="#cover-1-robber">Cover 1 Robber</a>: A free hitter who reads the pulling guard.</li>
+<li>Crash the Box: More men in the box than they have blockers.</li>
+</ul>
+<h2 id="running-quarterback">Running Quarterback</h2>
+<p>Zone read, power read, designed quarterback runs.</p>
+<p><strong>How a Defense Answers It</strong></p>
+<ul>
+<li><a href="#cover-1-spy">Cover 1 Spy</a>: A defender who mirrors the quarterback.</li>
+<li>Spy: Spy him and take away the keep.</li>
+<li><a href="#zero-blitz">Zero Blitz</a>: More defenders than the offense has reads.</li>
+<li><a href="#cover-1-robber">Cover 1 Robber</a>: A free player to fit the quarterback.</li>
+</ul>
+<h2 id="rpo-offense">RPO Offense</h2>
+<p>Runs with quick throws attached on most early downs.</p>
+<p><strong>How a Defense Answers It</strong></p>
+<ul>
+<li><a href="#quarters">Quarters</a>: The safety helps on the glance while the box fits the run.</li>
+<li><a href="#cover-1">Cover 1</a>: Man coverage gives the quarterback no conflict defender to read.</li>
+<li><a href="#sim-pressure">Sim Pressure</a>: Drop into the throwing window the RPO is built on.</li>
+<li><a href="#palms">Palms</a>: Traps the quick throw outside.</li>
+</ul>
+<h2 id="quick-game">Quick Game</h2>
+<p>Slants, hitches and sticks with the ball out in three steps.</p>
+<p><strong>How a Defense Answers It</strong></p>
+<ul>
+<li>Press: Press breaks the timing.</li>
+<li><a href="#cover-2">Cover 2</a>: Squatting corners take the outs and flats.</li>
+<li><a href="#cover-2-man">Cover 2 Man</a>: Trail man smothers the short throws.</li>
+<li><a href="#tampa-2">Tampa 2</a>: Linebackers in the throwing lanes.</li>
+</ul>
+<h2 id="crossers-and-mesh">Crossers and Mesh</h2>
+<p>Mesh, shallow, drive: crossers at five to twelve yards.</p>
+<p><strong>How a Defense Answers It</strong></p>
+<ul>
+<li><a href="#cover-1-robber">Cover 1 Robber</a>: The robber sits where the crossers meet.</li>
+<li><a href="#cover-2">Cover 2</a>: Zone with collision on the crossers, no rubs to win.</li>
+<li><a href="#double-a-mug">Double A Mug</a>: Pressure up the middle before the crossers develop.</li>
+<li><a href="#drop-8">Drop 8</a>: Crowd the middle with droppers.</li>
+</ul>
+<h2 id="screens">Screens</h2>
+<p>Bubble, tunnel and back screens.</p>
+<p><strong>How a Defense Answers It</strong></p>
+<ul>
+<li><a href="#sim-pressure">Sim Pressure</a>: A dropping lineman sits in the screen lane.</li>
+<li><a href="#cover-2">Cover 2</a>: Squatting corners are already in the flat.</li>
+<li><a href="#fire-zone">Fire Zone</a>: A dropper in the alley.</li>
+<li>Honor the Pass: Keep the linebackers home and rally.</li>
+</ul>
+<h2 id="play-action-shots">Play-Action Shots</h2>
+<p>Run fakes with deep throws, often from heavy sets.</p>
+<p><strong>How a Defense Answers It</strong></p>
+<ul>
+<li><a href="#cover-2">Cover 2</a>: Two deep safeties who do not fit the run first.</li>
+<li>Honor the Pass: Keep the linebackers and safeties honest on the fake.</li>
+<li>Play Deep: Keep the safeties deeper than the fake can pull them.</li>
+<li><a href="#edge-pressure">Edge Pressure</a>: Pressure the boot side before the shot develops.</li>
+</ul>
+<h2 id="vertical-passing">Vertical Passing</h2>
+<p>Four verticals and deep shots.</p>
+<p><strong>How a Defense Answers It</strong></p>
+<ul>
+<li><a href="#quarters">Quarters</a>: Four deep defenders for four verticals.</li>
+<li><a href="#cover-3-match">Cover 3 Match</a>: Seam defenders carry the verticals.</li>
+<li><a href="#tampa-2">Tampa 2</a>: The Mike carries the inside seam.</li>
+<li><a href="#zero-blitz">Zero Blitz</a>: Get home before the routes develop.</li>
+</ul>
+<h2 id="one-dominant-receiver">One Dominant Receiver</h2>
+<p>One receiver takes a big share of the targets.</p>
+<p><strong>How a Defense Answers It</strong></p>
+<ul>
+<li>Bracket: A corner under and a safety over him.</li>
+<li><a href="#cover-6">Cover 6</a>: Roll the half-field help to his side.</li>
+<li>Press: Disrupt his release.</li>
+<li><a href="#cover-2-man">Cover 2 Man</a>: Trail man with a safety over the top.</li>
+</ul>
+<h2 id="tight-end-featured">Tight End Featured</h2>
+<p>The tight end is the first read on most dropbacks.</p>
+<p><strong>How a Defense Answers It</strong></p>
+<ul>
+<li><a href="#big-nickel">Big Nickel</a>: A safety who can cover him and still fit the run.</li>
+<li><a href="#cover-1-robber">Cover 1 Robber</a>: A robber in the middle where he works.</li>
+<li><a href="#cover-3-buzz">Cover 3 Buzz</a>: A safety at the hook where he runs.</li>
+<li>Bracket: Double him.</li>
+</ul>
+<h2 id="trips-and-bunch">Trips and Bunch</h2>
+<p>Three receivers to one side, often bunched.</p>
+<p><strong>How a Defense Answers It</strong></p>
+<ul>
+<li><a href="#cover-3-match">Cover 3 Match</a>: Match rules handle the third receiver.</li>
+<li><a href="#cover-1">Cover 1</a>: Man with an in-out exchange to beat the rubs.</li>
+<li><a href="#cover-6">Cover 6</a>: Quarters to the trips side, half to the single receiver.</li>
+</ul>
+<h2 id="empty-formations">Empty Formations</h2>
+<p>Five receivers, nobody in the backfield.</p>
+<p><strong>How a Defense Answers It</strong></p>
+<ul>
+<li><a href="#zero-blitz">Zero Blitz</a>: Five blockers cannot pick up six.</li>
+<li><a href="#sim-pressure">Sim Pressure</a>: Show six and drop into the hot throws.</li>
+<li><a href="#tampa-2">Tampa 2</a>: Zone that keeps everything underneath in front.</li>
+<li>Spy: Watch for the quarterback draw.</li>
+</ul>
+<h2 id="heavy-personnel">Heavy Personnel</h2>
+<p>Two and three tight ends or a fullback on early downs.</p>
+<p><strong>How a Defense Answers It</strong></p>
+<ul>
+<li><a href="#4-3-over">4-3 Over</a>: Base front with the three technique to the strength.</li>
+<li><a href="#bear">Bear</a>: Cover every interior gap.</li>
+<li><a href="#cover-3">Cover 3</a>: Single-high with an eighth man in the box.</li>
+<li>Honor the Pass: Respect the play action off the heavy set.</li>
+</ul>
+<h2 id="up-tempo">Up-Tempo</h2>
+<p>No huddle and a quick snap.</p>
+<p><strong>How a Defense Answers It</strong></p>
+<ul>
+<li><a href="#cover-3">Cover 3</a>: A simple call nobody busts.</li>
+<li><a href="#drop-8">Drop 8</a>: Sound coverage and no blown assignments.</li>
+<li><a href="#line-slant">Line Slant</a>: A pre-set line call that needs no adjustment.</li>
+</ul>
+<h2 id="scrambling-quarterback">Scrambling Quarterback</h2>
+<p>Scrambles and extended plays.</p>
+<p><strong>How a Defense Answers It</strong></p>
+<ul>
+<li>Spy: Mirror him.</li>
+<li><a href="#cover-1-spy">Cover 1 Spy</a>: Man coverage with a spy.</li>
+<li><a href="#drop-8">Drop 8</a>: Rush lanes stay disciplined and coverage holds.</li>
+</ul>
+<h2 id="checkdown-quarterback">Checkdown Quarterback</h2>
+<p>A high share of throws to backs and short outlets.</p>
+<p><strong>How a Defense Answers It</strong></p>
+<ul>
+<li><a href="#quarters">Quarters</a>: Safeties trigger downhill on the short throws.</li>
+<li><a href="#fire-zone">Fire Zone</a>: Pressure, with droppers on the outlet.</li>
+<li><a href="#cover-3">Cover 3</a>: Zone with rally to the ball.</li>
+</ul>
+<h2 id="max-protection">Max Protection</h2>
+<p>Seven or eight blockers with two or three routes.</p>
+<p><strong>How a Defense Answers It</strong></p>
+<ul>
+<li><a href="#drop-8">Drop 8</a>: Eight in coverage against two or three routes.</li>
+<li><a href="#cover-2">Cover 2</a>: Two deep with help on every route.</li>
+<li>Bracket: Double the best of the few receivers.</li>
+</ul>
+<h2 id="draws-on-passing-downs">Draws on Passing Downs</h2>
+<p>Draws and delays on third and long.</p>
+<p><strong>How a Defense Answers It</strong></p>
+<ul>
+<li><a href="#line-pinch">Line Pinch</a>: Tight rush lanes close the draw.</li>
+<li>Spy: A defender reads the back.</li>
+<li><a href="#4-3-over">4-3 Over</a>: Keep a lineman inside, not a wide rush.</li>
+</ul>
+<h2 id="heavy-motion">Heavy Motion</h2>
+<p>Motion before most snaps, often jet motion.</p>
+<p><strong>How a Defense Answers It</strong></p>
+<ul>
+<li><a href="#cover-3">Cover 3</a>: Rotate with the motion instead of chasing it.</li>
+<li><a href="#cover-1">Cover 1</a>: Man coverage tells nothing new when the motion moves.</li>
+<li><a href="#quarters">Quarters</a>: Match rules adjust without a check.</li>
+</ul>
+<h1 id="situations">Situations</h1>
+<h2 id="beating-the-blitz">Beating the Blitz</h2>
+<p><strong>When</strong></p>
+<p>They bring five or more.</p>
+<p><strong>What to Do</strong></p>
+<p>Get the ball out hot, screen it behind the rush, run the draw, or keep everyone in and take one shot.</p>
+<p><strong>Concepts</strong></p>
+<p><a href="#slant-flat">Slant Flat</a>, <a href="#double-slants">Double Slants</a>, <a href="#rb-screen">RB Screen</a>, <a href="#draw">Draw</a>, <a href="#play-action-shot">Play-Action Shot</a></p>
+<h2 id="beating-press-man">Beating Press Man</h2>
+<p><strong>When</strong></p>
+<p>Corners are up on the line in man.</p>
+<p><strong>What to Do</strong></p>
+<p>Use stacks, bunch and motion for a free release, and throw slants, fades and the back shoulder.</p>
+<p><strong>Concepts</strong></p>
+<p><a href="#double-slants">Double Slants</a>, <a href="#fade-out">Fade Out</a>, <a href="#mesh">Mesh</a>, <a href="#switch-verticals">Switch Verticals</a></p>
+<h2 id="beating-off-coverage">Beating Off Coverage</h2>
+<p><strong>When</strong></p>
+<p>Corners give a big cushion.</p>
+<p><strong>What to Do</strong></p>
+<p>Take the cushion: hitches, quick outs, comebacks and the bubble.</p>
+<p><strong>Concepts</strong></p>
+<p><a href="#all-hitch">All Hitch</a>, <a href="#quick-outs">Quick Outs</a>, <a href="#outs-and-comebacks">Outs and Comebacks</a>, <a href="#bubble-screen">Bubble Screen</a></p>
+<h2 id="beating-two-high-shells">Beating Two-High Shells</h2>
+<p><strong>When</strong></p>
+<p>Two safeties deep before the snap.</p>
+<p><strong>What to Do</strong></p>
+<p>Run the ball into the lighter box, attack the middle between the safeties, and use play action against safeties who fit the run.</p>
+<p><strong>Concepts</strong></p>
+<p><a href="#inside-zone">Inside Zone</a>, <a href="#duo">Duo</a>, <a href="#dagger">Dagger</a>, <a href="#mills">Mills</a>, <a href="#play-action-post-dig">Play-Action Post Dig</a></p>
+<h2 id="beating-single-high">Beating Single-High</h2>
+<p><strong>When</strong></p>
+<p>One safety deep in the middle.</p>
+<p><strong>What to Do</strong></p>
+<p>Put two seams on the safety, high-low the flat defender, and cross it deep under the thirds.</p>
+<p><strong>Concepts</strong></p>
+<p><a href="#four-verticals">Four Verticals</a>, <a href="#curl-flat">Curl Flat</a>, <a href="#y-cross">Y-Cross</a>, <a href="#post-wheel">Post Wheel</a></p>
+<h2 id="beating-disguise">Beating Disguise</h2>
+<p><strong>When</strong></p>
+<p>They rotate the safeties after the snap.</p>
+<p><strong>What to Do</strong></p>
+<p>Motion to force their hand, call concepts that work against either shell, and give receivers option routes.</p>
+<p><strong>Concepts</strong></p>
+<p><a href="#option-routes">Option Routes</a>, <a href="#stick">Stick</a>, <a href="#flood">Flood</a></p>
+<h2 id="attacking-a-slow-linebacker">Attacking a Slow Linebacker</h2>
+<p><strong>When</strong></p>
+<p>A linebacker has to cover a back or tight end.</p>
+<p><strong>What to Do</strong></p>
+<p>Run the Texas, the wheel or an option route at him.</p>
+<p><strong>Concepts</strong></p>
+<p><a href="#texas">Texas</a>, <a href="#post-wheel">Post Wheel</a>, <a href="#option-routes">Option Routes</a></p>
+<h2 id="attacking-a-weak-corner">Attacking a Weak Corner</h2>
+<p><strong>When</strong></p>
+<p>One corner is clearly the weakest cover man.</p>
+<p><strong>What to Do</strong></p>
+<p>Isolate him: trips to the other side and the single receiver on him.</p>
+<p><strong>Concepts</strong></p>
+<p><a href="#fade-out">Fade Out</a>, <a href="#double-moves">Double Moves</a>, <a href="#outs-and-comebacks">Outs and Comebacks</a></p>
+<h2 id="attacking-an-aggressive-safety">Attacking an Aggressive Safety</h2>
+<p><strong>When</strong></p>
+<p>A safety comes downhill fast on run fakes and short routes.</p>
+<p><strong>What to Do</strong></p>
+<p>Play-action posts and double moves behind him.</p>
+<p><strong>Concepts</strong></p>
+<p><a href="#play-action-post-dig">Play-Action Post Dig</a>, <a href="#mills">Mills</a>, <a href="#double-moves">Double Moves</a></p>
+<h2 id="run-at-a-light-box">Run at a Light Box</h2>
+<p><strong>When</strong></p>
+<p>Fewer defenders in the box than you have blockers.</p>
+<p><strong>What to Do</strong></p>
+<p>Hand it off: inside zone, duo and power win on numbers.</p>
+<p><strong>Concepts</strong></p>
+<p><a href="#inside-zone">Inside Zone</a>, <a href="#duo">Duo</a>, <a href="#power">Power</a></p>
+<h2 id="punish-fast-flow">Punish Fast Flow</h2>
+<p><strong>When</strong></p>
+<p>Linebackers flow hard to the first step.</p>
+<p><strong>What to Do</strong></p>
+<p>Counter, split zone and the bootleg send the ball back where they left.</p>
+<p><strong>Concepts</strong></p>
+<p><a href="#counter">Counter</a>, <a href="#split-zone">Split Zone</a>, <a href="#bootleg">Bootleg</a></p>
+<h2 id="punish-penetration">Punish Penetration</h2>
+<p><strong>When</strong></p>
+<p>Interior linemen get upfield on every snap.</p>
+<p><strong>What to Do</strong></p>
+<p>Trap them, draw it underneath them, and screen it behind them.</p>
+<p><strong>Concepts</strong></p>
+<p><a href="#trap">Trap</a>, <a href="#draw">Draw</a>, <a href="#rb-screen">RB Screen</a></p>
+
+<footer class="site">Source: <a href="concepts.md">concepts.md</a> (plain Markdown, the version to hand to an assistant). Do or Dynasty is not affiliated with, endorsed by, or licensed by any league, team or player.</footer>
+</main>
+</div>
+</body>
+</html>

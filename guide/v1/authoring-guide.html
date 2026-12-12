@@ -3,125 +3,102 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Make Your Own · Do or Dynasty</title>
+<title>Make Your Own · Do or Dynasty Guides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root { color-scheme: light dark; --fg: #1b1b1b; --bg: #fbfaf7; --muted: #666; --line: #ddd; --code: #f1efe9; --link: #0b57d0; }
-@media (prefers-color-scheme: dark) { :root { --fg: #e6e2da; --bg: #15161a; --muted: #9a9a9a; --line: #333; --code: #22242a; --link: #8ab4f8; } }
-html { background: var(--bg); color: var(--fg); }
-body { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
-a { color: var(--link); }
-h1, h2, h3 { line-height: 1.25; margin-top: 1.6em; }
-code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+:root { color-scheme: dark; --fg: #e6e2da; --fg2: #b9b5ad; --bg: #121317; --panel: #17181d; --muted: #8b8b8b; --line: #2a2c33; --code: #1e2026; --link: #8ab4f8; --hi: #23252c; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+header.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 28px; height: 56px; padding: 0 24px; background: #0d0e11; border-bottom: 1px solid var(--line); }
+header.top .brand { font-weight: 700; letter-spacing: 0.12em; color: var(--fg); white-space: nowrap; }
+header.top nav { display: flex; gap: 4px; height: 100%; }
+header.top nav a { display: flex; align-items: center; padding: 0 14px; color: var(--fg2); font-size: 0.82em; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; border-bottom: 2px solid transparent; }
+header.top nav a:hover { color: var(--fg); text-decoration: none; }
+header.top nav a.on { color: var(--fg); border-bottom-color: var(--fg); }
+.wrap { display: grid; grid-template-columns: 280px minmax(0, 1fr); }
+aside.toc { position: sticky; top: 56px; height: calc(100vh - 56px); overflow-y: auto; padding: 18px 0 40px; background: var(--panel); border-right: 1px solid var(--line); font-size: 0.9em; }
+aside.toc ul { list-style: none; margin: 0; padding: 0; }
+aside.toc a { display: block; padding: 4px 20px; color: var(--fg2); }
+aside.toc a:hover { background: var(--hi); color: var(--fg); text-decoration: none; }
+aside.toc a.on { color: var(--fg); background: var(--hi); }
+aside.toc .l1 > a { font-weight: 600; color: var(--fg); margin-top: 8px; }
+aside.toc .l2 > a { padding-left: 34px; }
+aside.toc .l3 > a { padding-left: 48px; font-size: 0.95em; }
+main { max-width: 900px; padding: 24px 40px 80px; }
+main h1, main h2, main h3 { line-height: 1.25; scroll-margin-top: 72px; }
+main h1 { margin-top: 1.8em; padding-top: 0.6em; border-top: 1px solid var(--line); }
+main h1:first-child { margin-top: 0.4em; padding-top: 0; border-top: none; }
+code, pre { font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
 pre { background: var(--code); padding: 12px 14px; overflow-x: auto; border-radius: 6px; border: 1px solid var(--line); white-space: pre-wrap; word-break: break-word; }
 code { background: var(--code); padding: 1px 4px; border-radius: 3px; }
 pre code { background: none; padding: 0; }
 table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 0.95em; }
 th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
 blockquote { border-left: 3px solid var(--line); margin: 1em 0; padding: 0 1em; color: var(--muted); }
-nav.site { font-size: 0.9em; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 8px; }
-nav.site a { margin-right: 12px; }
-footer.site { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 0.85em; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 24px; }
+.cards a { display: block; padding: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; color: var(--fg2); }
+.cards a:hover { border-color: var(--fg2); text-decoration: none; }
+.cards b { display: block; color: var(--fg); letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.85em; margin-bottom: 6px; }
+footer.site { margin-top: 56px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 0.85em; color: var(--muted); }
+@media (max-width: 800px) { .wrap { grid-template-columns: 1fr; } aside.toc { position: static; height: auto; max-height: 40vh; } main { padding: 20px 16px 64px; } header.top { gap: 12px; padding: 0 12px; } header.top .brand { display: none; } }
 </style>
 </head>
 <body>
-<nav class="site"><a href="index.html">Overview</a><a href="authoring-guide.html">Make Your Own</a><a href="roster-format.html">Roster format</a><a href="draft-class-format.html">Draft-class format</a><a href="skins-format.html">Skins format</a><a href="validation-glossary.html">Validation glossary</a></nav>
+<header class="top"><a class="brand" href="index.html">DO OR DYNASTY</a><nav><a href="manual.html">Manual</a><a href="customization.html" class="on">Customization</a><a href="concepts.html">Concept Guide</a></nav></header>
+<div class="wrap">
+<aside class="toc"><ul><li class="l1"><a href="customization.html">Overview</a></li><li class="l1"><a href="authoring-guide.html" class="on">Make Your Own</a></li><li class="l2"><a href="authoring-guide.html#what-you-can-import">What You Can Import</a></li><li class="l2"><a href="authoring-guide.html#prompts">Prompts</a></li><li class="l3"><a href="authoring-guide.html#roster">Roster</a></li><li class="l3"><a href="authoring-guide.html#draft-class">Draft Class</a></li><li class="l3"><a href="authoring-guide.html#faces">Faces</a></li><li class="l3"><a href="authoring-guide.html#logos">Logos</a></li><li class="l3"><a href="authoring-guide.html#fields">Fields</a></li><li class="l1"><a href="roster-format.html">Roster Format</a></li><li class="l1"><a href="draft-class-format.html">Draft Class Format</a></li><li class="l1"><a href="skins-format.html">Skins Format</a></li><li class="l1"><a href="validation-glossary.html">Validation Glossary</a></li></ul></aside>
 <main>
-<h1>Make Your Own</h1>
-<p>Do or Dynasty ships with a fictional league. Everything below is a file you make yourself
-and load from your own disk. The prompts at the end of this page ask an assistant to build
-each file for you; the same prompts are in the game under <strong>New Game → Make Your Own → Copy</strong>.</p>
-<h2>What You Can Import</h2>
+<h1 id="make-your-own">Make Your Own</h1>
+<p>Build your own league, draft classes and art, then load them from disk. Paste a prompt below
+into any assistant, say what you want on the line after it, and load what comes back. The same
+prompts are in the game under <strong>New Game → Make Your Own → Copy</strong>.</p>
+<h2 id="what-you-can-import">What You Can Import</h2>
 <table>
 <thead>
 <tr>
 <th>File</th>
-<th>What it is</th>
-<th>Loads at</th>
+<th>What it holds</th>
+<th>Load it at</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>Roster <code>.json</code></td>
-<td>The league: teams, players, staff, owners, history</td>
-<td>New Game → Roster → Load .json File</td>
+<td>Teams, owners, players, free agents, staff, history, Hall of Fame, pick trades</td>
+<td>New Game → Roster</td>
 </tr>
 <tr>
 <td>Draft class <code>.json</code></td>
-<td>One or more future draft classes</td>
-<td>New Game → Draft Classes, or Scouting → Draft Class during a career</td>
+<td>Future draft classes and their prospects</td>
+<td>New Game → Draft Classes, or Scouting → Draft Class</td>
 </tr>
 <tr>
 <td>Faces <code>.zip</code></td>
-<td>Faces for players, prospects, coaches and owners</td>
+<td>256×256 WebP faces for players, prospects, staff and owners</td>
 <td>New Game → Faces, Logos, and Fields, or Settings → Skins Packages</td>
 </tr>
 <tr>
-<td>Logo pack <code>.zip</code></td>
-<td>A team mark per slot</td>
-<td>Same places as faces</td>
+<td>Logos <code>.zip</code></td>
+<td>A 512×512 transparent WebP mark per team</td>
+<td>Same as faces</td>
 </tr>
 <tr>
-<td>Field pack <code>.zip</code></td>
-<td>A home-field image per slot</td>
-<td>Same places as faces</td>
+<td>Fields <code>.zip</code></td>
+<td>A top-down 2400×1067 WebP field per team</td>
+<td>Same as faces</td>
 </tr>
 </tbody></table>
-<p>Every load shows a report: errors block the file and say what to fix, warnings say what the
-game filled in. Faces, logos and fields can be separate packs or one zip, and packs stack.</p>
-<h2>What a Roster File Can Include</h2>
-<p>Only <code>formatVersion</code> is required. Everything else is optional, and the game generates
-whatever a file leaves out.</p>
-<ul>
-<li><code>meta</code>: title, author, the first season&#39;s year, notes, mascot names on or off</li>
-<li><code>teams</code>: per team, city, nickname, abbreviation, colors, market size, fan loyalty, media
-intensity, conference, division, and the owner (name, personality, patience)</li>
-<li><code>players</code>: name, team, position, overall, potential, age or birth year, jersey, college,
-attributes, traits, draft (year, round, pick, team) or undrafted, contract, career stats,
-injury history, awards and tendencies</li>
-<li><code>freeAgents</code>: the free-agent pool, with the same fields as players</li>
-<li><code>staff</code>: name, team, role, age, personality, traits, backstory, scheme preferences,
-accomplishments, career record and mentor</li>
-<li><code>history</code>: league champions and runners-up by season</li>
-<li><code>legacy</code>: Hall of Fame coaches and executives from before the first season</li>
-<li><code>hallOfFame</code>: Hall of Fame players, in the league hall and the club halls</li>
-<li><code>draftPickTrades</code>: who owns which future draft pick</li>
-<li><code>conferences</code>: your league&#39;s conference names</li>
-<li><code>draftClasses</code>: custom draft classes, the same as a draft class file</li>
-</ul>
-<h2>What a Draft Class File Can Include</h2>
-<ul>
-<li><code>draftClasses</code>: one entry per draft year, each with a year, an optional title, author and
-notes, and its prospects</li>
-<li>Each prospect: name, position, overall, potential, age, jersey, college, college size,
-attributes, traits, measurements (height, weight, wingspan, hand size), projected round,
-a storyline (blurb, headline, tags, weight) and tendencies</li>
-</ul>
-<h2>What a Faces Pack Can Include</h2>
-<ul>
-<li><code>manifest.json</code> at the top of the zip: title, author, the roster it was made for, notes</li>
-<li><code>players</code>: name, team, position and image, for rostered players, free agents and draft
-prospects</li>
-<li><code>staff</code>: name, team, role and image</li>
-<li><code>owners</code>: name, team and image</li>
-<li>The images, square WebP at 256×256, in <code>faces/</code>, <code>staff/</code> and <code>owners/</code></li>
-</ul>
-<h2>What a Logo Pack Can Include</h2>
-<ul>
-<li><code>manifest.json</code> at the top of the zip: title, author, the roster it was made for, notes</li>
-<li><code>teams</code>: one team id and image per team</li>
-<li>The images, WebP with a transparent background at 512×512, in <code>logos/</code></li>
-</ul>
-<h2>What a Field Pack Can Include</h2>
-<ul>
-<li><code>manifest.json</code> at the top of the zip: title, author, the roster it was made for, notes</li>
-<li><code>fields</code>: one team id and image per team, with optional left, right, top and bottom trims</li>
-<li>The images, top-down WebP fields at about 2400×1067, end line to end line, in <code>fields/</code></li>
-</ul>
-<h2>Prompts</h2>
-<p>Paste a prompt into any assistant, describe what you want on the line after it, and load
-what comes back. The faces and logos prompts have the assistant find the images and build
-the whole zip, which needs an assistant that can search the web and run code. The fields
-prompt has it draw each field, because usable photos of real fields almost never exist.</p>
-<h3>Roster</h3>
+<p>Only <code>formatVersion</code> is required in a roster; the game generates anything a file leaves out.
+Every load shows a report: errors block the file and say what to fix, warnings say what the
+game filled in. Packs stack. The full field lists are in the
+<a href="roster-format.html">Roster</a>, <a href="draft-class-format.html">Draft Class</a> and <a href="skins-format.html">Skins</a>
+references, and every report code is in the <a href="validation-glossary.html">Validation Glossary</a>.</p>
+<h2 id="prompts">Prompts</h2>
+<p>The faces and logos prompts need an assistant that can search the web and run code; the fields
+prompt has it draw each field.</p>
+<h3 id="roster">Roster</h3>
 <!-- prompt:roster -->
 <pre><code class="language-text">You are building a complete league roster file for the football management game Do or Dynasty. Output ONLY a JSON object, no prose, no markdown fences.
 
@@ -157,7 +134,7 @@ The user will describe the type of roster they want below and should include any
 </code></pre>
 <!-- /prompt:roster -->
 
-<h3>Draft Class</h3>
+<h3 id="draft-class">Draft Class</h3>
 <!-- prompt:draft-class -->
 <pre><code class="language-text">You are building a draft-class file for the football management game Do or Dynasty. Output ONLY a JSON object, no prose, no markdown fences.
 
@@ -181,7 +158,7 @@ The user will describe the type of draft class they want below and should includ
 </code></pre>
 <!-- /prompt:draft-class -->
 
-<h3>Faces</h3>
+<h3 id="faces">Faces</h3>
 <!-- prompt:faces -->
 <pre><code class="language-text">You are building a complete faces pack for the football management game Do or Dynasty: a .zip file the game loads as it is, holding manifest.json and every image. You find the images, prepare them and build the zip yourself.
 
@@ -206,7 +183,7 @@ The user will describe the faces pack they want below and should include any rel
 </code></pre>
 <!-- /prompt:faces -->
 
-<h3>Logos</h3>
+<h3 id="logos">Logos</h3>
 <!-- prompt:logos -->
 <pre><code class="language-text">You are building a complete team logo pack for the football management game Do or Dynasty: a .zip file the game loads as it is, holding manifest.json and every image. You find or draw the images, prepare them and build the zip yourself.
 
@@ -229,7 +206,7 @@ The user will describe the logo pack they want below and should include any rele
 </code></pre>
 <!-- /prompt:logos -->
 
-<h3>Fields</h3>
+<h3 id="fields">Fields</h3>
 <!-- prompt:fields -->
 <pre><code class="language-text">You are building a complete home field pack for the football management game Do or Dynasty: a .zip file the game loads as it is, holding manifest.json and every image. You draw the images, prepare them and build the zip yourself.
 
@@ -253,7 +230,8 @@ The user will describe the field pack they want below and should include any rel
 </code></pre>
 <!-- /prompt:fields -->
 
-</main>
 <footer class="site">Source: <a href="authoring-guide.md">authoring-guide.md</a> (plain Markdown, the version to hand to an assistant). Do or Dynasty is not affiliated with, endorsed by, or licensed by any league, team or player.</footer>
+</main>
+</div>
 </body>
 </html>

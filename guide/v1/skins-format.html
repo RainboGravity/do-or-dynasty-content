@@ -3,31 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Do or Dynasty — Skins Package Format (v1) · Do or Dynasty</title>
+<title>Skins Format · Do or Dynasty Guides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root { color-scheme: light dark; --fg: #1b1b1b; --bg: #fbfaf7; --muted: #666; --line: #ddd; --code: #f1efe9; --link: #0b57d0; }
-@media (prefers-color-scheme: dark) { :root { --fg: #e6e2da; --bg: #15161a; --muted: #9a9a9a; --line: #333; --code: #22242a; --link: #8ab4f8; } }
-html { background: var(--bg); color: var(--fg); }
-body { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
-a { color: var(--link); }
-h1, h2, h3 { line-height: 1.25; margin-top: 1.6em; }
-code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+:root { color-scheme: dark; --fg: #e6e2da; --fg2: #b9b5ad; --bg: #121317; --panel: #17181d; --muted: #8b8b8b; --line: #2a2c33; --code: #1e2026; --link: #8ab4f8; --hi: #23252c; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+header.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 28px; height: 56px; padding: 0 24px; background: #0d0e11; border-bottom: 1px solid var(--line); }
+header.top .brand { font-weight: 700; letter-spacing: 0.12em; color: var(--fg); white-space: nowrap; }
+header.top nav { display: flex; gap: 4px; height: 100%; }
+header.top nav a { display: flex; align-items: center; padding: 0 14px; color: var(--fg2); font-size: 0.82em; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; border-bottom: 2px solid transparent; }
+header.top nav a:hover { color: var(--fg); text-decoration: none; }
+header.top nav a.on { color: var(--fg); border-bottom-color: var(--fg); }
+.wrap { display: grid; grid-template-columns: 280px minmax(0, 1fr); }
+aside.toc { position: sticky; top: 56px; height: calc(100vh - 56px); overflow-y: auto; padding: 18px 0 40px; background: var(--panel); border-right: 1px solid var(--line); font-size: 0.9em; }
+aside.toc ul { list-style: none; margin: 0; padding: 0; }
+aside.toc a { display: block; padding: 4px 20px; color: var(--fg2); }
+aside.toc a:hover { background: var(--hi); color: var(--fg); text-decoration: none; }
+aside.toc a.on { color: var(--fg); background: var(--hi); }
+aside.toc .l1 > a { font-weight: 600; color: var(--fg); margin-top: 8px; }
+aside.toc .l2 > a { padding-left: 34px; }
+aside.toc .l3 > a { padding-left: 48px; font-size: 0.95em; }
+main { max-width: 900px; padding: 24px 40px 80px; }
+main h1, main h2, main h3 { line-height: 1.25; scroll-margin-top: 72px; }
+main h1 { margin-top: 1.8em; padding-top: 0.6em; border-top: 1px solid var(--line); }
+main h1:first-child { margin-top: 0.4em; padding-top: 0; border-top: none; }
+code, pre { font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
 pre { background: var(--code); padding: 12px 14px; overflow-x: auto; border-radius: 6px; border: 1px solid var(--line); white-space: pre-wrap; word-break: break-word; }
 code { background: var(--code); padding: 1px 4px; border-radius: 3px; }
 pre code { background: none; padding: 0; }
 table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 0.95em; }
 th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
 blockquote { border-left: 3px solid var(--line); margin: 1em 0; padding: 0 1em; color: var(--muted); }
-nav.site { font-size: 0.9em; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 8px; }
-nav.site a { margin-right: 12px; }
-footer.site { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 0.85em; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 24px; }
+.cards a { display: block; padding: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; color: var(--fg2); }
+.cards a:hover { border-color: var(--fg2); text-decoration: none; }
+.cards b { display: block; color: var(--fg); letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.85em; margin-bottom: 6px; }
+footer.site { margin-top: 56px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 0.85em; color: var(--muted); }
+@media (max-width: 800px) { .wrap { grid-template-columns: 1fr; } aside.toc { position: static; height: auto; max-height: 40vh; } main { padding: 20px 16px 64px; } header.top { gap: 12px; padding: 0 12px; } header.top .brand { display: none; } }
 </style>
 </head>
 <body>
-<nav class="site"><a href="index.html">Overview</a><a href="authoring-guide.html">Make Your Own</a><a href="roster-format.html">Roster format</a><a href="draft-class-format.html">Draft-class format</a><a href="skins-format.html">Skins format</a><a href="validation-glossary.html">Validation glossary</a></nav>
+<header class="top"><a class="brand" href="index.html">DO OR DYNASTY</a><nav><a href="manual.html">Manual</a><a href="customization.html" class="on">Customization</a><a href="concepts.html">Concept Guide</a></nav></header>
+<div class="wrap">
+<aside class="toc"><ul><li class="l1"><a href="customization.html">Overview</a></li><li class="l1"><a href="authoring-guide.html">Make Your Own</a></li><li class="l1"><a href="roster-format.html">Roster Format</a></li><li class="l1"><a href="draft-class-format.html">Draft Class Format</a></li><li class="l1"><a href="skins-format.html" class="on">Skins Format</a></li><li class="l2"><a href="skins-format.html#build-it-with-an-assistant">Build it with an assistant</a></li><li class="l3"><a href="skins-format.html#faces">Faces</a></li><li class="l3"><a href="skins-format.html#logos">Logos</a></li><li class="l3"><a href="skins-format.html#fields">Fields</a></li><li class="l2"><a href="skins-format.html#archive-layout">Archive layout</a></li><li class="l2"><a href="skins-format.html#manifest-json">manifest.json</a></li><li class="l2"><a href="skins-format.html#how-matching-works">How matching works</a></li><li class="l2"><a href="skins-format.html#draft-class-packs">Draft-class packs</a></li><li class="l2"><a href="skins-format.html#images">Images</a></li><li class="l2"><a href="skins-format.html#team-logos-teams">Team logos (teams)</a></li><li class="l3"><a href="skins-format.html#building-a-logo-pack">Building a logo pack</a></li><li class="l2"><a href="skins-format.html#home-fields-fields">Home fields (fields)</a></li><li class="l2"><a href="skins-format.html#sources-and-rights">Sources and rights</a></li><li class="l2"><a href="skins-format.html#building-a-pack">Building a pack</a></li><li class="l1"><a href="validation-glossary.html">Validation Glossary</a></li></ul></aside>
 <main>
-<h1>Do or Dynasty — Skins Package Format (v1)</h1>
-<p>A <strong>skins package</strong> decorates an imported roster with profile pictures — players, and
+<h1 id="do-or-dynasty-skins-package-format-v1">Do or Dynasty: Skins Package Format (v1)</h1>
+<p>A <strong>skins package</strong> decorates an imported roster with profile pictures: players, and
 optionally coaches (<code>staff</code>) and owners (<code>owners</code>). It is a plain <code>.zip</code> containing a
 manifest and WebP images. Faces show on player and staff profiles and the org chart;
 anyone without a face keeps the standard text-only look. The format is additive by
@@ -36,20 +61,20 @@ unknown sections and still loads the player faces), and <code>teams</code> (logo
 way, and future versions may add more art without breaking existing packages.</p>
 <p>Load points:</p>
 <ul>
-<li><strong>New Game</strong> — after a roster import is accepted, the flow offers a skins step.</li>
-<li><strong>Settings → Skins Package</strong> — load, replace, or remove a package on an existing save.</li>
+<li><strong>New Game</strong>: after a roster import is accepted, the flow offers a skins step.</li>
+<li><strong>Settings → Skins Package</strong>: load, replace, or remove a package on an existing save.</li>
 </ul>
 <p>The resolved face mapping is part of the save file; the images live on disk under the
 game&#39;s app-data <code>skins/</code> directory. A save opened on a machine without the package files
 simply shows the standard look until the package is re-loaded (same file → same result).</p>
-<h2>Build it with an assistant</h2>
+<h2 id="build-it-with-an-assistant">Build it with an assistant</h2>
 <p>Each prompt asks an assistant for the whole pack: a <code>.zip</code> with <code>manifest.json</code> and every
 image, ready to load. The faces and logos prompts have it find the images, which needs an
 assistant that can search the web and run code; the fields prompt has it draw each field,
 because usable photos of real fields almost never exist. Copy the prompt for the pack you
 want and describe it on the line after it (the league, the year, the people or teams). The
 rest of this page is the format reference, for building a pack by hand.</p>
-<h3>Faces</h3>
+<h3 id="faces">Faces</h3>
 <!-- prompt:faces -->
 <pre><code class="language-text">You are building a complete faces pack for the football management game Do or Dynasty: a .zip file the game loads as it is, holding manifest.json and every image. You find the images, prepare them and build the zip yourself.
 
@@ -74,7 +99,7 @@ The user will describe the faces pack they want below and should include any rel
 </code></pre>
 <!-- /prompt:faces -->
 
-<h3>Logos</h3>
+<h3 id="logos">Logos</h3>
 <!-- prompt:logos -->
 <pre><code class="language-text">You are building a complete team logo pack for the football management game Do or Dynasty: a .zip file the game loads as it is, holding manifest.json and every image. You find or draw the images, prepare them and build the zip yourself.
 
@@ -97,7 +122,7 @@ The user will describe the logo pack they want below and should include any rele
 </code></pre>
 <!-- /prompt:logos -->
 
-<h3>Fields</h3>
+<h3 id="fields">Fields</h3>
 <!-- prompt:fields -->
 <pre><code class="language-text">You are building a complete home field pack for the football management game Do or Dynasty: a .zip file the game loads as it is, holding manifest.json and every image. You draw the images, prepare them and build the zip yourself.
 
@@ -121,21 +146,21 @@ The user will describe the field pack they want below and should include any rel
 </code></pre>
 <!-- /prompt:fields -->
 
-<h2>Archive layout</h2>
+<h2 id="archive-layout">Archive layout</h2>
 <pre><code>my-skins.zip
 ├── manifest.json          (required, at the archive root)
 ├── faces/
 │   ├── joe-burrow-cin-qb.webp
 │   └── …
-├── staff/                 (optional — coach/GM faces)
+├── staff/                 (optional: coach/GM faces)
 │   └── zac-taylor-cin-hc.webp
-└── owners/                (optional — owner faces)
+└── owners/                (optional: owner faces)
     └── mike-brown-cin.webp
 </code></pre>
 <p>Image paths are manifest-declared; the folder names are a convention, not a rule.
-Only files the manifest references are ever installed — anything else in the archive is
+Only files the manifest references are ever installed: anything else in the archive is
 ignored (reported as info).</p>
-<h2>manifest.json</h2>
+<h2 id="manifest-json">manifest.json</h2>
 <pre><code class="language-jsonc">{
   &quot;formatVersion&quot;: 1,
   &quot;kind&quot;: &quot;do-or-dynasty-skins&quot;,
@@ -148,10 +173,10 @@ ignored (reported as info).</p>
   &quot;players&quot;: [
     { &quot;name&quot;: &quot;Joe Burrow&quot;, &quot;team&quot;: &quot;cin&quot;, &quot;position&quot;: &quot;QB&quot;, &quot;face&quot;: &quot;faces/joe-burrow-cin-qb.webp&quot; }
   ],
-  &quot;staff&quot;: [                            // optional — coach/GM/scout faces
+  &quot;staff&quot;: [                            // optional: coach/GM/scout faces
     { &quot;name&quot;: &quot;Zac Taylor&quot;, &quot;team&quot;: &quot;cin&quot;, &quot;role&quot;: &quot;HC&quot;, &quot;face&quot;: &quot;staff/zac-taylor-cin-hc.webp&quot; }
   ],
-  &quot;owners&quot;: [                           // optional — owner faces
+  &quot;owners&quot;: [                           // optional: owner faces
     { &quot;name&quot;: &quot;Mike Brown&quot;, &quot;team&quot;: &quot;cin&quot;, &quot;face&quot;: &quot;owners/mike-brown-cin.webp&quot; }
   ]
 }
@@ -172,7 +197,7 @@ ignored (reported as info).</p>
 <tr>
 <td><code>kind</code></td>
 <td>yes</td>
-<td>Must be exactly <code>&quot;do-or-dynasty-skins&quot;</code> — the discriminator that stops a roster zip (or any other archive) from being misread.</td>
+<td>Must be exactly <code>&quot;do-or-dynasty-skins&quot;</code>: the discriminator that stops a roster zip (or any other archive) from being misread.</td>
 </tr>
 <tr>
 <td><code>meta</code></td>
@@ -197,7 +222,7 @@ ignored (reported as info).</p>
 <tr>
 <td><code>players[].face</code></td>
 <td>yes</td>
-<td>Archive-relative image path. No <code>..</code>, no leading <code>/</code>, no drive letters, forward slashes only — violations are hard errors.</td>
+<td>Archive-relative image path. No <code>..</code>, no leading <code>/</code>, no drive letters, forward slashes only: violations are hard errors.</td>
 </tr>
 <tr>
 <td><code>staff[].name</code></td>
@@ -222,7 +247,7 @@ ignored (reported as info).</p>
 <tr>
 <td><code>owners[].name</code></td>
 <td>yes</td>
-<td>Full display name — a <strong>cross-check</strong>, see below.</td>
+<td>Full display name: a <strong>cross-check</strong>, see below.</td>
 </tr>
 <tr>
 <td><code>owners[].team</code></td>
@@ -235,40 +260,40 @@ ignored (reported as info).</p>
 <td>Archive-relative image path, same rules as player faces.</td>
 </tr>
 </tbody></table>
-<p>There are <strong>no ids</strong> in the format, on purpose — the roster format has none either.
+<p>There are <strong>no ids</strong> in the format, on purpose: the roster format has none either.
 Identity is the author-visible triple (name, team, position/role), exactly like the
 roster file itself. Owners are the exception in shape only: their identity IS the team.</p>
-<h2>How matching works</h2>
+<h2 id="how-matching-works">How matching works</h2>
 <p>Each entry is resolved against the loaded world&#39;s players in three narrowing passes:</p>
 <ol>
-<li><strong>name + team + position</strong> — the exact match.</li>
-<li><strong>name + position</strong> — catches players who changed teams after the package was made.</li>
-<li><strong>name alone</strong> — only when the name is unique in the whole player pool.</li>
+<li><strong>name + team + position</strong>: the exact match.</li>
+<li><strong>name + position</strong>: catches players who changed teams after the package was made.</li>
+<li><strong>name alone</strong>: only when the name is unique in the whole player pool.</li>
 </ol>
 <p>Names are normalized on both sides before comparison: case-insensitive, diacritics
 stripped, apostrophes and periods removed (<code>Ja&#39;Marr</code> = <code>JaMarr</code>, <code>D.J.</code> = <code>DJ</code>),
 hyphens treated as spaces (<code>Amon-Ra</code> = <code>Amon Ra</code>), and generational suffixes (<code>Jr.</code>,
 <code>III</code>, …) dropped.</p>
 <p><strong>Ambiguity is never guessed.</strong> If a pass finds two candidates (two Josh Allens), the
-entry is reported unmatched with reason <code>ambiguous</code> — fix it by adding <code>team</code> and
+entry is reported unmatched with reason <code>ambiguous</code>: fix it by adding <code>team</code> and
 <code>position</code> to the entry. The first entry to claim a player wins; later duplicates are
 reported. Unmatched entries are harmless: those players just keep the standard look.</p>
 <p>Free agents match too (passes 2–3; they have no team). Generated filler players have no
-entries and correctly stay text-only — no likeness exists.</p>
-<p><strong>Draft prospects match too</strong>, which is how a custom draft class gets faces — see
+entries and correctly stay text-only: no likeness exists.</p>
+<p><strong>Draft prospects match too</strong>, which is how a custom draft class gets faces: see
 &quot;Draft-class packs&quot; below.</p>
 <p><strong>Staff match the same way</strong>, with <code>role</code> in place of <code>position</code>: name+team+role, then
-name+role (a coach the carousel moved lands here — his face follows him), then unique
+name+role (a coach the carousel moved lands here: his face follows him), then unique
 name. Coaches sitting in the unemployed pool match like free agents. Staff hired or
 generated in later seasons have no entries and stay text-only, like draft classes.</p>
-<p><strong>Legacy legends match through the <code>staff</code> section too.</strong> Retired records — imported
-historic legends (roster spec §13e) and coaches who retire during play — join the
+<p><strong>Legacy legends match through the <code>staff</code> section too.</strong> Retired records: imported
+historic legends (roster spec §13e) and coaches who retire during play: join the
 staff candidate pool anchored at their <strong>final</strong> team (a legend&#39;s last team in the
 roster file&#39;s <code>legacy[].teams</code> list) with their primary role. Author a legend entry
 as <code>{ &quot;name&quot;: &quot;Vince Lombardi&quot;, &quot;team&quot;: &quot;was&quot;, &quot;role&quot;: &quot;HC&quot;, … }</code> and his face shows
 on the Legacy board profile. A legend with no team resolves by unique name.</p>
 <p><strong>Hall of Fame players match through the <code>players</code> section.</strong> §13m hall records
-(roster spec) join the player candidate pool anchored at their <strong>first</strong> team — the club
+(roster spec) join the player candidate pool anchored at their <strong>first</strong> team: the club
 an author lists first, which is the one a hall of famer is identified with (Rice is a
 49er, not a Seahawk). Author the entry as
 <code>{ &quot;name&quot;: &quot;Jim Brown&quot;, &quot;team&quot;: &quot;cle&quot;, &quot;position&quot;: &quot;RB&quot;, … }</code> and his portrait shows on
@@ -278,37 +303,37 @@ finished, a player&#39;s is where he starred. Passes 2 and 3 catch a differently
 entry either way.</p>
 <p><strong>Owners resolve by team</strong>, since each team has exactly one: the entry&#39;s <code>team</code> picks
 the owner, and the <code>name</code> must then match the in-game owner (same normalization). A
-mismatch means the world&#39;s owner is somebody else — the face is reported unmatched
+mismatch means the world&#39;s owner is somebody else: the face is reported unmatched
 (<code>name-mismatch</code>), never applied as a wrong likeness.</p>
 <p>Coach and owner faces are only meaningful alongside a roster that <strong>imports</strong> its staff
-(<code>staff</code> facts, spec §13d) and owners (<code>teams[].owner</code>, spec §13f) — a generated world
+(<code>staff</code> facts, spec §13d) and owners (<code>teams[].owner</code>, spec §13f): a generated world
 draws random names no author can anticipate. The published real-league roster imports both.</p>
-<h2>Draft-class packs</h2>
+<h2 id="draft-class-packs">Draft-class packs</h2>
 <p>A pack can give faces to the prospects in a <strong>custom draft class</strong>
 (see <a href="draft-class-format.html">draft-class-format.md</a>). Author the entries in
-the normal <code>players</code> section, but <strong>omit <code>team</code></strong> — a prospect isn&#39;t on a roster yet:</p>
+the normal <code>players</code> section, but <strong>omit <code>team</code></strong>: a prospect isn&#39;t on a roster yet:</p>
 <pre><code class="language-jsonc">&quot;players&quot;: [
   { &quot;name&quot;: &quot;Arch Manning&quot;, &quot;position&quot;: &quot;QB&quot;, &quot;face&quot;: &quot;faces/arch-manning-qb.webp&quot; }
 ]
 </code></pre>
 <p>They resolve on pass 2 (name + position) or pass 3 (unique name), the same route free
-agents take. Include <code>position</code> — a class has ~342 prospects and it&#39;s what keeps two
+agents take. Include <code>position</code>: a class has ~342 prospects and it&#39;s what keeps two
 similar names apart.</p>
 <p><strong>The face follows him after the draft.</strong> A prospect keeps his internal id when he&#39;s
-drafted, so once a face is claimed it stays with him for his whole career — no second
+drafted, so once a face is claimed it stays with him for his whole career: no second
 pack, no re-match.</p>
 <p>Load points for a class pack:</p>
 <ul>
-<li><strong>New Game</strong> — the skins step matches against the class you loaded at the draft-class
+<li><strong>New Game</strong>: the skins step matches against the class you loaded at the draft-class
 step (and any future years queued from the same file).</li>
-<li><strong>Settings → Skins Package</strong> — the route for a class imported mid-career: import the
+<li><strong>Settings → Skins Package</strong>: the route for a class imported mid-career: import the
 class first, then load its pack.</li>
 </ul>
 <p>⚠️ <strong>Coverage is inherently low for a class you intend to share.</strong> Prospects are college
 athletes whose team and press photos are copyrighted, so the only images a shared pack can
 carry are ones you have the rights to (see <strong>Sources and rights</strong> below). Anyone without a
 face keeps the game&#39;s generated face, which is the designed fallback.</p>
-<h2>Images</h2>
+<h2 id="images">Images</h2>
 <ul>
 <li><strong>Format: WebP</strong> (the packaged file is rendered as-is; WebP keeps a 1,200-face
 package around 10–20 MB).</li>
@@ -322,13 +347,13 @@ it automatically for profile headers.</li>
 <li>A busy background (a crowd, a stadium) or one close to the person&#39;s hair or skin
 colour is shown as a framed photo instead. Nothing breaks; it just keeps its frame.</li>
 </ul>
-<h2>Team logos (<code>teams</code>)</h2>
+<h2 id="team-logos-teams">Team logos (<code>teams</code>)</h2>
 <p>An optional section mapping team ids to logo images.</p>
 <pre><code class="language-jsonc">&quot;teams&quot;: [
   { &quot;team&quot;: &quot;cin&quot;, &quot;logo&quot;: &quot;logos/cin.webp&quot; }
 ]
 </code></pre>
-<p>Unlike a player, a team needs no matching — the id <strong>is</strong> the identity, so there is no
+<p>Unlike a player, a team needs no matching: the id <strong>is</strong> the identity, so there is no
 name to cross-check and nothing to guess. An entry for a team the league does not have is
 dropped with a warning; the rest of the package still installs.</p>
 <ul>
@@ -341,18 +366,18 @@ field, which scales to the width of the field.</li>
 <p>Where they show up: painted at midfield in the play-by-play field, in the matchup intel
 header, on the team-select screen, and as a faint watermark behind the game. Anywhere a
 team has no logo simply keeps the colored mark it has today.</p>
-<h3>Building a logo pack</h3>
+<h3 id="building-a-logo-pack">Building a logo pack</h3>
 <p>A logo pack is a zip with a <code>manifest.json</code> carrying a <code>teams</code> section (plus an empty
 <code>&quot;players&quot;: []</code>, which every manifest needs) and one image per team. Any zip tool builds one. Keep images at 512×512 with transparency,
 letterboxed rather than cropped (a logo cropped square loses the edges of the mark).</p>
-<p>A logo pack <strong>stacks</strong> with a face pack — load both; they cover different subjects.</p>
+<p>A logo pack <strong>stacks</strong> with a face pack: load both; they cover different subjects.</p>
 <p><strong>Packs load from your own disk only</strong>: <strong>New Game → skins step → Add .zip file</strong> or
 <strong>Settings → Skins Package</strong>. Do or Dynasty does not list, host or distribute any pack.
 Team marks are the part of a league&#39;s identity most likely to be a registered trademark,
 and a pack you build for your own machine is your act. If you want a league to have marks
 without that question, draw your own: a plain roundel in each team&#39;s colors with its
 abbreviation is what the game shows by default, and original art is yours to share.</p>
-<h2>Home fields (<code>fields</code>)</h2>
+<h2 id="home-fields-fields">Home fields (<code>fields</code>)</h2>
 <p>An optional section mapping team ids to a home-field image, painted as the turf in the
 play-by-play field for that team&#39;s home games.</p>
 <pre><code class="language-jsonc">&quot;fields&quot;: [
@@ -366,7 +391,7 @@ trim vertically the same way. The same rules as logos otherwise: the id is the i
 one entry per team, an unknown team is dropped with a warning. WebP, around 2400×1000. A
 photograph of a real stadium is the photographer&#39;s copyright; a field you paint or render
 yourself is yours.</p>
-<h2>Sources and rights</h2>
+<h2 id="sources-and-rights">Sources and rights</h2>
 <p>A pack you load on your own machine is your business. A pack you <strong>share</strong> is a
 publication, and every image in it needs to be one you are allowed to publish. The safe
 sources, in order:</p>
@@ -374,7 +399,7 @@ sources, in order:</p>
 <li><strong>Images you made.</strong> Your own art, renders, drawings or photographs. Always fine.</li>
 <li><strong>Public-domain images.</strong> Fine, with a note in <code>meta.notes</code> saying where they came from.</li>
 <li><strong>Wikimedia Commons images with a permissive license</strong> (CC0, CC BY, CC BY-SA). Check the
-license on each file&#39;s own Commons page — a Wikipedia article&#39;s lead image is sometimes a
+license on each file&#39;s own Commons page: a Wikipedia article&#39;s lead image is sometimes a
 non-free file used under fair use, and those may <strong>not</strong> be redistributed. Keep an
 attribution table (person, source page, author, license) in the zip as <code>ATTRIBUTION.md</code>
 and summarize it in <code>meta.notes</code>. CC BY-SA is share-alike: say so on the pack.</li>
@@ -386,13 +411,14 @@ The same goes for real team marks, for the reason given under logos.</p>
 <p>Coverage will be partial by design. The game draws a face for anyone a pack does not
 cover, so a pack that gives faces to a hundred coaches and owners and nobody else is a
 perfectly good pack.</p>
-<h2>Building a pack</h2>
+<h2 id="building-a-pack">Building a pack</h2>
 <p>The manifest is plain JSON and the images are WebP, so any scripting language and any zip
 tool will do. The one rule that matters: spell each <code>name</code> <strong>exactly as the roster file
 does</strong>, and include <code>team</code> and <code>position</code> (or <code>role</code>) so matching never has to guess. The
 game&#39;s own validator runs on load and the report names every entry it could not match.</p>
 
-</main>
 <footer class="site">Source: <a href="skins-format.md">skins-format.md</a> (plain Markdown, the version to hand to an assistant). Do or Dynasty is not affiliated with, endorsed by, or licensed by any league, team or player.</footer>
+</main>
+</div>
 </body>
 </html>

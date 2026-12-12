@@ -1,78 +1,29 @@
 # Make Your Own
 
-Do or Dynasty ships with a fictional league. Everything below is a file you make yourself
-and load from your own disk. The prompts at the end of this page ask an assistant to build
-each file for you; the same prompts are in the game under **New Game → Make Your Own → Copy**.
+Build your own league, draft classes and art, then load them from disk. Paste a prompt below
+into any assistant, say what you want on the line after it, and load what comes back. The same
+prompts are in the game under **New Game → Make Your Own → Copy**.
 
 ## What You Can Import
 
-| File | What it is | Loads at |
+| File | What it holds | Load it at |
 |---|---|---|
-| Roster `.json` | The league: teams, players, staff, owners, history | New Game → Roster → Load .json File |
-| Draft class `.json` | One or more future draft classes | New Game → Draft Classes, or Scouting → Draft Class during a career |
-| Faces `.zip` | Faces for players, prospects, coaches and owners | New Game → Faces, Logos, and Fields, or Settings → Skins Packages |
-| Logo pack `.zip` | A team mark per slot | Same places as faces |
-| Field pack `.zip` | A home-field image per slot | Same places as faces |
+| Roster `.json` | Teams, owners, players, free agents, staff, history, Hall of Fame, pick trades | New Game → Roster |
+| Draft class `.json` | Future draft classes and their prospects | New Game → Draft Classes, or Scouting → Draft Class |
+| Faces `.zip` | 256×256 WebP faces for players, prospects, staff and owners | New Game → Faces, Logos, and Fields, or Settings → Skins Packages |
+| Logos `.zip` | A 512×512 transparent WebP mark per team | Same as faces |
+| Fields `.zip` | A top-down 2400×1067 WebP field per team | Same as faces |
 
+Only `formatVersion` is required in a roster; the game generates anything a file leaves out.
 Every load shows a report: errors block the file and say what to fix, warnings say what the
-game filled in. Faces, logos and fields can be separate packs or one zip, and packs stack.
-
-## What a Roster File Can Include
-
-Only `formatVersion` is required. Everything else is optional, and the game generates
-whatever a file leaves out.
-
-- `meta`: title, author, the first season's year, notes, mascot names on or off
-- `teams`: per team, city, nickname, abbreviation, colors, market size, fan loyalty, media
-  intensity, conference, division, and the owner (name, personality, patience)
-- `players`: name, team, position, overall, potential, age or birth year, jersey, college,
-  attributes, traits, draft (year, round, pick, team) or undrafted, contract, career stats,
-  injury history, awards and tendencies
-- `freeAgents`: the free-agent pool, with the same fields as players
-- `staff`: name, team, role, age, personality, traits, backstory, scheme preferences,
-  accomplishments, career record and mentor
-- `history`: league champions and runners-up by season
-- `legacy`: Hall of Fame coaches and executives from before the first season
-- `hallOfFame`: Hall of Fame players, in the league hall and the club halls
-- `draftPickTrades`: who owns which future draft pick
-- `conferences`: your league's conference names
-- `draftClasses`: custom draft classes, the same as a draft class file
-
-## What a Draft Class File Can Include
-
-- `draftClasses`: one entry per draft year, each with a year, an optional title, author and
-  notes, and its prospects
-- Each prospect: name, position, overall, potential, age, jersey, college, college size,
-  attributes, traits, measurements (height, weight, wingspan, hand size), projected round,
-  a storyline (blurb, headline, tags, weight) and tendencies
-
-## What a Faces Pack Can Include
-
-- `manifest.json` at the top of the zip: title, author, the roster it was made for, notes
-- `players`: name, team, position and image, for rostered players, free agents and draft
-  prospects
-- `staff`: name, team, role and image
-- `owners`: name, team and image
-- The images, square WebP at 256×256, in `faces/`, `staff/` and `owners/`
-
-## What a Logo Pack Can Include
-
-- `manifest.json` at the top of the zip: title, author, the roster it was made for, notes
-- `teams`: one team id and image per team
-- The images, WebP with a transparent background at 512×512, in `logos/`
-
-## What a Field Pack Can Include
-
-- `manifest.json` at the top of the zip: title, author, the roster it was made for, notes
-- `fields`: one team id and image per team, with optional left, right, top and bottom trims
-- The images, top-down WebP fields at about 2400×1067, end line to end line, in `fields/`
+game filled in. Packs stack. The full field lists are in the
+[Roster](roster-format.md), [Draft Class](draft-class-format.md) and [Skins](skins-format.md)
+references, and every report code is in the [Validation Glossary](validation-glossary.md).
 
 ## Prompts
 
-Paste a prompt into any assistant, describe what you want on the line after it, and load
-what comes back. The faces and logos prompts have the assistant find the images and build
-the whole zip, which needs an assistant that can search the web and run code. The fields
-prompt has it draw each field, because usable photos of real fields almost never exist.
+The faces and logos prompts need an assistant that can search the web and run code; the fields
+prompt has it draw each field.
 
 ### Roster
 

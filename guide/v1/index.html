@@ -3,99 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Do or Dynasty custom content · Do or Dynasty</title>
+<title>Guides · Do or Dynasty Guides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root { color-scheme: light dark; --fg: #1b1b1b; --bg: #fbfaf7; --muted: #666; --line: #ddd; --code: #f1efe9; --link: #0b57d0; }
-@media (prefers-color-scheme: dark) { :root { --fg: #e6e2da; --bg: #15161a; --muted: #9a9a9a; --line: #333; --code: #22242a; --link: #8ab4f8; } }
-html { background: var(--bg); color: var(--fg); }
-body { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
-a { color: var(--link); }
-h1, h2, h3 { line-height: 1.25; margin-top: 1.6em; }
-code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+:root { color-scheme: dark; --fg: #e6e2da; --fg2: #b9b5ad; --bg: #121317; --panel: #17181d; --muted: #8b8b8b; --line: #2a2c33; --code: #1e2026; --link: #8ab4f8; --hi: #23252c; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+header.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 28px; height: 56px; padding: 0 24px; background: #0d0e11; border-bottom: 1px solid var(--line); }
+header.top .brand { font-weight: 700; letter-spacing: 0.12em; color: var(--fg); white-space: nowrap; }
+header.top nav { display: flex; gap: 4px; height: 100%; }
+header.top nav a { display: flex; align-items: center; padding: 0 14px; color: var(--fg2); font-size: 0.82em; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; border-bottom: 2px solid transparent; }
+header.top nav a:hover { color: var(--fg); text-decoration: none; }
+header.top nav a.on { color: var(--fg); border-bottom-color: var(--fg); }
+.wrap { display: grid; grid-template-columns: 280px minmax(0, 1fr); }
+aside.toc { position: sticky; top: 56px; height: calc(100vh - 56px); overflow-y: auto; padding: 18px 0 40px; background: var(--panel); border-right: 1px solid var(--line); font-size: 0.9em; }
+aside.toc ul { list-style: none; margin: 0; padding: 0; }
+aside.toc a { display: block; padding: 4px 20px; color: var(--fg2); }
+aside.toc a:hover { background: var(--hi); color: var(--fg); text-decoration: none; }
+aside.toc a.on { color: var(--fg); background: var(--hi); }
+aside.toc .l1 > a { font-weight: 600; color: var(--fg); margin-top: 8px; }
+aside.toc .l2 > a { padding-left: 34px; }
+aside.toc .l3 > a { padding-left: 48px; font-size: 0.95em; }
+main { max-width: 900px; padding: 24px 40px 80px; }
+main h1, main h2, main h3 { line-height: 1.25; scroll-margin-top: 72px; }
+main h1 { margin-top: 1.8em; padding-top: 0.6em; border-top: 1px solid var(--line); }
+main h1:first-child { margin-top: 0.4em; padding-top: 0; border-top: none; }
+code, pre { font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
 pre { background: var(--code); padding: 12px 14px; overflow-x: auto; border-radius: 6px; border: 1px solid var(--line); white-space: pre-wrap; word-break: break-word; }
 code { background: var(--code); padding: 1px 4px; border-radius: 3px; }
 pre code { background: none; padding: 0; }
 table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 0.95em; }
 th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
 blockquote { border-left: 3px solid var(--line); margin: 1em 0; padding: 0 1em; color: var(--muted); }
-nav.site { font-size: 0.9em; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 8px; }
-nav.site a { margin-right: 12px; }
-footer.site { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 0.85em; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 24px; }
+.cards a { display: block; padding: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; color: var(--fg2); }
+.cards a:hover { border-color: var(--fg2); text-decoration: none; }
+.cards b { display: block; color: var(--fg); letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.85em; margin-bottom: 6px; }
+footer.site { margin-top: 56px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 0.85em; color: var(--muted); }
+@media (max-width: 800px) { .wrap { grid-template-columns: 1fr; } aside.toc { position: static; height: auto; max-height: 40vh; } main { padding: 20px 16px 64px; } header.top { gap: 12px; padding: 0 12px; } header.top .brand { display: none; } }
 </style>
 </head>
 <body>
-<nav class="site"><a href="index.html">Overview</a><a href="authoring-guide.html">Make Your Own</a><a href="roster-format.html">Roster format</a><a href="draft-class-format.html">Draft-class format</a><a href="skins-format.html">Skins format</a><a href="validation-glossary.html">Validation glossary</a></nav>
+<header class="top"><a class="brand" href="index.html">DO OR DYNASTY</a><nav><a href="manual.html">Manual</a><a href="customization.html">Customization</a><a href="concepts.html">Concept Guide</a></nav></header>
+<div class="wrap">
+<aside class="toc"><ul><li class="l1"><a href="manual.html">Manual</a></li><li class="l1"><a href="customization.html">Customization</a></li><li class="l1"><a href="concepts.html">Concept Guide</a></li></ul></aside>
 <main>
-<h1>Do or Dynasty custom content</h1>
-<p>Do or Dynasty ships with a fictional league. You can play in any league you can describe: real
-teams, a historical season, an all-time fantasy draft, a league you invented. The world
-comes from a single roster file, and draft classes, faces, team marks and home fields are
-optional files on top of it. Share the file and you share the exact world: identical bytes
-produce the identical league on every machine.</p>
-<p><strong>Start with the <a href="authoring-guide.html">Make Your Own guide</a>.</strong> It has the prompts to hand
-an assistant for rosters, draft classes, faces, logos and fields, and the three rules that let any league fit the game&#39;s 32
-slots.</p>
-<h2>Reference</h2>
-<table>
-<thead>
-<tr>
-<th>Page</th>
-<th>For</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><a href="authoring-guide.html">Make Your Own</a></td>
-<td>The short road: prompts, load, iterate</td>
-</tr>
-<tr>
-<td><a href="roster-format.html">Roster format</a></td>
-<td>Every field and tier of a roster file</td>
-</tr>
-<tr>
-<td><a href="draft-class-format.html">Draft-class format</a></td>
-<td>Prospects, rating bands, storylines</td>
-</tr>
-<tr>
-<td><a href="skins-format.html">Skins format</a></td>
-<td>Faces, logos and fields: manifest, matching, sources and rights</td>
-</tr>
-<tr>
-<td><a href="validation-glossary.html">Validation glossary</a></td>
-<td>What every error and warning in the load report means</td>
-</tr>
-<tr>
-<td>Examples</td>
-<td>Small runnable files: <a href="examples/minimal-tier0.json">minimal roster</a>, <a href="examples/maximal-tier3.json">editor-grade roster</a>, <a href="examples/famous-coach.json">a legendary coach</a>, <a href="examples/legacy-legends.json">hall-of-fame legends</a>, <a href="examples/draft-class-minimal.json">a draft class</a></td>
-</tr>
-</tbody></table>
-<h2>The idea: facts, not internals</h2>
-<p>You state football facts a fan knows: a name, a team, a position, an overall rating. The
-game derives everything else (attribute vectors, contracts, cap math, career arcs) through
-the same systems it uses for its own players. You never touch internal schema. A player
-fact says who the player is; the game figures out what he is.</p>
-<p>The shortest possible roster file:</p>
-<pre><code class="language-json">{
-  &quot;formatVersion&quot;: 1,
-  &quot;players&quot;: [
-    { &quot;name&quot;: &quot;Marcus Vale&quot;, &quot;team&quot;: &quot;cin&quot;, &quot;position&quot;: &quot;QB&quot;, &quot;ovr&quot;: 88 }
-  ]
-}
-</code></pre>
-<p>Every team you don&#39;t mention keeps its shipped defaults. Every roster hole the game fills
-for you, and the load report tells you how many.</p>
-<h2>Loading a file</h2>
-<p><strong>New Game → Roster → Load .json file.</strong> You&#39;ll see a validation report: errors block (fix
-and reload), warnings proceed (they explain what the game filled in or adjusted), info
-summarizes the league you&#39;re about to enter. If it&#39;s clean, start in that world and pick
-your franchise.</p>
-<h2>Versions</h2>
-<p>This is the guide for roster, draft-class and skins <strong>format version 1</strong>. The game&#39;s
-<strong>New Game → Make Your Own</strong> panel links to the guide that matches the installed build.</p>
-<p>Do or Dynasty is not affiliated with, endorsed by, or licensed by any league, team or player.
-Files you make are yours; the skins guide&#39;s <strong>Sources and rights</strong> section says what a
-file you share may carry.</p>
-
+<h1>Guides</h1>
+<p>The same guides the game carries under <b>Guides</b> on the main menu and <b>More</b> in a career.</p>
+<div class="cards">
+<a href="manual.html"><b>Manual</b>How the game works, chapter by chapter: the clipboard and the clock, the roster, the cap, the draft, game day and your career.</a>
+<a href="customization.html"><b>Customization</b>Make your own rosters, draft classes, faces, logos and fields, with the prompts to hand an assistant and the full file formats.</a>
+<a href="concepts.html"><b>Concept Guide</b>Coverages, pressures, fronts, pass and run concepts, and what beats what.</a>
+</div>
+<footer class="site">Do or Dynasty is not affiliated with, endorsed by, or licensed by any league, team or player.</footer>
 </main>
-<footer class="site">Source: <a href="README.md">README.md</a> (plain Markdown, the version to hand to an assistant). Do or Dynasty is not affiliated with, endorsed by, or licensed by any league, team or player.</footer>
+</div>
 </body>
 </html>
