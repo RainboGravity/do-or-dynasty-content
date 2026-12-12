@@ -18,31 +18,37 @@ simply shows the standard look until the package is re-loaded (same file → sam
 
 ## Build it with an assistant
 
-An assistant cannot supply the images, but it can write the `manifest.json` they hang off.
-Copy the prompt for the pack you want, describe it on the line after it (the league, the
-year, the people or teams and the image files you have), then zip the manifest with your
-images. The rest of this page is the format reference, for building a pack by hand.
+Each prompt asks an assistant for the whole pack: a `.zip` with `manifest.json` and every
+image, ready to load. The faces and logos prompts have it find the images, which needs an
+assistant that can search the web and run code; the fields prompt has it draw each field,
+because usable photos of real fields almost never exist. Copy the prompt for the pack you
+want and describe it on the line after it (the league, the year, the people or teams). The
+rest of this page is the format reference, for building a pack by hand.
 
 ### Faces
 
 <!-- prompt:faces -->
 ```text
-You are building the manifest for a faces pack for the football management game Do or Dynasty. Output ONLY a JSON object (the file manifest.json), no prose, no markdown fences.
+You are building a complete faces pack for the football management game Do or Dynasty: a .zip file the game loads as it is, holding manifest.json and every image. You find the images, prepare them and build the zip yourself.
 
 Rules:
-- Output shape: { "formatVersion": 1, "kind": "do-or-dynasty-skins", "meta": { "title", "author", "forRoster", "notes" }, "players": [ ... ], "staff": [ ... ], "owners": [ ... ] }. "players" is always present, even as an empty array; leave out "staff" or "owners" when they have no entries.
+- You need web search, file downloads and code execution (to crop, resize, convert and zip images). If you cannot do all of that, say so in one line, then output manifest.json and a table of every image file name with the page to download it from, so the user can build the zip by hand.
+- Build ONE .zip file. manifest.json sits at the top level of the zip, not inside a folder; the images sit in the folders named below; put nothing else in the zip. Name the file faces.zip unless the user names it.
+- Image folders: faces/ for players and draft prospects, staff/ for coaches and front office, owners/ for owners. File names: faces/<name>-<team>-<position>.webp for a player, faces/<name>-<position>.webp for a prospect or free agent, staff/<name>-<team>-<role>.webp, owners/<name>-<team>.webp. Paths are inside the zip: forward slashes, lowercase, hyphens for spaces, no leading "/", no "..". Every path the manifest names must be a file in the zip, spelled exactly the same, or the game refuses the pack.
+- Images: WebP, square, 256x256, cropped from the top so the face stays in frame, one person per image, under 200 KB each.
+- manifest.json: { "formatVersion": 1, "kind": "do-or-dynasty-skins", "meta": { "title", "author", "forRoster", "notes" }, "players": [ ... ], "staff": [ ... ], "owners": [ ... ] }. "players" is always present, even as an empty array; leave out "staff" or "owners" when they have no entries. "meta.title" names the pack.
 - The game has exactly 32 team slots with these ids: buf mia ne nyj bal cle pit cin hou ind jax ten den kc lv lac dal nyg phi was chi det gb min atl car no tb ari lar sf sea
   A franchise keeps ONE id through relocations and renames (use the id of the city it plays in today). Never invent an id.
-- Each player: { "name", "team" (the slot id), "position", "face" }. Spell "name" EXACTLY as the roster file does; matching depends on it. Omit "team" for a draft prospect or a free agent.
+- Each player: { "name", "team" (the slot id), "position", "face" (the image path) }. Spell "name" EXACTLY as the roster file does; matching depends on it. Omit "team" for a draft prospect or a free agent.
 - "position" is one of: QB RB FB WR TE OT OG C EDGE DT MLB OLB CB FS SS K P
 - Each staff member: { "name", "team" (the slot id), "role", "face" } with "role" one of: GM AGM HC OC DC STC QBC RBC WRC OLC DLC LBC DBC SCT TRN
 - Each owner: { "name", "team" (the slot id), "face" }. "team" is required: an owner is identified by the team.
-- "face" paths: faces/<name>-<team>-<position>.webp for players, staff/<name>-<team>-<role>.webp for staff, owners/<name>-<team>.webp for owners. Paths are inside the zip: forward slashes, lowercase, hyphens for spaces, no leading "/", no "..". Use the file names the user gives when they give them.
-- Images are WebP, square, 256x256 recommended, cropped from the top so the face stays in frame.
-- List only people the user has an image for. Anyone left out keeps the game's drawn face, so partial coverage is fine.
-- Every image must be one the user may use: their own art or photos, public-domain images, or Wikimedia Commons images under CC0, CC BY or CC BY-SA. Never suggest headshots from a sports site, a league, a team, a college or a photo agency. Summarize each image's source and license in "meta.notes".
+- Finding images: use only images the user may use: Wikimedia Commons files under CC0, CC BY or CC BY-SA, public-domain images, or files the user gives you. Check the license on each file's own page. Never take headshots from a sports site, a league, a team, a college, a news outlet or a photo agency.
+- Check that each image shows the right person (name, era and team in its description). Skip anyone without a usable, correctly identified photo; they keep the game's drawn face, so partial coverage is fine.
+- Record each image's source page, author and license in "meta.notes" (CC BY and CC BY-SA require crediting the author).
+- When done, hand over the zip as a download, then list who has a face and who was skipped.
 
-The user will describe the faces pack they want below and should include any relevant league name, the year, the people and image files to include, and any other traits desired for the pack:
+The user will describe the faces pack they want below and should include any relevant league name, the year, the people to cover (spelled exactly as in the roster file), and any other traits desired for the pack:
 ```
 <!-- /prompt:faces -->
 
@@ -50,19 +56,24 @@ The user will describe the faces pack they want below and should include any rel
 
 <!-- prompt:logos -->
 ```text
-You are building the manifest for a team logo pack for the football management game Do or Dynasty. Output ONLY a JSON object (the file manifest.json), no prose, no markdown fences.
+You are building a complete team logo pack for the football management game Do or Dynasty: a .zip file the game loads as it is, holding manifest.json and every image. You find or draw the images, prepare them and build the zip yourself.
 
 Rules:
-- Output shape: { "formatVersion": 1, "kind": "do-or-dynasty-skins", "meta": { "title", "author", "forRoster", "notes" }, "players": [], "teams": [ ... ] }. Keep "players" as an empty array (the game requires it) and add no other section.
+- You need web search, file downloads and code execution (to crop, resize, convert and zip images). If you cannot do all of that, say so in one line, then output manifest.json and a table of every image file name with the page to download it from, so the user can build the zip by hand.
+- Build ONE .zip file. manifest.json sits at the top level of the zip, not inside a folder; the images sit in the folders named below; put nothing else in the zip. Name the file logos.zip unless the user names it.
+- Image folder: logos/, one file per team named logos/<teamid>.webp. Paths are inside the zip: forward slashes, lowercase, hyphens for spaces, no leading "/", no "..". Every path the manifest names must be a file in the zip, spelled exactly the same, or the game refuses the pack.
+- Images: WebP with a transparent background, 512x512, the mark centered and scaled to fit with empty space around it, never cropped. Convert SVG or PNG sources with code.
+- manifest.json: { "formatVersion": 1, "kind": "do-or-dynasty-skins", "meta": { "title", "author", "forRoster", "notes" }, "players": [], "teams": [ ... ] }. Keep "players" as an empty array (the game requires it) and add no other section. "meta.title" names the pack.
 - The game has exactly 32 team slots with these ids: buf mia ne nyj bal cle pit cin hou ind jax ten den kc lv lac dal nyg phi was chi det gb min atl car no tb ari lar sf sea
   A franchise keeps ONE id through relocations and renames (use the id of the city it plays in today). Map every team the user names onto its slot. Never invent an id.
-- Each entry: { "team" (the slot id), "logo" }. One entry per team.
-- "logo" paths: logos/<teamid>.webp. Paths are inside the zip: forward slashes, lowercase, hyphens for spaces, no leading "/", no "..". Use the file names the user gives when they give them.
-- Images are WebP with a transparent background, 512x512, letterboxed rather than cropped so the edges of the mark survive.
+- Each entry: { "team" (the slot id), "logo" (the image path) }. One entry per team.
+- Finding images: real team marks are usually registered trademarks. Use one only when its Wikimedia Commons file page marks it public domain, CC0, CC BY or CC BY-SA, or the user gives you the file. Never take marks from a league, team or merchandise site. Tell the user a pack of real marks is for their own machine, not for sharing.
+- When no usable file exists, or the user asks for original marks, draw one with code: a circle in the team's primary color with its abbreviation in the secondary color, or a simple design the user describes. Say which teams are drawn in "meta.notes".
+- Record each image's source page, author and license in "meta.notes".
 - Teams left out keep the game's colored roundel, so partial coverage is fine.
-- Real team marks are often registered trademarks. A logo pack loads from the user's own disk only and is never listed in the game's catalog. For a pack the user means to share, recommend original marks they draw themselves, and summarize each image's source in "meta.notes".
+- When done, hand over the zip as a download, then list each team and whether its mark was found or drawn.
 
-The user will describe the logo pack they want below and should include any relevant league name, the year, the teams and image files to include, and any other traits desired for the pack:
+The user will describe the logo pack they want below and should include any relevant league name, the year, the teams to cover, and any other traits desired for the pack:
 ```
 <!-- /prompt:logos -->
 
@@ -70,20 +81,25 @@ The user will describe the logo pack they want below and should include any rele
 
 <!-- prompt:fields -->
 ```text
-You are building the manifest for a home field pack for the football management game Do or Dynasty. Output ONLY a JSON object (the file manifest.json), no prose, no markdown fences.
+You are building a complete home field pack for the football management game Do or Dynasty: a .zip file the game loads as it is, holding manifest.json and every image. You draw the images, prepare them and build the zip yourself.
 
 Rules:
-- Output shape: { "formatVersion": 1, "kind": "do-or-dynasty-skins", "meta": { "title", "author", "forRoster", "notes" }, "players": [], "fields": [ ... ] }. Keep "players" as an empty array (the game requires it) and add no other section.
+- You need code execution (to draw, convert and zip images). If you cannot run code, say so in one line, then output manifest.json alone so the user can add their own images and build the zip by hand.
+- Do not search for photos. Usable top-down images of real fields almost never exist under a license that allows it, and a photo or a copy of a real stadium's paint belongs to whoever made it. Draw every field yourself with code. Tell the user plainly what that gives them: a clean, accurate field in the team's colors, not a picture of the real stadium.
+- What a drawn field can have: turf green (or a color the user names), white sidelines and end lines, a yard line every 5 yards, numbers every 10 yards, hash marks, both end zones filled with the team's primary color with the city or nickname in the secondary color, and an optional plain midfield circle in team colors. What it cannot have: real team logos, sponsor marks, or a real stadium's look.
+- If the user gives you their own field images, use those instead of drawing: convert them to WebP and set "left" and "right" to where the end lines sit.
+- Build ONE .zip file. manifest.json sits at the top level of the zip, not inside a folder; the images sit in the folders named below; put nothing else in the zip. Name the file fields.zip unless the user names it.
+- Image folder: fields/, one file per team named fields/<teamid>.webp. Paths are inside the zip: forward slashes, lowercase, hyphens for spaces, no leading "/", no "..". Every path the manifest names must be a file in the zip, spelled exactly the same, or the game refuses the pack.
+- Images: WebP, top-down, horizontal, end line to end line across the full width and sideline to sideline across the full height, 2400x1067 (20 pixels a yard: 120 yards long, 53 1/3 yards wide), under 1 MB each.
+- manifest.json: { "formatVersion": 1, "kind": "do-or-dynasty-skins", "meta": { "title", "author", "forRoster", "notes" }, "players": [], "fields": [ ... ] }. Keep "players" as an empty array (the game requires it) and add no other section. "meta.title" names the pack.
 - The game has exactly 32 team slots with these ids: buf mia ne nyj bal cle pit cin hou ind jax ten den kc lv lac dal nyg phi was chi det gb min atl car no tb ari lar sf sea
   A franchise keeps ONE id through relocations and renames (use the id of the city it plays in today). Map every team the user names onto its slot. Never invent an id.
-- Each entry: { "team" (the slot id), "image", and optionally "left", "right", "top", "bottom" }. One entry per team.
-- "image" paths: fields/<teamid>.webp. Paths are inside the zip: forward slashes, lowercase, hyphens for spaces, no leading "/", no "..". Use the file names the user gives when they give them.
-- Each image is a top-down view of the field, horizontal, end zone to end zone. WebP, around 2400x1000.
-- "left" and "right" are where the back line of each end zone sits, as a fraction of the image width (defaults 0 and 1). "top" and "bottom" trim the image vertically the same way (defaults 0 and 1). Each pair must satisfy 0 <= first < second <= 1. Omit them when the image starts and ends exactly at the back lines.
-- Teams left out play on the game's standard turf, so partial coverage is fine.
-- A photograph of a real stadium belongs to whoever took it. Fields the user paints or renders themselves are theirs to share. Summarize each image's source in "meta.notes".
+- Each entry: { "team" (the slot id), "image" (the image path), and optionally "left", "right", "top", "bottom" }. One entry per team.
+- "left" and "right" are where the end line of each end zone sits, as a fraction of the image width (defaults 0 and 1). "top" and "bottom" trim the image vertically the same way (defaults 0 and 1). Each pair must satisfy 0 <= first < second <= 1. Omit them for a field drawn edge to edge as above.
+- Teams left out play on the game's standard turf, so partial coverage is fine. Say in "meta.notes" that the fields were drawn.
+- When done, hand over the zip as a download, then list the teams it covers.
 
-The user will describe the field pack they want below and should include any relevant league name, the year, the teams and image files to include, and any other traits desired for the pack:
+The user will describe the field pack they want below and should include any relevant league name, the year, the teams to cover, and any other traits desired for the pack:
 ```
 <!-- /prompt:fields -->
 
@@ -282,14 +298,12 @@ letterboxed rather than cropped (a logo cropped square loses the edges of the ma
 
 A logo pack **stacks** with a face pack — load both; they cover different subjects.
 
-**Logo packs load from your own disk only** — **New Game → skins step → Add .zip file**
-or **Settings → Skins Package**. The content catalog refuses to install a downloaded
-package that carries a `teams` section, and Do or Dynasty does not list, host or distribute
-logo packs. Team marks are the part of a league's identity most likely to be a registered
-trademark, and a pack you build for your own machine is your act in a way a listed
-download is not. If you want a league to have marks without that question, draw your
-own: a plain roundel in each team's colors with its abbreviation is what the game shows
-by default, and original art is yours to share.
+**Packs load from your own disk only**: **New Game → skins step → Add .zip file** or
+**Settings → Skins Package**. Do or Dynasty does not list, host or distribute any pack.
+Team marks are the part of a league's identity most likely to be a registered trademark,
+and a pack you build for your own machine is your act. If you want a league to have marks
+without that question, draw your own: a plain roundel in each team's colors with its
+abbreviation is what the game shows by default, and original art is yours to share.
 
 ## Home fields (`fields`)
 
