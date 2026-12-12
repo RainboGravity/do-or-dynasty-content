@@ -3,52 +3,64 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Manual · Do or Dynasty Guides</title>
+<title>Manual · Do or Dynasty · Broken Ankle Media</title>
+<meta name="description" content="The Do or Dynasty guides: the Manual, Customization (make your own rosters, draft classes, faces, logos and fields) and the Concept Guide.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
 <style>
-:root { color-scheme: dark; --fg: #e6e2da; --fg2: #b9b5ad; --bg: #121317; --panel: #17181d; --muted: #8b8b8b; --line: #2a2c33; --code: #1e2026; --link: #8ab4f8; --hi: #23252c; }
+:root { --bg: #0a0c0f; --surface: #12151a; --surface-2: #181c23; --border: #242a33; --text: #eceef1; --muted: #9aa3ad; --ghost: #5a6370; --accent: #e3b341; --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif; --mono: "DM Mono", ui-monospace, Consolas, monospace; }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
-a { color: var(--link); text-decoration: none; }
-a:hover { text-decoration: underline; }
-header.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 28px; height: 56px; padding: 0 24px; background: #0d0e11; border-bottom: 1px solid var(--line); }
-header.top .brand { font-weight: 700; letter-spacing: 0.12em; color: var(--fg); white-space: nowrap; }
-header.top nav { display: flex; gap: 4px; height: 100%; }
-header.top nav a { display: flex; align-items: center; padding: 0 14px; color: var(--fg2); font-size: 0.82em; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; border-bottom: 2px solid transparent; }
-header.top nav a:hover { color: var(--fg); text-decoration: none; }
-header.top nav a.on { color: var(--fg); border-bottom-color: var(--fg); }
-.wrap { display: grid; grid-template-columns: 280px minmax(0, 1fr); }
-aside.toc { position: sticky; top: 56px; height: calc(100vh - 56px); overflow-y: auto; padding: 18px 0 40px; background: var(--panel); border-right: 1px solid var(--line); font-size: 0.9em; }
+html { background: var(--bg); color: var(--text); }
+body { margin: 0; font-family: var(--sans); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+a { color: var(--text); text-decoration-color: var(--ghost); text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--accent); }
+header.site { position: sticky; top: 0; z-index: 2; height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 24px; border-bottom: 1px solid var(--border); background: var(--surface); }
+.studio { font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); text-decoration: none; display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+.studio::before { content: ""; width: 28px; height: 1px; background: var(--accent); }
+.studio b { color: var(--text); font-weight: 500; }
+nav.site { display: flex; gap: 4px 22px; height: 100%; font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
+nav.site a { display: flex; align-items: center; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; }
+nav.site a:hover { color: var(--accent); }
+nav.site a.current { color: var(--accent); border-bottom-color: var(--accent); }
+.layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); }
+aside.toc { position: sticky; top: 60px; height: calc(100vh - 60px); overflow-y: auto; padding: 20px 0 40px; background: var(--surface); border-right: 1px solid var(--border); font-size: 14px; }
 aside.toc ul { list-style: none; margin: 0; padding: 0; }
-aside.toc a { display: block; padding: 4px 20px; color: var(--fg2); }
-aside.toc a:hover { background: var(--hi); color: var(--fg); text-decoration: none; }
-aside.toc a.on { color: var(--fg); background: var(--hi); }
-aside.toc .l1 > a { font-weight: 600; color: var(--fg); margin-top: 8px; }
-aside.toc .l2 > a { padding-left: 34px; }
-aside.toc .l3 > a { padding-left: 48px; font-size: 0.95em; }
-main { max-width: 900px; padding: 24px 40px 80px; }
-main h1, main h2, main h3 { line-height: 1.25; scroll-margin-top: 72px; }
-main h1 { margin-top: 1.8em; padding-top: 0.6em; border-top: 1px solid var(--line); }
-main h1:first-child { margin-top: 0.4em; padding-top: 0; border-top: none; }
-code, pre { font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
-pre { background: var(--code); padding: 12px 14px; overflow-x: auto; border-radius: 6px; border: 1px solid var(--line); white-space: pre-wrap; word-break: break-word; }
-code { background: var(--code); padding: 1px 4px; border-radius: 3px; }
-pre code { background: none; padding: 0; }
-table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 0.95em; }
-th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
-blockquote { border-left: 3px solid var(--line); margin: 1em 0; padding: 0 1em; color: var(--muted); }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 24px; }
-.cards a { display: block; padding: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; color: var(--fg2); }
-.cards a:hover { border-color: var(--fg2); text-decoration: none; }
-.cards b { display: block; color: var(--fg); letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.85em; margin-bottom: 6px; }
-footer.site { margin-top: 56px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 0.85em; color: var(--muted); }
-@media (max-width: 800px) { .wrap { grid-template-columns: 1fr; } aside.toc { position: static; height: auto; max-height: 40vh; } main { padding: 20px 16px 64px; } header.top { gap: 12px; padding: 0 12px; } header.top .brand { display: none; } }
+aside.toc a { display: block; padding: 4px 22px; color: var(--muted); text-decoration: none; }
+aside.toc a:hover { color: var(--text); background: var(--surface-2); }
+aside.toc a.on { color: var(--accent); }
+aside.toc .l1 > a { color: var(--text); font-weight: 700; margin-top: 10px; }
+aside.toc .l1 > a.on { color: var(--accent); }
+aside.toc .l2 > a { padding-left: 36px; }
+aside.toc .l3 > a { padding-left: 50px; font-size: 13px; }
+main { max-width: 900px; padding: 40px 48px 64px; }
+h1 { font-size: clamp(34px, 5vw, 52px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin: 0 0 18px; }
+main h1:not(:first-child) { font-size: 36px; margin-top: 2em; padding-top: 1em; border-top: 1px solid var(--border); }
+h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin: 2em 0 0.6em; }
+h3 { font-size: 19px; font-weight: 700; letter-spacing: -0.015em; margin: 1.6em 0 0.5em; }
+h1, h2, h3 { scroll-margin-top: 76px; }
+p, li { color: #c3c9d1; }
+strong { color: var(--text); }
+code, pre { font-family: var(--mono); font-size: 0.9em; }
+code { background: var(--surface-2); border: 1px solid var(--border); padding: 1px 5px; border-radius: 3px; color: var(--text); }
+pre { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
+pre code { background: none; border: none; padding: 0; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 15px; }
+th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--surface); font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+blockquote { border-left: 2px solid var(--accent); margin: 1em 0; padding: 0 1em; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 28px; }
+.cards a { display: block; padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; color: #c3c9d1; text-decoration: none; }
+.cards a:hover { border-color: var(--accent); }
+.cards b { display: block; color: var(--accent); font-family: var(--mono); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; font-size: 12px; margin-bottom: 8px; }
+footer.site { border-top: 1px solid var(--border); margin-top: 56px; padding-top: 22px; font-family: var(--mono); font-size: 12px; color: var(--ghost); letter-spacing: 0.04em; display: flex; flex-direction: column; gap: 6px; }
+footer.site a { color: var(--muted); }
+@media (max-width: 820px) { .layout { grid-template-columns: 1fr; } aside.toc { position: static; height: auto; max-height: 40vh; } main { padding: 28px 20px 48px; } .studio { display: none; } header.site { justify-content: center; } }
 </style>
 </head>
 <body>
-<header class="top"><a class="brand" href="index.html">DO OR DYNASTY</a><nav><a href="manual.html" class="on">Manual</a><a href="customization.html">Customization</a><a href="concepts.html">Concept Guide</a></nav></header>
-<div class="wrap">
+<header class="site"><a class="studio" href="../">Broken Ankle Media <b>· Do or Dynasty</b></a><nav class="site"><a href="manual.html" class="current">Manual</a><a href="customization.html">Customization</a><a href="concepts.html">Concept Guide</a></nav></header>
+<div class="layout">
 <aside class="toc"><ul><li class="l1"><a href="#getting-started">Getting Started</a></li><li class="l2"><a href="#what-you-do">What You Do</a></li><li class="l2"><a href="#main-menu">Main Menu</a></li><li class="l2"><a href="#new-game">New Game</a></li><li class="l2"><a href="#creating-a-coach">Creating a Coach</a></li><li class="l2"><a href="#your-first-week">Your First Week</a></li><li class="l1"><a href="#the-clipboard-and-the-clock">The Clipboard and the Clock</a></li><li class="l2"><a href="#cards">Cards</a></li><li class="l2"><a href="#the-freeze-rule">The Freeze Rule</a></li><li class="l2"><a href="#timers">Timers</a></li><li class="l2"><a href="#delegating">Delegating</a></li><li class="l2"><a href="#delegation-settings">Delegation Settings</a></li><li class="l2"><a href="#time-controls">Time Controls</a></li><li class="l2"><a href="#sim-to">Sim To</a></li><li class="l1"><a href="#getting-around">Getting Around</a></li><li class="l2"><a href="#the-bottom-bar">The Bottom Bar</a></li><li class="l2"><a href="#global-search">Global Search</a></li><li class="l2"><a href="#right-click-menus">Right-Click Menus</a></li><li class="l2"><a href="#keyboard">Keyboard</a></li><li class="l2"><a href="#controller">Controller</a></li><li class="l2"><a href="#glossary">Glossary</a></li><li class="l1"><a href="#roster">Roster</a></li><li class="l2"><a href="#roster-tabs">Roster Tabs</a></li><li class="l2"><a href="#ratings">Ratings</a></li><li class="l2"><a href="#player-profile">Player Profile</a></li><li class="l2"><a href="#development-and-aging">Development and Aging</a></li><li class="l2"><a href="#morale-and-personality">Morale and Personality</a></li><li class="l2"><a href="#captains">Captains</a></li><li class="l2"><a href="#injuries">Injuries</a></li><li class="l2"><a href="#roster-limits">Roster Limits</a></li><li class="l2"><a href="#waivers">Waivers</a></li><li class="l1"><a href="#contracts-and-the-cap">Contracts and the Cap</a></li><li class="l2"><a href="#the-salary-cap">The Salary Cap</a></li><li class="l2"><a href="#cap-hit-and-dead-money">Cap Hit and Dead Money</a></li><li class="l2"><a href="#restructures">Restructures</a></li><li class="l2"><a href="#extensions">Extensions</a></li><li class="l2"><a href="#franchise-tag">Franchise Tag</a></li><li class="l2"><a href="#rookie-contracts">Rookie Contracts</a></li><li class="l2"><a href="#holdouts">Holdouts</a></li><li class="l1"><a href="#free-agency">Free Agency</a></li><li class="l2"><a href="#the-order">The Order</a></li><li class="l2"><a href="#bidding">Bidding</a></li><li class="l2"><a href="#sealed-offers">Sealed Offers</a></li><li class="l2"><a href="#how-a-player-judges-an-offer">How a Player Judges an Offer</a></li><li class="l2"><a href="#free-agency-preview">Free Agency Preview</a></li><li class="l2"><a href="#in-season-signings">In-Season Signings</a></li><li class="l2"><a href="#undrafted-free-agents">Undrafted Free Agents</a></li><li class="l1"><a href="#trades">Trades</a></li><li class="l2"><a href="#when-you-can-trade">When You Can Trade</a></li><li class="l2"><a href="#trade-creator">Trade Creator</a></li><li class="l2"><a href="#how-clubs-value-things">How Clubs Value Things</a></li><li class="l2"><a href="#offers-you-receive">Offers You Receive</a></li><li class="l2"><a href="#trade-block">Trade Block</a></li><li class="l2"><a href="#draft-day-trades">Draft Day Trades</a></li><li class="l2"><a href="#doctrine">Doctrine</a></li><li class="l1"><a href="#scouting-and-the-draft">Scouting and the Draft</a></li><li class="l2"><a href="#scouting-tabs">Scouting Tabs</a></li><li class="l2"><a href="#fog">Fog</a></li><li class="l2"><a href="#the-scouting-year">The Scouting Year</a></li><li class="l2"><a href="#the-draft">The Draft</a></li><li class="l2"><a href="#draft-grades">Draft Grades</a></li><li class="l2"><a href="#custom-draft-classes">Custom Draft Classes</a></li><li class="l1"><a href="#strategy">Strategy</a></li><li class="l2"><a href="#schemes">Schemes</a></li><li class="l2"><a href="#depth-chart">Depth Chart</a></li><li class="l2"><a href="#playbooks">Playbooks</a></li><li class="l2"><a href="#create-play">Create Play</a></li><li class="l2"><a href="#audibles">Audibles</a></li><li class="l2"><a href="#subs">Subs</a></li><li class="l2"><a href="#philosophy">Philosophy</a></li><li class="l2"><a href="#play-knowledge">Play Knowledge</a></li><li class="l2"><a href="#matchup-intel-and-decisions">Matchup Intel and Decisions</a></li><li class="l1"><a href="#the-week">The Week</a></li><li class="l2"><a href="#game-plan">Game Plan</a></li><li class="l2"><a href="#practice">Practice</a></li><li class="l2"><a href="#finalize-game-prep">Finalize Game Prep</a></li><li class="l2"><a href="#tactics">Tactics</a></li><li class="l2"><a href="#offseason-programs-and-camp">Offseason Programs and Camp</a></li><li class="l1"><a href="#game-day">Game Day</a></li><li class="l2"><a href="#the-game-time-card">The Game Time Card</a></li><li class="l2"><a href="#before-kickoff">Before Kickoff</a></li><li class="l2"><a href="#the-screen">The Screen</a></li><li class="l2"><a href="#calling-a-play">Calling a Play</a></li><li class="l2"><a href="#clock-and-kicking-decisions">Clock and Kicking Decisions</a></li><li class="l2"><a href="#the-control-bar">The Control Bar</a></li><li class="l2"><a href="#adjustments">Adjustments</a></li><li class="l2"><a href="#halftime">Halftime</a></li><li class="l2"><a href="#overtime">Overtime</a></li><li class="l2"><a href="#after-the-game">After the Game</a></li><li class="l1"><a href="#reading-a-defense-and-calling-against-it">Reading a Defense and Calling Against It</a></li><li class="l2"><a href="#what-your-staff-watch">What Your Staff Watch</a></li><li class="l2"><a href="#analytics">Analytics</a></li><li class="l2"><a href="#featured-plays">Featured Plays</a></li><li class="l2"><a href="#where-it-shows">Where It Shows</a></li><li class="l2"><a href="#the-concept-guide">The Concept Guide</a></li><li class="l1"><a href="#front-office">Front Office</a></li><li class="l2"><a href="#tabs">Tabs</a></li><li class="l2"><a href="#the-owner-s-plan-and-goals">The Owner's Plan and Goals</a></li><li class="l2"><a href="#approval">Approval</a></li><li class="l2"><a href="#culture">Culture</a></li><li class="l2"><a href="#team-chemistry">Team Chemistry</a></li><li class="l2"><a href="#promises">Promises</a></li><li class="l1"><a href="#staff">Staff</a></li><li class="l2"><a href="#roles">Roles</a></li><li class="l2"><a href="#what-staff-do">What Staff Do</a></li><li class="l2"><a href="#hiring">Hiring</a></li><li class="l2"><a href="#keeping-and-releasing">Keeping and Releasing</a></li><li class="l2"><a href="#coaching-tree">Coaching Tree</a></li><li class="l1"><a href="#your-career">Your Career</a></li><li class="l2"><a href="#xp-and-the-skill-tree">XP and the Skill Tree</a></li><li class="l2"><a href="#career-levels">Career Levels</a></li><li class="l2"><a href="#authority">Authority</a></li><li class="l2"><a href="#the-hot-seat">The Hot Seat</a></li><li class="l2"><a href="#contracts-and-job-offers">Contracts and Job Offers</a></li><li class="l2"><a href="#retirement">Retirement</a></li><li class="l2"><a href="#hall-of-fame">Hall of Fame</a></li><li class="l1"><a href="#the-league">The League</a></li><li class="l2"><a href="#the-league-year">The League Year</a></li><li class="l2"><a href="#season-and-playoffs">Season and Playoffs</a></li><li class="l2"><a href="#league-tabs">League Tabs</a></li><li class="l2"><a href="#awards">Awards</a></li><li class="l2"><a href="#the-insiders">The Insiders</a></li><li class="l2"><a href="#press-conferences">Press Conferences</a></li><li class="l1"><a href="#settings-and-saves">Settings and Saves</a></li><li class="l2"><a href="#settings">Settings</a></li><li class="l2"><a href="#saving">Saving</a></li><li class="l2"><a href="#god-mode">God Mode</a></li><li class="l2"><a href="#export">Export</a></li><li class="l2"><a href="#custom-content">Custom Content</a></li><li class="l2"><a href="#support">Support</a></li></ul></aside>
 <main>
 <h1 id="getting-started">Getting Started</h1>
@@ -1386,7 +1398,7 @@ footer.site { margin-top: 56px; padding-top: 12px; border-top: 1px solid var(--l
 <h2 id="support">Support</h2>
 <p>More ▸ Support and Diagnostics shows the World Seed and the version, copies diagnostics for a bug report, and opens the log folder.</p>
 
-<footer class="site">Source: <a href="manual.md">manual.md</a> (plain Markdown, the version to hand to an assistant). Do or Dynasty is not affiliated with, endorsed by, or licensed by any league, team or player.</footer>
+<footer class="site"><span>&copy; 2026 Broken Ankle Media, LLC. Do or Dynasty is not affiliated with, endorsed by, or licensed by any league, team or player.</span><span>Source: <a href="manual.md">manual.md</a> (plain Markdown, the version to hand to an assistant)</span></footer>
 </main>
 </div>
 </body>
