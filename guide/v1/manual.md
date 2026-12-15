@@ -399,7 +399,7 @@ Front Office ▸ Doctrine sets your Trading Philosophy (Win Now, Balanced, Rebui
 
 ## Fog
 
-An unscouted value shows `?`. A scouted value is an estimate, and more looks tighten it. Your scouts' accuracy is graded A to F: poor scouts can be off by several points, and the best are exact.
+An unscouted value shows `?`. A scouted value is an estimate, and more looks tighten it. Your scouts' accuracy is graded A to F: poor scouts can be off by several points, and the best are exact. Hover a prospect's OVR or POT, or read the Confidence badges on his profile, for how far the read can be off. A Guess means nobody has scouted him: your staff still holds a read, and your delegate drafts on it, but it can miss by a lot. Scouted Only filters the board to men your own scouting has a read on.
 
 ## The Scouting Year
 
