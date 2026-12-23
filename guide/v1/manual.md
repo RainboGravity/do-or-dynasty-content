@@ -625,7 +625,7 @@ The call drawer opens on your Call Sheet for the situation. Full Playbook shows 
 - **Offense:** cadence, how the ball carrier and quarterback play it, protection, tight end chip.
 - **Defense:** tackling, run defense, coverage.
 - Changes apply at the next snap.
-- On the Drive tab, staff suggestions flag a tired or struggling player (Sub Him Out or rest him two snaps) and name the plays that answer what the other team keeps calling.
+- On the Drive tab, staff suggestions flag a tired or struggling player (Sub Him Out or rest him two snaps) and name the plays that answer what the other team keeps calling. Quarterbacks, kickers and punters are never rested for stamina; a hurt one can still come out.
 
 ## Halftime
 
