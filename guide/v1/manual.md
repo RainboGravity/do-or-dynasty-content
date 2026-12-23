@@ -466,7 +466,7 @@ Views: Install Plays, Call Sheet, Audibles and Create Play.
 - Every formation and play costs install budget. A complex play costs more.
 - The budget grows with your players' LRN and your head coach's playbook skill. Over budget, the team cannot master the book.
 - Defer to OC (or DC) rebuilds that side from your scheme.
-- The Call Sheet sets what you see first in each game situation.
+- The Call Sheet sets what you see first in each game situation. Its Installed Plays list shows each play once; press Versions to pick the formation, side or motion you want.
 
 ## Create Play
 
