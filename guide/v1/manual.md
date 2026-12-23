@@ -473,6 +473,7 @@ Views: Install Plays, Call Sheet, Audibles and Create Play.
 Create Play has a Formation Creator, a Play Creator and Your Library.
 
 - Draw routes, set protection, the ball carrier and the read order. On defense, set the shell, the front and each man's assignment.
+- **Block Then Release** (pass plays; backs, fullbacks and tight ends with a route) sends him at a pass rusher first. He holds the block for a beat, then runs his route. The rusher is slowed, and your man is late getting open, so put him behind a deeper read.
 - The Checks list must read "Ready to save." before you can save.
 - **Test** runs the play against one of your own: one animated rep and 20 silent ones, with average yards, success rate, sacks and turnovers. Tests change nothing in your career.
 - Export Play and Import Play move a single play as a file. Plays you create are available in every career.
@@ -511,7 +512,7 @@ The Team KWL plot tracks knowledge against mistakes per game.
 
 ## Game Plan
 
-A head coach gets the Game Plan card on Monday. Read the scout sheet, pick two or three emphases, and add up to three new plays for the week. The week's call sheet reverts after the game.
+A head coach gets the Game Plan card on Monday. Read the scout sheet, pick two or three emphases, and add up to three new plays for the week. The changes it makes to your call sheet stay after the game.
 
 ## Practice
 
@@ -683,7 +684,7 @@ Feature These Plays on a suggestion marks its plays for the game.
 
 - They are starred and listed first in the call drawer, on the Call Sheet and in the Full Playbook.
 - Your coordinator's call moves to the best featured play that suits the down and that your unit knows well (60% KWL or better). A run is never pushed on third and long.
-- Featured from the Week Plan, they also lead every call sheet tab they suit and get practice reps that week. The sheet goes back to normal after the game.
+- Featured from the Week Plan, they also lead every call sheet tab they suit and get practice reps that week. The call sheet changes stay after the game.
 - Featuring lasts one game. It changes only your own calls; a side your staff calls is left alone.
 
 ## Where It Shows
