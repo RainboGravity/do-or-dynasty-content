@@ -6,18 +6,17 @@ comes from a single roster file, and draft classes, faces, team marks and home f
 optional files on top of it. Share the file and you share the exact world: identical bytes
 produce the identical league on every machine.
 
-**Start with the [Make Your Own guide](authoring-guide.md).** It has the prompts to hand
-an assistant for rosters, draft classes, faces, logos and fields, and the three rules that let any league fit the game's 32
-slots.
+**Start with the [Make Your Own guide](authoring-guide.md).** Check what you want,
+describe it, and copy the prompt it writes into an assistant.
 
 ## Reference
 
 | Page | For |
 |---|---|
-| [Make Your Own](authoring-guide.md) | The short road: prompts, load, iterate |
+| [Make Your Own](authoring-guide.md) | The prompt generator, and where to load each file |
 | [Roster format](roster-format.md) | Every field and tier of a roster file |
 | [Draft-class format](draft-class-format.md) | Prospects, rating bands, storylines |
-| [Skins format](skins-format.md) | Faces, logos and fields: manifest, matching, sources and rights |
+| [Skins format](skins-format.md) | Faces, logos, uniforms, fields and 3D stadiums: manifest, matching, sources and rights |
 | [Validation glossary](validation-glossary.md) | What every error and warning in the load report means |
 | Examples | Small runnable files: [minimal roster](examples/minimal-tier0.json), [editor-grade roster](examples/maximal-tier3.json), [a legendary coach](examples/famous-coach.json), [hall-of-fame legends](examples/legacy-legends.json), [a draft class](examples/draft-class-minimal.json) |
 
@@ -44,7 +43,7 @@ for you, and the load report tells you how many.
 
 ## Loading a file
 
-**New Game → Roster → Load .json file.** You'll see a validation report: errors block (fix
+**New Dynasty → Roster → Load .json file.** You'll see a validation report: errors block (fix
 and reload), warnings proceed (they explain what the game filled in or adjusted), info
 summarizes the league you're about to enter. If it's clean, start in that world and pick
 your franchise.
@@ -52,7 +51,7 @@ your franchise.
 ## Versions
 
 This is the guide for roster, draft-class and skins **format version 1**. The game's
-**New Game → Make Your Own** panel links to the guide that matches the installed build.
+**New Dynasty → Make Your Own** panel links to the guide that matches the installed build.
 
 Do or Dynasty is not affiliated with, endorsed by, or licensed by any league, team or player.
 Files you make are yours; the skins guide's **Sources and rights** section says what a

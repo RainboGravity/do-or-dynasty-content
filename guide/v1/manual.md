@@ -10,25 +10,28 @@ There is no last season. Your coach ages a year each season and retires at 90. T
 
 | Button | Does |
 |---|---|
-| New Game | Sets up a league, a team and a coach |
+| New Dynasty | Sets up a league, a team and a coach |
 | Continue | Loads your most recent save |
-| Load Game | Lists every save |
-| Guides | Tutorial, Manual, Custom Rosters/Skins |
+| Load Dynasty | Lists every save |
+| Quick Game | One game, with no career |
+| Play Lab | Draw plays and formations and test them, with no career |
+| Guides | Tutorial, Manual, Concept Guide, Custom Rosters/Skins |
 | Global Settings | Display, audio, controls and defaults for new careers |
 
 The Tutorial starts a ready-made career with the guided tour running. It does not save.
 
 ## New Game
 
-Setup has three stages.
+New Dynasty on the main menu starts it. Setup has three stages.
 
 **1. Set Up Your League.** Everything here is optional.
 
-- **Roster:** the generated league, or a roster file you load.
+- **Roster:** the generated league, or a roster file you load. A file can set teams, players, contracts, captains, agents, coaches, rivalries and league history.
 - **Draft Classes:** generated, or loaded per year.
-- **Faces, Logos, and Fields:** art packages for an imported roster or class. Packages stack.
-- **Starting Point:** Start of Offseason, After 2026 Draft (the default), Start of 2026 Preseason, or Start of 2026 Regular Season.
+- **Faces, Logos, and Fields:** art packages for an imported roster or class. They can also hold helmets and uniforms, 3D stadiums, and faces for Hall of Famers and past coaches. Packages stack.
+- **Starting Point:** Start of Offseason, After 2026 Draft (the default), Start of 2026 Training Camp, Start of 2026 Preseason, or Start of 2026 Regular Season.
 - **Fantasy Draft:** draft the Coaches, the Players, or both, before the career starts.
+- **Generated Veteran Stats:** past stats, injuries and rating history for veterans. With a roster file, only players without stats of their own get them.
 - **World Seed:** a number that fixes the generated world. The same seed gives the same league.
 - **Start in God Mode:** lets you edit the world. It turns achievements off for that save for good.
 - **Advanced Settings:** Relationships, Pressers and Mascot Names.
@@ -505,7 +508,7 @@ The Team KWL plot tracks knowledge against mistakes per game.
 
 ## Matchup Intel and Decisions
 
-- **Matchup Intel:** this week's opponent, what they do and who to worry about.
+- **Matchup Intel:** this week's opponent, what they do and who to worry about. The away team is the left column and the home team the right. The spread, the unit matchups and the quarterbacks at the top come from the two rosters' ratings, so they never wait for scouting. A green arrow points at the team with the advantage, and a yellow dot means it is even.
 - **Decisions:** your fourth-down and two-point calls for the season, set against the math.
 
 # The Week
@@ -625,7 +628,7 @@ The call drawer opens on your Call Sheet for the situation. Full Playbook shows 
 - **Offense:** cadence, how the ball carrier and quarterback play it, protection, tight end chip.
 - **Defense:** tackling, run defense, coverage.
 - Changes apply at the next snap.
-- On the Drive tab, staff suggestions flag a tired or struggling player (Sub Him Out or rest him two snaps) and name the plays that answer what the other team keeps calling. Quarterbacks, kickers and punters are never rested for stamina; a hurt one can still come out.
+- Your staff asks you between snaps, and the ones you take are listed on the Adjust tab. Suggestions flag a tired or struggling player (Sub Him Out or rest him two snaps) and name the plays that answer what the other team keeps calling. Quarterbacks, kickers and punters are never rested for stamina; a hurt one can still come out.
 
 ## Halftime
 
@@ -691,7 +694,7 @@ Feature These Plays on a suggestion marks its plays for the game.
 
 - **Week Plan:** Their Play-Calling on the Scout Sheet step, where you can feature plays for the week.
 - **Matchup Intel:** the same read, to look over.
-- **Game Day:** Staff Suggestions on the Drive tab, from this game's snaps.
+- **Game Day:** Staff Suggestions, asked between snaps and listed on the Adjust tab, from this game's snaps.
 - **Halftime:** Their Play-Calling, with a line when they are doing far more of something than they have all season (Analytics).
 
 ## The Concept Guide
@@ -735,7 +738,7 @@ It never changes a play's result. It makes players cheaper to keep, harder to lo
 
 ## Promises
 
-Press conferences, meetings and the Season Promise all put your word on record. Your Word lists each promise as open, kept, broken or walked back. Broken promises cost approval with the person you made them to.
+Press conferences, meetings and the Season Promise all put your word on record. Your Word lists each promise as open, kept, broken or walked back, and the Log on your own coach profile keeps them beside your transactions, decisions and seasons. Broken promises cost approval with the person you made them to.
 
 # Staff
 
@@ -857,7 +860,7 @@ Sim Check compares your league's numbers with real football. A season picker on 
 
 ## Awards
 
-MVP, Offensive and Defensive Player of the Year, Offensive and Defensive Rookie of the Year, All-League, All-Star, Top 100, Coach of the Year and Executive of the Year. All-Star voting opens in Week 9.
+MVP, Offensive and Defensive Player of the Year, Offensive and Defensive Rookie of the Year, All-League, All-Star, Top 100, Coach of the Year and Executive of the Year. All-Star voting opens in Week 9. Win Coach or Executive of the Year yourself and a card brings you the trophy and two questions from the press.
 
 ## The Insiders
 
@@ -883,7 +886,7 @@ Global Settings on the main menu sets defaults. Game Settings in a career (`Ctrl
 | Display | Window, animations, color assist, text size, backdrops, portraits, skins |
 | Audio | Master volume, game sounds, music, insider voices |
 | Functionality | Autosave, staff routine calls, Key Moments, tutorial tips, cards, achievements, God Mode |
-| Default Rosters/Skins | Global Settings only. A roster, draft classes, and faces, logos and fields that every New Dynasty and Quick Game starts with. They are kept on disk and stay until removed. |
+| Default Rosters/Skins | Global Settings only. A roster, draft classes and art packages that every New Dynasty and Quick Game starts with. They are kept on disk and stay until removed. |
 | Delegation | The same page as More ▸ Delegation Settings |
 | Controls | Key bindings and the controller |
 | Advanced Sliders | Game Changer Frequency, Injury Frequency, Practice and Camp Risk, Recovery Speed |
@@ -908,7 +911,20 @@ More ▸ Export copies or saves CSV files: league leaders, the cap sheet, player
 
 ## Custom Content
 
-Rosters, draft classes, faces, logos and fields are files you can make yourself. Guides ▸ Custom Rosters/Skins on the main menu has the instructions, the file formats and prompts to give an assistant.
+Rosters, draft classes and art packages are files you can make yourself.
+
+1. Open Guides ▸ Custom Rosters/Skins on the main menu.
+2. Check what you want and describe it. The Prompt Generator writes a prompt as you go.
+3. Copy the prompt into an AI assistant that can search the web and run code.
+4. Load the files it gives you at New Dynasty, the roster or draft class first, then the art. Art packages also load at Settings ▸ Display, and draft classes at Scouting ▸ Draft Class ▸ Load Class.
+
+| File | Can hold |
+|---|---|
+| Roster | Teams, owners, players, contracts, career stats, awards, injuries, captains, agents, free agents, coaches, rivalries, league history, the Hall of Fame and traded picks |
+| Draft class | Prospects and their stories |
+| Art package | Faces, logos, helmets and uniforms, fields and 3D stadiums |
+
+An imported uniform shows in all of that team's games, and a field or stadium in its home games. The championship game uses the game's own stadium.
 
 ## Support
 

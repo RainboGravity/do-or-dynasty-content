@@ -5,46 +5,8 @@ definitions won't change without a `formatVersion` bump.
 
 ## Build it with an assistant
 
-Copy this prompt into any assistant, describe the league you want on the line after it
-(the league, the year, anything else), and load the file it gives back at **New Game →
-Roster → Load .json file**. It builds the whole league in one file. The rest of this page
-is the field reference, for editing a file by hand.
-
-<!-- prompt:roster -->
-```text
-You are building a complete league roster file for the football management game Do or Dynasty. Output ONLY a JSON object, no prose, no markdown fences.
-
-Rules:
-- Output shape: { "formatVersion": 1, "meta": { "title", "author", "season" }, "teams": [ ... ], "players": [ ... ], "staff": [ ... ] }. Build the WHOLE league in this one file: every team in the league described at the bottom. "meta.season" is the calendar year the league's first season is played in.
-- If you can create a downloadable file, write the JSON to a file named league.json. Otherwise, if the file will not fit in one reply, stop only at the end of a complete team's players and, when I say "continue", resume the same JSON exactly where you stopped, so the replies pasted end to end form one valid file.
-- The game has exactly 32 team slots with these ids: buf mia ne nyj bal cle pit cin hou ind jax ten den kc lv lac dal nyg phi was chi det gb min atl car no tb ari lar sf sea
-  A franchise keeps ONE id through relocations and renames (use the id of the city it plays in today). "teams" holds one override per franchise: { "id", "city", "nickname", "abbreviation", "primaryColor", "secondaryColor" } with the names and colors it used that season. A league with fewer than 32 franchises leaves the other slots out; the game generates those clubs. Never invent an id.
-- Each player: { "name", "team" (the slot id), "position", "ovr", and optionally "age", "jersey", "pot", "college", "draft", "contract", "careerStats", "awards" }.
-- "position" is one of: QB RB FB WR TE OT OG C EDGE DT MLB OLB CB FS SS K P
-  Map real positions: edge rusher/DE -> EDGE, defensive tackle/NT -> DT, off-ball linebacker -> MLB or OLB, strong safety -> SS, free safety -> FS, guard -> OG, center -> C, tackle -> OT, every corner -> CB.
-- "ovr" is 0-100 (stars ~88-99, starters ~78-87, depth ~62-77). Rate from how the player actually played that season; do not copy ratings from any other game or product.
-- "draft": { "year", "round", "pick" } when known.
-- "contract" (millions): { "years", "totalM", "guaranteedM", "yearSigned", "throughSeason" }.
-  The game enforces a $280M hard cap for every season, so keep each team's total average annual value under $252M. Give deals ONLY to each team's ~10 best players and leave the rest with no contract; the game generates cap-valid deals for everyone without one. For a historical season, omit "contract" on everyone.
-  If the deal was signed BEFORE the season described, you MUST include "throughSeason": the calendar year of the deal's FINAL season. An extension's advertised length counts only new money, which starts the year AFTER signing, so "years" + "yearSigned" alone places an extension 1-3 seasons early. Keep both truthful and add "throughSeason". You may omit it only for a rookie deal or a signing made in that season itself.
-- "careerStats" (OPTIONAL, for stars and starters): one object per PAST season, each with "season" (a calendar year strictly before the season described), "team" (the id he played for that year), "gamesPlayed", and only the fields that fit his position, using these exact names:
-    QB:  passingYards passingTDs interceptions completionPct passAttempts passCompletions
-    run: rushingYards rushingTDs
-    rec: receivingYards receivingTDs receptions
-    def: tackles sacks forcedFumbles interceptionsDef passDeflections
-    K:   fgMade fgAttempted fgPct
-    P:   punts puntYards puntsAvg
-  Per-season lines only, never career totals. Omit careerStats for depth players.
-- "awards" (OPTIONAL): one object per honor per season, { "season", "award", "team"? }, where "award" is one of: MVP OPOY DPOY OROY DROY ALL_LEAGUE ALL_STAR TOP_100 CHAMPION
-  (ALL_LEAGUE = first-team all-league, ALL_STAR = the all-star game, CHAMPION = won the title that season.) "season" is the year the honor was won FOR and is strictly before the season described. List ONLY honors you are certain of: these count toward the Hall of Fame.
-- "staff": each team's head coach, coordinators and general manager as { "name", "team" (the slot id), "role" } with "role" one of: GM AGM HC OC DC STC QBC RBC WRC OLC DLC LBC DBC SCT TRN
-  Add "careerRecord" for the head coach when you know it: one { "season", "team", "role", "wins", "losses", "playoffResult" } per season coached.
-- For every team, include at least the starters and key backups (about 30 players: 2 QB, 2 RB, 4 WR, 2 TE, 6 OL across OT/OG/C, 5 DL across EDGE/DT, 3 LB across MLB/OLB, 5 DB across CB/FS/SS, 1 K, 1 P), up to 53. The game fills every remaining roster spot with generated depth.
-- State facts a fan knows. Do not invent attribute vectors, and omit any field you are not sure of rather than guessing.
-
-The user will describe the type of roster they want below and should include any relevant league name, the year, and any other traits desired for the roster:
-```
-<!-- /prompt:roster -->
+Use the [prompt generator](authoring-guide.md). This page is the full reference, for
+writing or editing a file by hand.
 
 ## Top-level shape
 
@@ -58,7 +20,9 @@ A single `.json` object. Only `formatVersion` is required; everything else is op
   "players":    [ /* PlayerFact[]  — rostered players */ ],
   "freeAgents": [ /* PlayerFact[]  — the free-agent pool (contract-less) */ ],
   "staff":      [ /* StaffFact[]   — coaches / front office */ ],
-  "history":    [ /* HistoryFact[] — league championship history */ ],
+  "history":    [ /* HistoryFact[] — champions, standings, playoffs and award winners */ ],
+  "agents":     [ /* AgentFact[]   — player agents and their firms */ ],
+  "rivalries":  [ /* RivalryFact[] — names, intensity and all-time series */ ],
   "legacy":     [ /* LegacyFact[]  — historic HOF coaches & executives */ ],
   "hallOfFame": [ /* HofPlayerFact[] — Hall of Fame PLAYERS (Canton + club halls) */ ],
   "draftClasses": [ /* DraftClassFact[] — custom draft classes, one per year */ ]
@@ -127,6 +91,10 @@ optional; how much you provide is the player's *fidelity tier* (see below).
 | `udfa` | boolean | Undrafted. Mutually exclusive with `draft`. **Saying nothing is not the same as `udfa: true`** — a player with neither reads as "origin unrecorded" and his profile says "Entered the league 2019" rather than calling him undrafted. Set it where you know he went undrafted; leave both out where you simply do not know. |
 | `contract` | object | `{ "years", "totalM", "guaranteedM", "yearSigned", "throughSeason" }` — money in **millions**. See the extension trap below. |
 | `careerStats` | object[] | Per-season stat lines — the player's real statistical past (see below). |
+| `physical` | object | Any of `heightIn`, `weightLbs`, `wingspanIn`, `handSizeIn` (inches and pounds). Stated values are kept exactly; the rest are generated. |
+| `agent` | string | His agent's name, listed in `agents` with a firm. `"self"` = he represents himself. Omit → one of the game's own agents. |
+| `captain` | boolean | He wears the C this season. A club with any captain stated opens the career with exactly those; a club with none votes in camp. |
+| `captainSeasons` | number[] | PAST calendar years he was a captain (the gold stars on the patch). |
 
 ### Attributes vocabulary (for Tier 2–3)
 
@@ -199,6 +167,23 @@ Money is in **millions**. The game turns this into a real, cap-valid contract st
 (base + signing bonus + guarantees + proration) indistinguishable from a generated deal.
 **Your team must fit under the $280M cap** — an over-cap file is a blocking error with a
 per-team breakdown. Players without a contract fact get a market-value deal automatically.
+
+**Real cap charges (`capHitsM`).** Real clubs charge a deal unevenly, so a league of true
+contracts charged flat puts half the clubs over the cap. State the charge of each season
+still to play, from `meta.season` through `throughSeason`, and the game lays the deal down
+that way:
+
+```json
+"contract": { "years": 6, "totalM": 306.9, "guaranteedM": 136.7, "yearSigned": 2025,
+              "throughSeason": 2030, "capHitsM": [41.1, 51.4, 57.0, 81.6, 60.2], "signingBonusM": 48 }
+```
+
+- `totalM` is still the price of the deal. What the listed seasons do not cover was paid in
+  seasons already played or, on a new deal, is deferred into void years.
+- `signingBonusM` is optional and sets the dead money. Omit it → 5 to 20% of the total.
+- A list of the wrong length is ignored with a warning, and the deal is charged evenly.
+- A club may be cap-legal now and far over next year. The game's AI clubs fix that by
+  cutting players, so check later seasons too.
 
 Free agents (`freeAgents[]`, or `players` with `"team": null`) are **contract-less** — omit
 `contract`; their asking price is derived at free-agency time like any other FA.
@@ -399,7 +384,8 @@ if he'd earned it in-game.
 - **Per-season lines**, one per season. `wins` + `losses` are required; `ties` optional.
 - **`season`** is a calendar year before `meta.season`. **`team`/`role`** name where he
   coached that year (omit → his current seat).
-- **`playoffResult`** (optional) is one of `MISSED WILDCARD DIVISIONAL CONF LOST_SB WON_SB`.
+- **`playoffResult`** (optional) is one of `MISSED WILDCARD DIVISIONAL CONF LOST_SB WON_SB`
+  (`LOST_FINAL` and `WON_FINAL` also work).
   A `WON_SB` line makes him the champion that year (consistent with the chronology — it
   even counts as a ring), so you can state a title with just the record.
 - **Report:** a season not in the past is an error; outside the 30-year window is a warning
@@ -408,6 +394,23 @@ if he'd earned it in-game.
 
 > **v1 files stay valid forever.** `careerRecord` and `award` are additive — a file that
 > omits them behaves exactly as before, no version bump.
+
+### Coaching style (`style`)
+
+What a coach or executive is known for, strongest first, up to three. It decides how his
+skill tree is spent, at import and as he earns more; his personality orders the rest.
+
+```json
+{ "name": "Hal Devereaux", "team": "cin", "role": "HC", "style": ["offensive-playcaller", "qb-developer"] }
+```
+
+Play and teaching: `offensive-playcaller defensive-playcaller offensive-schemer defensive-schemer
+in-game-tactician passing-game run-game pass-rush coverage linebackers special-teams
+player-developer teacher conditioning`. Position rooms: `qb-developer rb-developer
+receiver-developer ol-developer dl-developer lb-developer db-developer`. Leadership:
+`culture-builder motivator program-builder mentor`. Front office: `analytics
+talent-evaluator trader cap-manager negotiator recruiter owner-relations`. A style that
+reaches nothing in his role's tree is reported and has no effect.
 
 ## HistoryFact
 
@@ -421,6 +424,41 @@ Claims fill their year slots; the game fills the surrounding 30 years around the
 Two claims for the same year? The first wins, with a warning. **Including any history
 reshapes the whole league's fabricated past** — teams you didn't author will have
 different coaching histories than a default game (the report flags this).
+
+A season may also carry its **standings**, **playoffs** and **awards**. They fill League →
+History (standings and bracket) and Past Winners for the years before your career.
+
+```json
+{ "season": 2025, "championTeamId": "sea", "runnerUpTeamId": "ne",
+  "standings": [ { "team": "sea", "wins": 14, "losses": 3, "pf": 483, "pa": 292, "div": [4, 2], "conf": [9, 3], "seed": 1 } ],
+  "playoffs":  [ { "round": "superbowl", "home": "ne", "away": "sea", "homeScore": 13, "awayScore": 29 } ],
+  "awards":    { "MVP": { "name": "Ray Castle", "team": "lar", "position": "QB" } } }
+```
+
+- Rounds: `wildcard divisional conference superbowl` (`final` also works). Awards: `MVP OPOY DPOY OROY DROY COTY EOTY`.
+- A winner who is in the file links to his profile; anyone else is shown by name.
+- Recent playoff runs count: a club that has gone deep three years running pays its own
+  free agents more, as it would after three such seasons in the game.
+
+## Agents (`agents`)
+
+```json
+"agents": [ { "name": "Dana Whitlock", "firm": "Whitlock Sports", "archetype": "hardball" } ]
+```
+
+`firm` and `archetype` (`hardball relationship volume`) are optional. A player names his
+agent in `agent`. Every client of one agent deals with the same man, and he remembers.
+
+## Rivalries (`rivalries`)
+
+```json
+"rivalries": [ { "teams": ["chi", "gb"], "name": "The Oldest Rivalry", "intensity": 3,
+                 "record": { "wins": { "gb": 109, "chi": 98 }, "ties": 6, "streak": { "team": "chi", "games": 2 } } } ]
+```
+
+The block **replaces** the game's own storied rivalries; division opponents you leave out stay
+plain division rivals. `intensity` runs 1 to 3 (omit → 2). `record` is the all-time series
+before `meta.season`, playoffs included, and the career adds to it.
 
 ## Legacy records (`legacy`) — the coaches in the Hall
 
@@ -660,14 +698,14 @@ tendency or all of them.
 
 | Group (positions) | Ids |
 |---|---|
-| qb (QB) | `escapeInstinct` takes off · `quickTrigger` gets the ball out · `readProgression` works the progression · `downfieldAppetite` pushes it downfield · `keepOnRead` keeps it on reads · `offScript` plays off script |
-| rb (RB, FB) | `contactSeeking` · `bounceTendency` bounces outside · `receivingAppetite` releases into routes · `homeRunHunting` goes for the house · `passProtectWillingness` stays in to block · `workloadAppetite` wants the load |
-| wr (WR, TE) | `verticalBias` wins downfield · `contestedAppetite` attacks the catch point · `yacHunting` fights for yards · `blockingAppetite` · `freelancing` · `ballDemand` |
-| ol (OT, OG, C) | `powerBias` drives and displaces · `aggressiveSet` jump sets · `finishAggression` through the whistle · `pullAppetite` · `cutBlockUsage` |
-| dl (EDGE, DT) | `speedRushBias` around the edge · `passFirstRead` pins his ears back · `gapShooting` · `insideCounterUsage` · `stuntAppetite` |
-| lb (MLB, OLB) | `triggerSpeed` fires downhill · `coverageBias` drops into coverage · `blitzAppetite` · `bigHitSeeking` · `roaming` |
-| db (CB, FS, SS) | `pressBias` presses at the line · `ballHawking` jumps routes · `runSupportAppetite` · `downfieldContact` gets handsy · `backfieldPeeking` |
-| st (K, P) | `kickoffDepthBias` kicks for depth / hangs it · `directionalBias` angles it · `placementOverPower` places it · `rangeAggression` wants the long try |
+| qb (QB) | `escapeInstinct` takes off, `quickTrigger` gets the ball out, `readProgression` works the progression, `downfieldAppetite` pushes it downfield, `keepOnRead` keeps it on reads, `offScript` plays off script |
+| rb (RB, FB) | `contactSeeking`, `bounceTendency` bounces outside, `receivingAppetite` releases into routes, `homeRunHunting` goes for the house, `passProtectWillingness` stays in to block, `workloadAppetite` wants the load |
+| wr (WR, TE) | `verticalBias` wins downfield, `contestedAppetite` attacks the catch point, `yacHunting` fights for yards, `blockingAppetite`, `freelancing`, `ballDemand` |
+| ol (OT, OG, C) | `powerBias` drives and displaces, `aggressiveSet` jump sets, `finishAggression` through the whistle, `pullAppetite`, `cutBlockUsage` |
+| dl (EDGE, DT) | `speedRushBias` around the edge, `passFirstRead` pins his ears back, `gapShooting`, `insideCounterUsage`, `stuntAppetite` |
+| lb (MLB, OLB) | `triggerSpeed` fires downhill, `coverageBias` drops into coverage, `blitzAppetite`, `bigHitSeeking`, `roaming` |
+| db (CB, FS, SS) | `pressBias` presses at the line, `ballHawking` jumps routes, `runSupportAppetite`, `downfieldContact` gets handsy, `backfieldPeeking` |
+| st (K, P) | `kickoffDepthBias` kicks for depth / hangs it, `directionalBias` angles it, `placementOverPower` places it, `rangeAggression` wants the long try |
 
 Author the behavior you have watched, not the grade you would give him. An id from another
 group, a non-integer, or a value outside 1 to 5 is warned (`unknown-tendency`,
